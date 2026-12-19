@@ -22,7 +22,7 @@ jobs:
       # failed in ~10s on every push and the web app never deployed. Use a plain
       # install (matches production-deploy.yml) so the build + hosting deploy run.
       - run: npm ci --legacy-peer-deps --no-audit --no-fund && npm run build
-      - uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MARKETING_TOOL_484720 }}
