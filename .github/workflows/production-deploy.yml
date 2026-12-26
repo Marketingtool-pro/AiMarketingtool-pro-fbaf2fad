@@ -71,7 +71,7 @@ jobs:
           # cannot reach a shipped build (zizmor cache-poisoning).
           package-manager-cache: false
 
-      - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015  # v9
+      - uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e  # v9
         with:
           eas-version: 18.13.1
           token: ${{ secrets.EXPO_TOKEN }}
@@ -113,7 +113,7 @@ jobs:
           # cannot reach a shipped build (zizmor cache-poisoning).
           package-manager-cache: false
 
-      - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015  # v9
+      - uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e  # v9
         with:
           eas-version: 18.13.1
           token: ${{ secrets.EXPO_TOKEN }}
@@ -189,7 +189,7 @@ jobs:
           # cannot reach a shipped build (zizmor cache-poisoning).
           package-manager-cache: false
 
-      - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015  # v9
+      - uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e  # v9
         with:
           eas-version: 18.13.1
           token: ${{ secrets.EXPO_TOKEN }}
