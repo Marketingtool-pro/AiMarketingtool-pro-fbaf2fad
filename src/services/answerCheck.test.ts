@@ -76,3 +76,12 @@ test('asking for data that is already there runs again', async () => {
   const a = await checkedRun(async () => ok(runs++ ? 'Cut the $95 keyword.' : 'To do this I need:\n- clicks'), { text: 'free plan, $95, 120 clicks, 0 conversions\nshoes, $210, 180 clicks, 6 conversions', isCopy: false });
   expect([runs, a.outputs]).toEqual([2, ['Cut the $95 keyword.']]);
 });
+
+test('an empty server answer is tried once more, other errors are not', async () => {
+  const fail = (error: string) => async () => { runs++; return runs === 1 ? { success: false, outputs: [] as string[], error } : ok('**DECISION:** Keep Ad 1.'); };
+  let runs = 0;
+  expect((await checkedRun(fail('The server returned an empty response.'), given)).outputs).toEqual(['Keep Ad 1.']);
+  runs = 0;
+  expect((await checkedRun(fail('Quota used up.'), given)).success).toBe(false);
+  expect(runs).toBe(1);
+});

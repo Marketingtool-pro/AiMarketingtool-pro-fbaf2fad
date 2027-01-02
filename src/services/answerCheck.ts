@@ -101,7 +101,9 @@ const list = (lines: string[]) => lines.map((l) => `- ${l}`).join('\n');
  */
 export async function checkedRun<T extends Answer>(run: (addition: string) => Promise<T>, given: Given): Promise<T> {
   const tidy = (a: T): T => ({ ...a, outputs: a.outputs.map(tidyAnswer) });
-  const first = tidy(await run(''));
+  let first = tidy(await run(''));
+  // The server gives up after 30 seconds and then sends an empty or failed run.
+  if (!first.success && /empty response|could not finish/i.test(first.error ?? '')) first = tidy(await run(''));
   const found = problems(first.outputs.join('\u0000'), given);
   if (!first.success || found.claims.length + count(found) === 0) return first;
 

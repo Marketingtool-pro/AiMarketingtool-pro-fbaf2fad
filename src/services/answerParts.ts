@@ -53,5 +53,6 @@ export function tidyAnswer(text: string): string {
     const m = /^\W*assumed\W+(.*)$/i.exec(l.trim());
     return !m || !(EMPTY_ASSUMPTION.test(m[1]) && !/[$€£]\s?\d|\d+\s?%/.test(m[1]));
   });
-  return recount(kept.join('\n')).trim();
+  // "DECISION:" is a label for the AI (rowFacts.ts), not for the user.
+  return recount(kept.join('\n').replace(/(?:\*\*)?\bDECISION:(?:\*\*)?[ \t]*/g, '')).trim();
 }

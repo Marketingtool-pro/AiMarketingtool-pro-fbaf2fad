@@ -113,7 +113,7 @@ export function buildToolPrompt(req: ToolPromptRequest): ToolPrompt {
     '--- USER INPUT ---',
     ...Object.entries(labelled).map(([label, value]) => `${label}: ${value}`),
     '',
-    ...(sums.length ? ['--- WORKED OUT BY A CALCULATOR ---', 'Show these results and base every judgement on them. Something that cost money and brought nothing gets cut first. The lowest cost gets more budget.', ...sums, ''] : []),
+    ...(sums.length ? ['--- WORKED OUT BY A CALCULATOR ---', 'Show these results and base every judgement on them. A line that starts with DECISION is final: no table, plan or advice may say the opposite.', ...sums, ''] : []),
     ...(USES_DATES.test(job) ? [`Today is ${today.toISOString().slice(0, 10)}. Plan only for later dates.`] : ['Do not mention today\'s date or a year unless the user did.']),
     ...(USES_HOLIDAYS.test(job) ? [`Real dates: ${keyDates(today, IN_UK.test(`${req.business ?? ''} ${Object.values(labelled).join(' ')}`)).join('; ')}.`] : []),
     `Tone: ${req.tone || 'professional'}`,
