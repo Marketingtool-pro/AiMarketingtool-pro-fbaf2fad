@@ -14,7 +14,7 @@ echo ""
 
 # Set GOOGLE_GENAI_API_KEY
 echo -n "Enter your GOOGLE_GENAI_API_KEY (from AI Studio): "
-read -s GENAI_KEY
+read -r -s GENAI_KEY
 echo ""
 
 if [ -z "$GENAI_KEY" ]; then
