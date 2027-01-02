@@ -16,7 +16,12 @@ const SUM = new RegExp(String.raw`(\(*${OPERAND}(?:\s*[+\-−–*/×÷x]\s*\(*${
 // The other way round: "$11.67 ($8 / (1 - 0.60))".
 const SUM_AFTER = new RegExp(String.raw`(${NUM})\s*\((\(*${OPERAND}(?:\s*[+\-−–*/×÷x]\s*\(*${OPERAND}\)*){1,8})\)`, 'gi');
 
-type Tok = number | string;
+/** A number written with a % sign, as a part of one: 20% is 0.2. */
+interface Pct {
+  pct: number;
+}
+type Tok = number | string | Pct;
+const isPct = (t: Tok | undefined): t is Pct => typeof t === 'object';
 
 function tokens(s: string): Tok[] | null {
   const out: Tok[] = [];
@@ -27,7 +32,7 @@ function tokens(s: string): Tok[] | null {
     re.lastIndex = at;
     const m = re.exec(clean);
     if (!m) return null;
-    out.push(m[3] ?? (m[2] ? Number(m[1]) / 100 : Number(m[1])));
+    out.push(m[3] ?? (m[2] ? { pct: Number(m[1]) / 100 } : Number(m[1])));
     at = re.lastIndex;
   }
   return out;
@@ -42,6 +47,7 @@ function work(t: Tok[]): number | null {
       if (t[i] === ')') i++;
       return r;
     }
+    if (isPct(v)) return v.pct;
     return typeof v === 'number' ? v : NaN;
   };
   const term = (): number => {
@@ -50,8 +56,15 @@ function work(t: Tok[]): number | null {
     return v;
   };
   const expr = (): number => {
+    let plain = !isPct(t[i]);
     let v = term();
-    while (t[i] === '+' || t[i] === '-') v = t[i++] === '+' ? v + term() : v - term();
+    while (t[i] === '+' || t[i] === '-') {
+      const sign = t[i++] === '+' ? 1 : -1;
+      // "$30 + 20%" is 20% on top of $30. "5% + 10%" and "20% x 30" are not.
+      const share = plain && isPct(t[i]) && t[i + 1] !== '*' && t[i + 1] !== '/';
+      if (!isPct(t[i])) plain = true;
+      v += sign * (share ? v * term() : term());
+    }
     return v;
   };
   const r = expr();

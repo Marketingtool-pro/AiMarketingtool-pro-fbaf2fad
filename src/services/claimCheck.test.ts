@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { costAsPrice, inventedFacts, unbackedClaims, wrongFrame, adTalk } from './claimCheck';
+import { adTalk, buyerText, costAsPrice, falseDeals, falseHurry, inventedFacts, unbackedClaims, unreadPraise, wrongFrame } from './claimCheck';
 
 test('finds offers and proof the user never gave, from real answers', () => {
   expect(unbackedClaims('Up to 50% OFF on all gym wear!', 'Flash sale on gym wear, 24 hours')).toEqual(['Up to 50% OFF']);
@@ -59,4 +59,28 @@ test('an ad must not show the shopper campaign figures', () => {
   expect(adTalk('**Primary text:** Increase your profits with the best ROAS at 4.\n**Headline:** Warm socks', 'Set 1: ROAS 4')).toHaveLength(1);
   expect(adTalk('| Campaign | ROAS |\nRaise the campaign budget.', 'Set 1: ROAS 4')).toEqual([]);
   expect(adTalk('**Headline:** Lower your CPA', 'We are a PPC agency')).toEqual([]);
+});
+
+test('a comparison of two costs is not a price', () => {
+  for (const t of ['lower your CPA from $70 towards your target', 'a 20% increase from $70']) expect(costAsPrice(t, 'CPA $70, target $45')).toEqual([]);
+  expect(costAsPrice('Shoes from just $70', 'CPA $70, target $45')).toHaveLength(1);
+});
+test('made-up hurry counts only in text for buyers, and only when nothing supports it', () => {
+  const report = '## Plan\nStock is limited stock in theory.\n### Ad Copy\nLimited stock, buy now!';
+  expect(buyerText(report, false)).toBe('### Ad Copy\nLimited stock, buy now!');
+  expect(falseHurry('Limited stock!', 'Shoes, $69')).toHaveLength(1);
+  expect(buyerText('**Fixes:**\nShow costs.\n**Ad:**\nGrab it today!\n**Next step:**\nWait.', false)).toBe('Ad:\nGrab it today!');
+  expect(falseHurry('Limited stock!', 'Shoes, 3 left')).toEqual([]);
+});
+test('no praise for a page the app never read', () => {
+  expect(unreadPraise('It is a fantastic resource.', 'https://a.example/page')).toHaveLength(1);
+  expect(unreadPraise('It is a fantastic resource.', 'my own guide')).toEqual([]);
+});
+test('a deal nobody gave is found, a real sale is not', () => {
+  expect(falseDeals('Huge Discounts This Week!', 'Shoes ad, CTR 0.9 of 100')).toHaveLength(1);
+  expect(falseDeals('Great deals on shoes', 'Shoe sale this week')).toEqual([]);
+});
+test('an ad that sells the advertiser\'s own return is found', () => {
+  for (const l of ['**Headline:** Achieve a 4x return on your investment!', '**Headline:** Get 4x your investment back!', '**Primary text:** Maximize your returns with our product.']) expect(adTalk(l, 'Set 1: $210, ROAS 3.1')).toHaveLength(1);
+  expect(adTalk('**Headline:** Free returns for 60 days', 'Shoes, ROAS 3')).toEqual([]);
 });

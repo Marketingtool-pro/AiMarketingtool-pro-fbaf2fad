@@ -1,4 +1,5 @@
-import { costAsPrice, inventedFacts, unbackedClaims, wrongFrame, adTalk } from './claimCheck';
+import { adTalk, buyerText, costAsPrice, falseDeals, falseHurry, inventedFacts, unbackedClaims, unreadPraise, wrongFrame } from './claimCheck';
+import { brokenDecisions } from './decisionCheck';
 import { rowFacts } from './rowFacts';
 import { missingParts, tidyAnswer } from './answerParts';
 import { corrections, wrongSums } from './sumCheck';
@@ -20,8 +21,8 @@ interface Given {
   deliverable?: string;
 }
 
-/** Worn sales words. They make a text sound like every other one. */
-const WORN = /\b(?:unlock|unleash|elevate|game-?changer|seamless(?:ly)?|(?:to the )?next level|cutting-edge|look no further|dive into|hassle-free|worry-free|revolutioni[sz]e)\b/gi;
+/** Worn sales words and office words. A buyer reads plain words faster. */
+const WORN = /\b(?:unlock|unleash|elevate|game-?changer|seamless(?:ly)?|(?:to the )?next level|cutting-edge|look no further|dive into|hassle-free|worry-free|risk-free|just (?:checking in|following up)|following up on my previous|(?:enhance|optimi[sz]e|streamline) your|utili[sz]e|facilitate|commence|endeavou?r|prior to|in order to|revolutioni[sz]e)\b/gi;
 
 function wornWords(text: string, given: string): string[] {
   const own = given.toLowerCase();
@@ -75,15 +76,19 @@ export function endsInCutTable(text: string): boolean {
 
 const HAS_AD = /\b(?:primary text|headlines?)\b|\bad:/i;
 
+/** A price in an ad inside a report. Amounts in the report itself are budgets and sums. */
+const adPrices = (buyers: string, given: Given) => (given.isCopy ? [] : unbackedClaims(buyers, given.text).filter((c) => /^[$€£₹]|^save /i.test(c)));
+
 function problems(text: string, given: Given): Problems {
+  const buyers = buyerText(text, given.isCopy);
   return {
     cut: text.split('\u0000').some(endsInCutTable),
     ad: given.isCopy || HAS_AD.test(text),
-    worn: given.isCopy ? wornWords(text, given.text) : [],
+    worn: wornWords(buyers, given.text),
     unused: given.isCopy ? [] : unusedFigures(text, given.text),
-    sums: [...corrections(wrongSums(text)), ...text.split('\u0000').flatMap(wrongTotals)],
-    claims: unbackedClaims(text, given.text, !given.isCopy),
-    facts: [...inventedFacts(text, given.text), ...(given.isCopy || HAS_AD.test(text) ? costAsPrice(text, given.text) : []), ...wrongFrame(text, given.text), ...adTalk(text, given.text)],
+    sums: [...corrections(wrongSums(text)), ...text.split('\u0000').flatMap(wrongTotals), ...brokenDecisions(text, given.text)],
+    claims: [...new Set([...unbackedClaims(text, given.text, !given.isCopy), ...adPrices(buyers, given)])],
+    facts: [...inventedFacts(text, given.text), ...(given.isCopy || HAS_AD.test(text) ? costAsPrice(text, given.text) : []), ...wrongFrame(text, given.text), ...adTalk(text, given.text), ...falseHurry(buyers, given.text), ...falseDeals(buyers, given.text), ...(given.isCopy ? unreadPraise(text, given.text) : [])],
     asksAgain: /\bto do this i need\b/i.test(text) && rowFacts(given.text).length > 0,
     missing: [...new Set(text.split('\u0000').flatMap((o) => missingParts(o, given.deliverable ?? '')))],
   };
@@ -93,9 +98,12 @@ function problems(text: string, given: Given): Problems {
 function withoutMadeUpDiscounts(text: string, given: Given): string {
   const p = problems(text, given);
   if (!p.ad) return text;
+  const ads = new Set(buyerText(text, given.isCopy).split('\n'));
+  const prices = adPrices([...ads].join('\n'), given).filter((c) => !/^save /i.test(c));
+  const priced = prices.length ? text.split('\n').map((l) => (ads.has(l.replace(/\*\*/g, '')) ? prices.reduce((t, c) => t.split(c).join('[your price]'), l) : l)).join('\n') : text;
   return p.claims
-    .filter((c) => /%.*\b(?:off|discount|savings?)\b/i.test(c))
-    .reduce((t, c) => t.split(c).join(/^get /i.test(c) ? `${c.slice(0, 3)} [your offer]` : '[your offer]'), text);
+    .filter((c) => /%.*\b(?:off|discount|savings?)\b|^save /i.test(c))
+    .reduce((t, c) => t.split(c).join(/^get /i.test(c) ? `${c.slice(0, 3)} [your offer]` : '[your offer]'), priced);
 }
 
 // An offer in a plan is only an idea: it gets a note, not a second run. An ad
