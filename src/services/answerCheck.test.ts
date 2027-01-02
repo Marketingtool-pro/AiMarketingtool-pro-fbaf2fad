@@ -16,8 +16,8 @@ test('a made-up offer runs once more, naming the offer', async () => {
   expect(a.outputs).toEqual(['Gym wear sale.']);
 });
 test('what stays wrong is shown to the user', async () => {
-  const a = await checkedRun(async () => ok('Up to 50% off. 2 x 3 = 9'), given);
-  expect(a.outputs[0]).toContain('**Not in your details, check before you use it:** Up to 50% off');
+  const a = await checkedRun(async () => ok('Free shipping. 2 x 3 = 9'), given);
+  expect(a.outputs[0]).toContain('**Not in your details, check before you use it:** Free shipping');
   expect(a.outputs[0]).toContain('2 x 3 comes to 6');
 });
 test('a failed second run keeps the first answer', async () => {
@@ -84,4 +84,10 @@ test('an empty server answer is tried once more, other errors are not', async ()
   runs = 0;
   expect((await checkedRun(fail('Quota used up.'), given)).success).toBe(false);
   expect(runs).toBe(1);
+});
+
+test('a discount that stays made up becomes a blank in an ad, and stays an idea in a plan', async () => {
+  const run = (t: string, isCopy: boolean) => checkedRun(async () => ok(t), { text: 'Shoes', isCopy }).then((a) => a.outputs[0]);
+  expect(await run('**Headline:** Get 20% off shoes', false)).toBe('**Headline:** Get [your offer] shoes');
+  expect(await run('Week 2: try 15% off for members.', false)).toContain('try 15% off');
 });

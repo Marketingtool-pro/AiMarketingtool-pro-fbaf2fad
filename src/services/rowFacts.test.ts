@@ -66,3 +66,14 @@ test('pace of a monthly budget and what a daily budget brings', () => {
 test('a slightly dearer campaign is not stopped', () => {
   expect(rowFacts('Google: $400, 20 leads. Meta: $300, 18 leads.').at(-1)).toBe('DECISION: keep Meta and give it more budget.');
 });
+
+test('ROAS and cost rows give an order, and a forecast gives three cases', () => {
+  expect(rowFacts('A: $50 a day, ROAS 4. B: $50 a day, ROAS 1.2. C: $20 a day, ROAS 5.').at(-1)).toContain('from best to worst: C (ROAS 5), A (ROAS 4), B (ROAS 1.2). Money moves from B to C.');
+  expect(rowFacts('A $40 a day CPA $12, B $40 a day CPA $35, C $20 a day CPA $18.').at(-1)).toContain('A ($12 per result), C ($18 per result), B ($35 per result)');
+  expect(rowFacts('Search: $900, 30 leads. PMax: $700, 9 leads. Want more leads.').at(-1)).toBe('DECISION: keep Search and give it more budget. Stop or rewrite PMax first.');
+  expect(rowFacts('$3,000, CPC $1.20, 2.5% conversion, $70 average order.').at(-1)).toContain('2500 clicks. Low at 1.88%: 46.9 orders, revenue $3,281.25, ROAS 1.09. Expected at 2.5%: 62.5 orders, revenue $4,375, ROAS 1.46.');
+});
+
+test('two weeks or months are no place to move money between', () => {
+  expect(rowFacts('Last week: CTR 4%, CPA $30. This week: CTR 2.5%, CPA $48.').join()).not.toContain('DECISION');
+});
