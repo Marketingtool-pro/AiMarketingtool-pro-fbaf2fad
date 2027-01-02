@@ -27,3 +27,10 @@ test('reads tables whose |--|--| line is misplaced or missing, from real answers
   expect(readTable(['| Hashtag |', '|--|--|', '| #Fitness |'], 0)?.rows).toEqual([['#Fitness']]);
   expect([looseRow('|--|--|'), looseRow('| a | b |'), looseRow('text')]).toEqual(['', 'a · b', null]);
 });
+
+test('a table without outer bars is still a table', () => {
+  const t = readTable(['**Area** | **Grade**', '--|--', 'Leads | C', 'CTR | B', '', 'Text'], 0);
+  expect(t?.rows).toEqual([['Leads', 'C'], ['CTR', 'B']]);
+  expect(t?.end).toBe(4);
+  expect(readTable(['Shoes | wide fit', 'Next line'], 0)).toBeNull();
+});
