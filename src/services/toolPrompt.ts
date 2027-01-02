@@ -3,6 +3,7 @@
 // No React Native imports on purpose: this runs under `bun test`.
 
 import { keyDates } from '../utils/keyDates';
+import { rowFacts } from './rowFacts';
 
 export interface PromptField {
   name: string;
@@ -86,6 +87,7 @@ export function buildToolPrompt(req: ToolPromptRequest): ToolPrompt {
   const language = req.language || 'English';
   const labelled = labelAnswers(req.inputs, req.fields);
   const today = req.today ?? new Date();
+  const sums = Object.values(labelled).flatMap(rowFacts);
   const job = `${req.toolName} ${(req.deliverable ?? '').replace(/figures and dates mentioned/i, '')}`;
 
   const system = [
@@ -111,6 +113,7 @@ export function buildToolPrompt(req: ToolPromptRequest): ToolPrompt {
     '--- USER INPUT ---',
     ...Object.entries(labelled).map(([label, value]) => `${label}: ${value}`),
     '',
+    ...(sums.length ? ['--- WORKED OUT BY A CALCULATOR ---', 'Show these results and base every judgement on them. Something that cost money and brought nothing gets cut first. The lowest cost gets more budget.', ...sums, ''] : []),
     ...(USES_DATES.test(job) ? [`Today is ${today.toISOString().slice(0, 10)}. Plan only for later dates.`] : ['Do not mention today\'s date or a year unless the user did.']),
     ...(USES_HOLIDAYS.test(job) ? [`Real dates: ${keyDates(today, IN_UK.test(`${req.business ?? ''} ${Object.values(labelled).join(' ')}`)).join('; ')}.`] : []),
     `Tone: ${req.tone || 'professional'}`,

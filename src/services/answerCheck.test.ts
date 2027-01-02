@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { checkedRun, endsInCutTable } from './answerCheck';
+import { checkedRun, endsInCutTable, unusedFigures } from './answerCheck';
 
 const ok = (text: string) => ({ success: true, outputs: [text] });
 const given = { text: 'Gym wear flash sale', isCopy: true };
@@ -49,4 +49,30 @@ test('an offer in a plan gets a note without a second run', async () => {
   const a = await checkedRun(async () => { runs++; return ok('Week 1: 20% off for new buyers.'); }, { ...given, isCopy: false });
   expect(runs).toBe(1);
   expect(a.outputs[0]).toContain('check before you use it:** 20% off');
+});
+
+test('an answer that uses none of the figures runs again with them', async () => {
+  const asked: string[] = [];
+  const g = { text: 'Site converts 1%, ads CPA $50, email opens 18%.', isCopy: false };
+  const a = await checkedRun(async (add) => { asked.push(add); return ok(add ? 'CPA $50 is the weak spot.' : 'Improve your landing page.'); }, g);
+  expect(asked[1]).toContain('1%, $50, 18%');
+  expect(a.outputs).toEqual(['CPA $50 is the weak spot.']);
+  expect(unusedFigures('Explain it simply.', 'for a 14-year-old')).toEqual([]);
+});
+test('worn words in an ad are written again, never shown as a warning', async () => {
+  let runs = 0;
+  const a = await checkedRun(async () => { runs++; return ok('Unlock a seamless workout.'); }, given);
+  expect([runs, a.outputs]).toEqual([2, ['Unlock a seamless workout.']]);
+});
+
+test('a made-up offer in an ad inside a report runs again', async () => {
+  let runs = 0;
+  const a = await checkedRun(async () => ok(runs++ ? '**Headline:** Shoes on sale' : '**Headline:** 30% off shoes'), { text: 'Shoes on sale', isCopy: false });
+  expect([runs, a.outputs]).toEqual([2, ['**Headline:** Shoes on sale']]);
+});
+
+test('asking for data that is already there runs again', async () => {
+  let runs = 0;
+  const a = await checkedRun(async () => ok(runs++ ? 'Cut the $95 keyword.' : 'To do this I need:\n- clicks'), { text: 'free plan, $95, 120 clicks, 0 conversions\nshoes, $210, 180 clicks, 6 conversions', isCopy: false });
+  expect([runs, a.outputs]).toEqual([2, ['Cut the $95 keyword.']]);
 });

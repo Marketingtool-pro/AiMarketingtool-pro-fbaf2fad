@@ -1,4 +1,5 @@
-import { inventedFacts, unbackedClaims } from './claimCheck';
+import { costAsPrice, inventedFacts, unbackedClaims } from './claimCheck';
+import { rowFacts } from './rowFacts';
 import { missingParts, tidyAnswer } from './answerParts';
 import { corrections, wrongSums } from './sumCheck';
 import { wrongTotals } from './totalCheck';
@@ -19,8 +20,30 @@ interface Given {
   deliverable?: string;
 }
 
+/** Worn sales words. They make a text sound like every other one. */
+const WORN = /\b(?:unlock|unleash|elevate|game-?changer|seamless(?:ly)?|(?:to the )?next level|cutting-edge|look no further|dive into|hassle-free|worry-free|revolutioni[sz]e)\b/gi;
+
+function wornWords(text: string, given: string): string[] {
+  const own = given.toLowerCase();
+  return [...new Set((text.match(WORN) ?? []).map((w) => w.toLowerCase()))].filter((w) => !own.includes(w));
+}
+
+/** The user's own figures, when the answer uses not one of them. */
+export function unusedFigures(text: string, given: string): string[] {
+  const figures = [...new Set(given.match(/[$€£₹]?\d+(?:,\d{3})*(?:\.\d+)?%?/g) ?? [])].filter((f) => f.replace(/\D/g, '').length > 1 || /[$€£₹%]/.test(f));
+  const bare = (s: string) => s.replace(/[$€£₹,%]/g, '');
+  const used = new Set((text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(bare));
+  return figures.length < 2 || figures.some((f) => used.has(bare(f))) ? [] : figures.slice(0, 6);
+}
+
 interface Problems {
   cut: boolean;
+  /** Holds text for buyers, so a made-up offer must go. */
+  ad: boolean;
+  /** Asks for results the user already pasted. */
+  asksAgain: boolean;
+  worn: string[];
+  unused: string[];
   sums: string[];
   claims: string[];
   facts: string[];
@@ -50,18 +73,25 @@ export function endsInCutTable(text: string): boolean {
   return columns(lines[lines.length - 1]) < columns(lines[start]);
 }
 
+const HAS_AD = /\b(?:primary text|headlines?)\b|\bad:/i;
+
 function problems(text: string, given: Given): Problems {
   return {
     cut: text.split('\u0000').some(endsInCutTable),
+    ad: given.isCopy || HAS_AD.test(text),
+    worn: given.isCopy ? wornWords(text, given.text) : [],
+    unused: given.isCopy ? [] : unusedFigures(text, given.text),
     sums: [...corrections(wrongSums(text)), ...text.split('\u0000').flatMap(wrongTotals)],
     claims: unbackedClaims(text, given.text, !given.isCopy),
-    facts: inventedFacts(text, given.text),
+    facts: [...inventedFacts(text, given.text), ...(given.isCopy || HAS_AD.test(text) ? costAsPrice(text, given.text) : [])],
+    asksAgain: /\bto do this i need\b/i.test(text) && rowFacts(given.text).length > 0,
     missing: [...new Set(text.split('\u0000').flatMap((o) => missingParts(o, given.deliverable ?? '')))],
   };
 }
 
-// An offer in a plan is only an idea: it gets a note, not a second run.
-const count = (p: Problems, given: Given) => (p.cut ? 100 : 0) + p.sums.length + p.facts.length + p.missing.length + (given.isCopy ? p.claims.length : 0);
+// An offer in a plan is only an idea: it gets a note, not a second run. An ad
+// inside a report is an ad.
+const count = (p: Problems) => (p.cut ? 100 : 0) + p.sums.length + p.facts.length + p.missing.length + (p.worn.length ? 0.5 : 0) + (p.unused.length ? 1 : 0) + (p.asksAgain ? 10 : 0) + (p.ad ? p.claims.length : 0);
 const list = (lines: string[]) => lines.map((l) => `- ${l}`).join('\n');
 
 /**
@@ -73,20 +103,23 @@ export async function checkedRun<T extends Answer>(run: (addition: string) => Pr
   const tidy = (a: T): T => ({ ...a, outputs: a.outputs.map(tidyAnswer) });
   const first = tidy(await run(''));
   const found = problems(first.outputs.join('\u0000'), given);
-  if (!first.success || found.claims.length + count(found, given) === 0) return first;
+  if (!first.success || found.claims.length + count(found) === 0) return first;
 
-  const again = count(found, given) === 0 ? first : tidy(await run(
+  const again = count(found) === 0 ? first : tidy(await run(
     [
       found.cut ? 'Your last answer was cut off. Write every table in full, and keep cells short.' : '',
       found.sums.length ? `Use these results, worked out by a calculator, and everything that follows from them:\n${list(found.sums)}` : '',
       found.missing.length ? `These parts were missing. Write them too, each under its own label:\n${list(found.missing)}` : '',
       found.facts.length ? `You made these up. Leave them out or write a blank in [brackets]:\n${list(found.facts)}` : '',
+      found.asksAgain ? 'The user already gave all the data, it is under USER INPUT. Do not ask for it. Write the full answer now.' : '',
+      found.unused.length ? `You did not use the user's own figures. Build the answer on them: ${found.unused.join(', ')}` : '',
+      found.worn.length ? `Say these worn words in plain words instead: ${found.worn.join(', ')}` : '',
       found.claims.length ? `The user never said these things, so do not write them or anything like them:\n${list(found.claims)}` : '',
     ]
       .filter(Boolean)
       .join('\n\n'),
   ));
-  const better = again.success && count(problems(again.outputs.join('\u0000'), given), given) < count(found, given) ? again : first;
+  const better = again.success && count(problems(again.outputs.join('\u0000'), given)) < count(found) ? again : first;
 
   if (problems(better.outputs.join('\u0000'), given).cut) {
     return { ...better, success: false, outputs: [], error: 'The answer arrived incomplete. It was not counted. Please try again.' };

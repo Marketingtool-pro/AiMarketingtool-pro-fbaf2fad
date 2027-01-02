@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { inventedFacts, unbackedClaims } from './claimCheck';
+import { costAsPrice, inventedFacts, unbackedClaims } from './claimCheck';
 
 test('finds offers and proof the user never gave, from real answers', () => {
   expect(unbackedClaims('Up to 50% OFF on all gym wear!', 'Flash sale on gym wear, 24 hours')).toEqual(['Up to 50% OFF']);
@@ -38,4 +38,11 @@ test('finds reviews and crowds nobody mentioned, but not the advice to add one',
   expect(inventedFacts('60-day free returns and real customer reviews praising comfort.', 'Running shoes')).toEqual(['real customer reviews']);
   expect(inventedFacts('Countless users are smashing their goals.', 'Fitness app')).toEqual(['Countless users']);
   expect(inventedFacts('Proof: 1. Add a customer review or a test result.', 'Running shoes')).toEqual([]);
+});
+
+test('an ad cost must not turn into a price, from a real answer', () => {
+  const given = '"Shoes on sale. Buy now." CTR 0.9%, CPA $93.';
+  expect(costAsPrice('Stylish shoes, starting at just $93!', given)).toHaveLength(1);
+  expect(costAsPrice('Bring the CPA down from $93 to $75.', 'Shoes, $93. CPA $93.')).toEqual([]);
+  expect(costAsPrice('Shoes from just $79.', 'Shoes $79, CPA $20')).toEqual([]);
 });

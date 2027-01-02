@@ -582,6 +582,8 @@ export function isMfaRequiredError(error: any): boolean {
 }
 
 // Auth Functions
+let prefsQueue: Promise<unknown> = Promise.resolve();
+
 export const authService = {
   // Create Account
   async createAccount(email: string, password: string, name: string): Promise<Models.User<Models.Preferences>> {
@@ -951,8 +953,14 @@ export const authService = {
 
   // Email choices are kept on the account, next to any other preferences.
   async savePrefs(changes: Record<string, unknown>): Promise<Models.User<Models.Preferences>> {
-    const prefs = await account.getPrefs();
-    return await account.updatePrefs({ prefs: { ...prefs, ...changes } });
+    // One at a time: each save rewrites all preferences, so two at once would
+    // undo each other.
+    const save = prefsQueue.then(async () => {
+      const prefs = await account.getPrefs();
+      return await account.updatePrefs({ prefs: { ...prefs, ...changes } });
+    });
+    prefsQueue = save.catch(() => undefined);
+    return await save;
   },
 
   async listMfaFactors(): Promise<any> {
