@@ -11,7 +11,7 @@ import { businessFrom } from '../../utils/businessProfile';
 import { BorderRadius, Colors, Spacing } from '../../constants/theme';
 
 /** Makes a picture to go with an ad or post. One picture uses one generation. */
-const ResultPicture = ({ toolSlug, text }: { toolSlug: string; text: string }) => {
+const ResultPicture = ({ toolSlug, text, onPicture }: { toolSlug: string; text: string; onPicture?: (image: string) => void }) => {
   const { user, incrementGenerationsUsed } = useAuthStore();
   const usage = useUsage();
   const [picture, setPicture] = useState<GeneratedImage | null>(null);
@@ -30,6 +30,7 @@ const ResultPicture = ({ toolSlug, text }: { toolSlug: string; text: string }) =
         platform: /story/.test(toolSlug) ? 'instagram-story' : 'instagram-post',
       });
       setPicture(made);
+      onPicture?.(made.image);
       await incrementGenerationsUsed();
     } catch (e: any) {
       Alert.alert('No picture was made', e?.message || 'Please try again.');
@@ -43,7 +44,7 @@ const ResultPicture = ({ toolSlug, text }: { toolSlug: string; text: string }) =
 
   return (
     <View style={styles.box}>
-      {picture && <Image source={{ uri: picture.image }} style={styles.picture} contentFit="contain" accessibilityLabel="Created picture" />}
+      {picture && !onPicture && <Image source={{ uri: picture.image }} style={styles.picture} contentFit="contain" accessibilityLabel="Created picture" />}
       <View style={styles.row}>
         <TouchableOpacity style={styles.button} onPress={create} disabled={busy}>
           {busy ? <ActivityIndicator color={Colors.white} /> : <Feather name="image" size={16} color={Colors.white} />}

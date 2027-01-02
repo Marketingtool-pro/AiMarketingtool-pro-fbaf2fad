@@ -43,8 +43,8 @@ export type RootStackParamList = {
   ToolResult: { toolSlug: string; result: any; inputs?: Record<string, any>; fromHistory?: boolean };
   MemeGenerator: undefined;
   Settings: undefined;
-  /** makeAd: go on to the ad tool after saving. */
-  BusinessProfile: { makeAd?: boolean } | undefined;
+  /** makeWith: the tool to open, filled in, after saving. */
+  BusinessProfile: { makeWith?: string } | undefined;
   Subscription: undefined;
   Notifications: undefined;
   Terms: undefined;

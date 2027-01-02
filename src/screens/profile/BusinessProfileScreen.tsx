@@ -19,7 +19,7 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { importPage } from '../../services/pageImport';
 import { useAuthStore } from '../../store/authStore';
 import { BusinessProfile, MAX_FIELD_LENGTH, businessFrom } from '../../utils/businessProfile';
-import { adToolFor } from '../../utils/firstAd';
+import { factsToolFor } from '../../utils/firstAd';
 import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 
 type TextField = Exclude<keyof BusinessProfile, 'enabled' | 'link'>;
@@ -33,7 +33,7 @@ const FIELDS: { key: TextField; label: string; placeholder: string; lines: numbe
 
 const BusinessProfileScreen = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const makeAd = !!useRoute<RouteProp<RootStackParamList, 'BusinessProfile'>>().params?.makeAd;
+  const makeWith = useRoute<RouteProp<RootStackParamList, 'BusinessProfile'>>().params?.makeWith;
   const { user, savePrefs } = useAuthStore();
   const [form, setForm] = useState<BusinessProfile>(() => businessFrom(user?.prefs));
   const [reading, setReading] = useState(false);
@@ -61,7 +61,7 @@ const BusinessProfileScreen = () => {
     }
     try {
       await savePrefs({ business: form });
-      const ready = makeAd ? adToolFor(form) : null;
+      const ready = makeWith ? factsToolFor(makeWith, form) : null;
       if (ready) navigation.replace('ToolDetail', ready);
       else navigation.goBack();
     } catch {
@@ -127,7 +127,7 @@ const BusinessProfileScreen = () => {
           <Text style={styles.hint}>Saved in your account. Tools use it when you run them.</Text>
 
           <TouchableOpacity style={styles.save} onPress={save}>
-            <Text style={styles.saveText}>{makeAd ? 'Save and make my ad' : 'Save'}</Text>
+            <Text style={styles.saveText}>{makeWith ? 'Save and continue' : 'Save'}</Text>
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>

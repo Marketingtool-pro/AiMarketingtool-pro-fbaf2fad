@@ -33,6 +33,9 @@ import MarkdownText from '../../components/MarkdownText';
 import OutputToolbar from '../../components/tool-output/OutputToolbar';
 import EmptyState from '../../components/tool-output/EmptyState';
 import ResultPicture from '../../components/tool-output/ResultPicture';
+import AdPreview from '../../components/tool-output/AdPreview';
+import { adParts } from '../../utils/adParts';
+import { businessFrom } from '../../utils/businessProfile';
 
 
 // Character threshold — outputs longer than this start collapsed for readability,
@@ -70,6 +73,8 @@ const ToolResultScreen = () => {
   const [selectedOutput, setSelectedOutput] = useState<string | null>(outputs[0]?.id);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showFullContent, setShowFullContent] = useState(false);
+  const [pictures, setPictures] = useState<Record<string, string>>({});
+  const business = businessFrom(user?.prefs);
   const [isSaved, setIsSaved] = useState(!!fromHistory); // opened from History: already saved
 
   // Auto-save to history on mount
@@ -255,7 +260,7 @@ const ToolResultScreen = () => {
             onPress={() => setSelectedOutput(output.id)}
           >
             <Text style={[styles.tabText, selectedOutput === output.id && styles.tabTextActive]}>
-              Option {index + 1}
+              Version {index + 1}
             </Text>
             {output.liked && (
               <Feather name="heart" size={14} color={Colors.error} />
@@ -280,18 +285,21 @@ const ToolResultScreen = () => {
             onAction={tool && savedInputs ? handleRegenerate : () => navigation.goBack()}
           />
         )}
-        {outputs.map((output) => (
+        {outputs.map((output) => {
+          const ad = adParts(output.content);
+          return (
           <View
             key={output.id}
             style={[
               styles.outputCard,
-              selectedOutput === output.id && styles.outputCardSelected,
               selectedOutput !== output.id && styles.outputCardHidden,
             ]}
           >
             {/* Long results start collapsed; tap "Show full result" for the full output inline.
                 Rendered as formatted rich text (MarkdownText), not raw markdown source. */}
-            {isLargeOutput && !showFullContent ? (
+            {ad ? (
+              <AdPreview ad={ad} business={business.name} link={business.link} picture={pictures[output.id]} onCopied={resultKept} />
+            ) : isLargeOutput && !showFullContent ? (
               <>
                 {/* MOBILE_TOOLS_POLICY.md: "Clearly state when a preview is
                     shown." The collapsed view renders maxChars={1200} of a
@@ -318,7 +326,13 @@ const ToolResultScreen = () => {
               <MarkdownText content={output.content} />
             )}
 
-            {tool?.picture && !fromHistory && <ResultPicture toolSlug={tool.slug} text={output.content} />}
+            {tool?.picture && !fromHistory && (
+              <ResultPicture
+                toolSlug={tool.slug}
+                text={output.content}
+                onPicture={ad ? (image) => setPictures((p) => ({ ...p, [output.id]: image })) : undefined}
+              />
+            )}
 
             {/* Collapse toggle for already-expanded long results */}
             {isLargeOutput && showFullContent && (
@@ -368,9 +382,9 @@ const ToolResultScreen = () => {
                 compact equivalent for everything shorter, which previously
                 surfaced no web-app entry at all. */}
             {!isLargeOutput && (
-              <TouchableOpacity style={styles.desktopActionBtn} onPress={handleViewOnDesktop}>
-                <Feather name="external-link" size={16} color={Colors.white} />
-                <Text style={styles.desktopActionText}>Open in Web App</Text>
+              <TouchableOpacity style={[styles.desktopActionBtnOutline, { marginTop: Spacing.md }]} onPress={handleViewOnDesktop}>
+                <Feather name="external-link" size={16} color={Colors.accentLight} />
+                <Text style={styles.desktopActionOutlineText}>Open in Web App</Text>
               </TouchableOpacity>
             )}
 
@@ -385,29 +399,8 @@ const ToolResultScreen = () => {
               saved={isSaved}
             />
           </View>
-        ))}
-
-        {/* Word Count */}
-        <View style={styles.statsCard}>
-          <View style={styles.statRow}>
-            <Text style={styles.statLabel}>Words</Text>
-            <Text style={styles.statValue}>
-              {outputs.find(o => o.id === selectedOutput)?.content.split(/\s+/).filter(Boolean).length || 0}
-            </Text>
-          </View>
-          <View style={styles.statRow}>
-            <Text style={styles.statLabel}>Characters</Text>
-            <Text style={styles.statValue}>
-              {outputs.find(o => o.id === selectedOutput)?.content.length || 0}
-            </Text>
-          </View>
-          <View style={styles.statRow}>
-            <Text style={styles.statLabel}>Reading Time</Text>
-            <Text style={styles.statValue}>
-              {Math.ceil((outputs.find(o => o.id === selectedOutput)?.content.split(/\s+/).filter(Boolean).length || 0) / 200)} min
-            </Text>
-          </View>
-        </View>
+          );
+        })}
 
         <View style={styles.tipsCard}>
           <Text style={styles.tipsTitle}>Check before you use it</Text>
@@ -431,7 +424,7 @@ const ToolResultScreen = () => {
           style={styles.primaryButton}
           onPress={() => navigation.navigate('Main')}
         >
-          <LinearGradient colors={Gradients.primary} style={styles.primaryButtonGradient}>
+          <LinearGradient colors={Gradients.button} style={styles.primaryButtonGradient}>
             <Feather name="plus" size={20} color={Colors.white} />
             <Text style={styles.primaryButtonText}>New Generation</Text>
           </LinearGradient>
@@ -537,14 +530,7 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
   },
   outputCard: {
-    backgroundColor: Colors.card,
-    borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
     marginBottom: Spacing.md,
-  },
-  outputCardSelected: {
-    borderWidth: 2,
-    borderColor: Colors.secondary,
   },
   outputCardHidden: {
     display: 'none',
@@ -638,28 +624,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: Colors.secondary,
-  },
-  statsCard: {
-    backgroundColor: Colors.card,
-    borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
-    marginBottom: Spacing.md,
-  },
-  statRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  statLabel: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-  },
-  statValue: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: Colors.white,
   },
   tipsCard: {
     backgroundColor: Colors.secondary + '15',
