@@ -4,7 +4,7 @@ module.exports = [
     "name": "Academic Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered academic writer",
+    "description": "Drafts an essay or paper section with a clear argument.",
     "heroVideo": "/media/videos/4k-meta-universe-ai-intelligent-robot-4k-2025-12-09-07-47-47-utc.mp4",
     "tabs": [
       {
@@ -45,9 +45,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic and instructions",
         "type": "textarea",
-        "placeholder": "Describe your academic writer requirements...",
+        "placeholder": "e.g. Introduction for a 2nd-year essay on remote work and productivity. Argue that hybrid works best.",
         "required": true
       },
       {
@@ -70,14 +70,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title; thesis in one sentence; the section in academic style with topic sentences; \"Sources to find\" listing the kind of source each claim needs. Never invent a citation, author or study.",
+    "variations": 1
   },
   {
     "slug": "ad-audit-tool",
     "name": "Ad Audit Tool",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Audit every ad in your Google Ads account. Identify underperforming ads, policy violations, missing extensions, and ad copy issues across all campaigns with actionable fix recommendations.",
+    "description": "Reviews the Google ads you paste and rewrites the weak ones.",
     "heroVideo": "",
     "tabs": [
       {
@@ -118,9 +120,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ads to Audit",
+        "label": "Ads to review",
         "type": "textarea",
-        "placeholder": "Paste your ad headlines and descriptions, or describe which campaigns to audit...",
+        "placeholder": "Paste each ad: headlines, descriptions and, if you have them, clicks, CTR and conversions.",
         "required": true
       },
       {
@@ -143,14 +145,16 @@ module.exports = [
         "placeholder": "e.g. ecommerce, SaaS, healthcare",
         "required": false
       }
-    ]
+    ],
+    "output": "\"Verdict\" in two lines; a table with one row per ad (ad, main problem, fix, priority High/Medium/Low); a rewritten version of the two weakest ads with headlines up to 30 characters and descriptions up to 90; policy risks found in the wording.",
+    "variations": 1
   },
   {
     "slug": "ad-copy-analyzer",
     "name": "Ad Copy Analyzer",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered ad copy analyzer",
+    "description": "Scores your ad copy line by line and gives you a stronger version.",
     "heroVideo": "/media/videos/AI%20Shortcut%2030KMonth%20Passive%20System%20-%20AI%20Shortcut%2030KMonth%20Passi.mp4",
     "tabs": [
       {
@@ -191,19 +195,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your ad copy",
         "type": "textarea",
-        "placeholder": "Describe your ad copy analyzer requirements...",
+        "placeholder": "Paste the ad, and say who it is for and where it runs (e.g. Facebook feed, women 30-45).",
         "required": true
       }
-    ]
+    ],
+    "output": "\"What works\"; \"What holds it back\", quoting the exact words; a table for hook, clarity, benefit, proof and call to action with a 1-5 mark and the reason; the improved ad ready to paste.",
+    "variations": 1
   },
   {
     "slug": "ad-copy-sentiment-analyzer",
     "name": "Ad Copy Sentiment Analyzer",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered ad copy sentiment analyzer",
+    "description": "Shows how your ad copy feels to a reader and how to change that feeling.",
     "heroVideo": "/media/videos/Ai%20Business%20Video%20%281%29.mp4",
     "tabs": [
       {
@@ -244,19 +250,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your ad copy",
         "type": "textarea",
-        "placeholder": "Describe your ad copy sentiment analyzer requirements...",
+        "placeholder": "Paste the ad and the feeling you want, e.g. calm trust for a dental clinic.",
         "required": true
       }
-    ]
+    ],
+    "output": "Overall feeling in one line; a table of phrase, feeling it gives and keep or change; words that may put people off; two rewrites, each labelled with the feeling it aims for.",
+    "variations": 1
   },
   {
     "slug": "ad-fatigue-detector",
     "name": "Ad Fatigue Detector",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered ad fatigue detector",
+    "description": "Tells you if an ad is worn out, from the numbers you paste.",
     "heroVideo": "/media/videos/Ai%20Business%20Video%20%282%29.mp4",
     "tabs": [
       {
@@ -297,19 +305,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Ad results over time",
         "type": "textarea",
-        "placeholder": "Describe your ad fatigue detector requirements...",
+        "placeholder": "e.g. Week 1: CTR 2.1%, frequency 1.4, CPC $0.80. Week 4: CTR 0.9%, frequency 4.6, CPC $1.70.",
         "required": true
       }
-    ]
+    ],
+    "output": "Verdict: Fresh, Tiring or Worn out; a table of each number with first value, latest value and change in percent, worked out only from the input; what to do today; three new hooks that keep the same offer.",
+    "variations": 1
   },
   {
     "slug": "ad-group-audit",
     "name": "Ad Group Audit",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Analyze your ad group structure for keyword-to-ad relevance, theme tightness, and Quality Score impact. Find bloated ad groups that need splitting and dormant ones to pause.",
+    "description": "Checks whether your ad groups are tight and shows how to split them.",
     "heroVideo": "",
     "tabs": [
       {
@@ -350,9 +360,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Group Details",
+        "label": "Ad groups and keywords",
         "type": "textarea",
-        "placeholder": "List your ad groups with keyword counts, or describe your account structure...",
+        "placeholder": "e.g. Ad group \"Shoes\": running shoes, leather boots, kids sandals, buy shoes online.",
         "required": true
       },
       {
@@ -375,14 +385,16 @@ module.exports = [
         "placeholder": "50",
         "required": false
       }
-    ]
+    ],
+    "output": "Verdict; a table of ad group, problem and action; the new structure as ad group names with their keywords; one ad headline idea per new group up to 30 characters.",
+    "variations": 1
   },
   {
     "slug": "ad-intelligence-software",
     "name": "Ad Intelligence Software",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered ad intelligence software",
+    "description": "Breaks down competitor ads you paste and finds your opening.",
     "heroVideo": "/media/videos/Ai%20Business%20Video%20%284%29.mp4",
     "tabs": [
       {
@@ -423,19 +435,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Competitor ads",
         "type": "textarea",
-        "placeholder": "Describe your ad intelligence software requirements...",
+        "placeholder": "Paste 2-5 competitor ads and say what you sell.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of ad, promise, audience, offer and call to action; patterns they share; what none of them say; three ad angles for the user that fill that gap, each with a headline and first line.",
+    "variations": 1
   },
   {
     "slug": "ad-testing-tools",
     "name": "Ad Testing Tools",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered ad testing tools",
+    "description": "Plans your next ad test: what to change, how long, how to judge it.",
     "heroVideo": "/media/videos/Ai%20Business%20Video%20%285%29.mp4",
     "tabs": [
       {
@@ -476,19 +490,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What you want to test",
         "type": "textarea",
-        "placeholder": "Describe your ad testing tools requirements...",
+        "placeholder": "e.g. Facebook ad for a yoga class, CTR 1.1%, $20 a day. Want more sign-ups.",
         "required": true
       }
-    ]
+    ],
+    "output": "Hypothesis in one sentence; the one thing to change; control and variant written in full; what to measure; when to stop and how to call a winner; what to test after this.",
+    "variations": 1
   },
   {
     "slug": "ads-launcher",
     "name": "Ads Launcher",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered ads launcher",
+    "description": "Gives you a complete ad to paste into Ads Manager, with a launch checklist.",
     "heroVideo": "/media/videos/Ai%20Business%20Video.mp4",
     "tabs": [
       {
@@ -529,19 +545,22 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What you are launching",
         "type": "textarea",
-        "placeholder": "Describe your ads launcher requirements...",
+        "placeholder": "e.g. 20% off first facial at our Austin salon, until Friday, $15 a day.",
         "required": true
       }
-    ]
+    ],
+    "output": "Campaign objective; audience; budget; three ads, each with primary text up to 125 characters, headline up to 40 and button; a launch checklist in order.",
+    "variations": 1,
+    "picture": true
   },
   {
     "slug": "ads-rotation-agent",
     "name": "Ads Rotation Agent",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ads rotation agent",
+    "description": "Plans which ads to run, rest and replace.",
     "heroVideo": "/media/videos/Boost%20Chat%20Widget%20Performance%20with%20Smart%20chatbot%20app%20Automation%20%281%29.mp4",
     "tabs": [
       {
@@ -582,19 +601,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your ads and results",
         "type": "textarea",
-        "placeholder": "Describe your ads rotation agent requirements...",
+        "placeholder": "List each ad with spend, CTR and conversions.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of ad and decision (keep, rest, replace) with the reason from its numbers; a four-week rotation plan; two replacement ads in full for the weakest one.",
+    "variations": 1
   },
   {
     "slug": "advanced-ad-analyzer",
     "name": "Advanced Ad Analyzer",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered advanced ad analyzer",
+    "description": "Deep review of one ad: message, audience fit, offer and next test.",
     "heroVideo": "/media/videos/Boost%20Chat%20Widget%20Performance%20with%20Smart%20chatbot%20app%20Automation%20%282%29.mp4",
     "tabs": [
       {
@@ -635,19 +656,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "The ad and its results",
         "type": "textarea",
-        "placeholder": "Describe your advanced ad analyzer requirements...",
+        "placeholder": "Paste the ad text, describe the image, and add spend, clicks, CTR and sales if you have them.",
         "required": true
       }
-    ]
+    ],
+    "output": "Verdict; message, audience fit, offer and call to action each with one finding and one fix; the biggest leak in the numbers given; the improved ad; the next test.",
+    "variations": 1
   },
   {
     "slug": "affiliate-marketing-copy",
     "name": "Affiliate Marketing Copy",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "Generate high-converting affiliate marketing copy",
+    "description": "Writes honest affiliate copy that earns the click.",
     "heroVideo": "/media/videos/Boost%20Chat%20Widget%20Performance%20with%20Smart%20chatbot%20app%20Automation%20%283%29.mp4",
     "tabs": [
       {
@@ -688,19 +711,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and audience",
         "type": "textarea",
-        "placeholder": "Describe your affiliate marketing copy requirements...",
+        "placeholder": "e.g. A $49 standing desk converter, for people with back pain who work at home.",
         "required": true
       }
-    ]
+    ],
+    "output": "Headline; short review-style copy covering who it is for, what it does well and one honest limit; call to action; a one-line affiliate disclosure. Do not claim personal use unless the user said so.",
+    "variations": 3
   },
   {
     "slug": "ai-ad-management-tools",
     "name": "Ai Ad Management Tools",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ai ad management tools",
+    "description": "Turns your ad account notes into a weekly management plan.",
     "heroVideo": "/media/videos/Boost%20Chat%20Widget%20Performance%20with%20Smart%20chatbot%20app%20Automation%20%284%29.mp4",
     "tabs": [
       {
@@ -741,19 +766,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your account today",
         "type": "textarea",
-        "placeholder": "Describe your ai ad management tools requirements...",
+        "placeholder": "e.g. 4 Google campaigns, $3,000 a month, CPA $42, target $30, no time to check daily.",
         "required": true
       }
-    ]
+    ],
+    "output": "What to fix first and why; a weekly checklist by day; rules to set up written as IF and THEN; what to report each week.",
+    "variations": 1
   },
   {
     "slug": "ai-ads-generator",
     "name": "Ai Ads Generator",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ai ads generator",
+    "description": "Writes ready-to-run ads for your product.",
     "heroVideo": "/media/videos/Boost%20Chat%20Widget%20Performance%20with%20Smart%20chatbot%20app%20Automation.mp4",
     "tabs": [
       {
@@ -794,19 +821,22 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and offer",
         "type": "textarea",
-        "placeholder": "Describe your ai ads generator requirements...",
+        "placeholder": "e.g. Handmade soy candles, $24, free shipping over $50, for gift buyers.",
         "required": true
       }
-    ]
+    ],
+    "output": "One complete ad: angle name, primary text, headline up to 40 characters, description up to 30, button, and the image or video to show in one sentence. Each variation must use a different angle.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "ai-advertising-suite",
     "name": "Ai Advertising Suite",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ai advertising suite",
+    "description": "Builds a small campaign across channels from one brief.",
     "heroVideo": "/media/videos/Campaign%20Improvement%20Breakdown.mp4",
     "tabs": [
       {
@@ -847,19 +877,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Campaign brief",
         "type": "textarea",
-        "placeholder": "Describe your ai advertising suite requirements...",
+        "placeholder": "e.g. Launching a dog-walking service in Denver, $500 a month, want 20 clients.",
         "required": true
       }
-    ]
+    ],
+    "output": "Main message; a table of channel, role, budget share and why; one finished ad per channel; what to check after seven days.",
+    "variations": 1
   },
   {
     "slug": "ai-campaign-manager",
     "name": "Ai Campaign Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "AI-driven campaign management that monitors, adjusts, and optimizes your Google Ads campaigns automatically. Set goals and let AI handle bid adjustments, budget shifts, and ad rotations.",
+    "description": "Plans bids, budget and ads for a Google campaign from your goal and results.",
     "heroVideo": "",
     "tabs": [
       {
@@ -902,7 +934,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Goals",
         "type": "textarea",
-        "placeholder": "Describe your campaign objectives, current performance, and what you want AI to manage...",
+        "placeholder": "e.g. Search campaign for a plumber, 30 leads a month, CPA $55, want $40.",
         "required": true
       },
       {
@@ -932,14 +964,16 @@ module.exports = [
         "placeholder": "5000",
         "required": false
       }
-    ]
+    ],
+    "output": "Diagnosis; campaign settings to use; bid and budget changes with amounts worked out from the input; three headlines and two descriptions inside Google limits; what to check in 7 and 14 days.",
+    "variations": 1
   },
   {
     "slug": "ai-creative-director",
     "name": "Ai Creative Director",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "AI-powered creative director that analyzes your brand guidelines, audience preferences, and campaign objectives to generate strategic creative briefs and visual direction for Facebook and Instagram ads.",
+    "description": "Writes a creative brief your designer can work from today.",
     "heroVideo": "",
     "tabs": [
       {
@@ -982,7 +1016,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Brand & Campaign Brief",
         "type": "textarea",
-        "placeholder": "Describe your brand, target audience, campaign objective, and any creative preferences",
+        "placeholder": "e.g. Organic baby food, warm and calm look, new parents, goal is first orders.",
         "required": true
       },
       {
@@ -1010,14 +1044,17 @@ module.exports = [
           "Video-First"
         ]
       }
-    ]
+    ],
+    "output": "Big idea in one line; audience insight; tone; three concepts, each with visual, headline and text on image; do and do not list; formats and sizes to make.",
+    "variations": 1,
+    "picture": true
   },
   {
     "slug": "ai-media-buyer",
     "name": "Ai Media Buyer",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ai media buyer",
+    "description": "Plans where to put your ad money and when to move it.",
     "heroVideo": "/media/videos/Custom%20ChatGPT%20Chatbots%20for%20Businesses%20%282%29.mp4",
     "tabs": [
       {
@@ -1058,19 +1095,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Budget, goal and past results",
         "type": "textarea",
-        "placeholder": "Describe your ai media buyer requirements...",
+        "placeholder": "e.g. $2,000 a month, online course at $99, Facebook CPA $35, Google not tried.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of channel, monthly amount and reason that adds up to the budget given; test phase and scale phase; rules for moving money; the numbers that decide it.",
+    "variations": 1
   },
   {
     "slug": "ai-paid-social-manager",
     "name": "Ai Paid Social Manager",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "AI-powered paid social media campaign manager that automates ad creation, audience targeting, budget allocation, and performance optimization across Instagram, Facebook, TikTok, and LinkedIn simultaneously.",
+    "description": "Plans paid social across platforms with ads for each one.",
     "heroVideo": "",
     "tabs": [
       {
@@ -1113,7 +1152,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Brief",
         "type": "textarea",
-        "placeholder": "Describe your campaign objective, target audience, budget, and which platforms to include",
+        "placeholder": "e.g. New protein bar, gym-goers 20-35, $1,500 a month, Instagram and TikTok.",
         "required": true
       },
       {
@@ -1134,14 +1173,16 @@ module.exports = [
         "type": "number",
         "placeholder": "3000"
       }
-    ]
+    ],
+    "output": "A table of platform, audience, budget and format; one finished ad per platform in that platform's style; a two-week posting and checking plan.",
+    "variations": 1
   },
   {
     "slug": "ai-performance-marketer",
     "name": "Ai Performance Marketer",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ai performance marketer",
+    "description": "Finds the weakest step in your funnel and tells you what to do.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%281%29.mp4",
     "tabs": [
       {
@@ -1182,19 +1223,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your funnel numbers",
         "type": "textarea",
-        "placeholder": "Describe your ai performance marketer requirements...",
+        "placeholder": "e.g. 10,000 visits, 300 add to cart, 60 orders, $4,000 spend, $65 average order.",
         "required": true
       }
-    ]
+    ],
+    "output": "Rates for each step, worked out from the input with the sum shown; the weakest step; three fixes ordered by effect and effort; what the result would be if that step improved, shown as a clearly labelled estimate.",
+    "variations": 1
   },
   {
     "slug": "ai-task-prioritizer",
     "name": "Ai Task Prioritizer",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered ai task prioritizer",
+    "description": "Sorts your to-do list by impact and effort.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%2810%29.mp4",
     "tabs": [
       {
@@ -1235,19 +1278,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your tasks and deadline",
         "type": "textarea",
-        "placeholder": "Describe your ai task prioritizer requirements...",
+        "placeholder": "Paste your list, one task per line, and say your main goal this week.",
         "required": true
       }
-    ]
+    ],
+    "output": "\"Do first\", \"Plan\", \"Hand over\" and \"Drop\" lists, each task with a short reason; a plan for today with no more than three main tasks.",
+    "variations": 1
   },
   {
     "slug": "api-documentation-generator",
     "name": "Api Documentation Generator",
     "badge": "Developer",
     "badgeColor": "#a0aec0",
-    "description": "AI-powered api documentation generator",
+    "description": "Turns an endpoint or code into clear API docs.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%2811%29.mp4",
     "tabs": [
       {
@@ -1288,19 +1333,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Endpoint or code",
         "type": "textarea",
-        "placeholder": "Describe your api documentation generator requirements...",
+        "placeholder": "Paste the route, parameters and an example response.",
         "required": true
       }
-    ]
+    ],
+    "output": "Endpoint and purpose; a parameter table with name, type, required and meaning; example request; example response; errors. Mark anything not in the input as \"not given\".",
+    "variations": 1
   },
   {
     "slug": "article-generator",
     "name": "Article Generator",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered article generator",
+    "description": "Writes a full article ready to edit and publish.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%2812%29.mp4",
     "tabs": [
       {
@@ -1341,9 +1388,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic, reader and angle",
         "type": "textarea",
-        "placeholder": "Describe your article generator requirements...",
+        "placeholder": "e.g. How small cafes can keep staff longer. For owners. Practical, no theory.",
         "required": true
       },
       {
@@ -1366,14 +1413,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title; a short opening that names the reader's problem; sections with headings and concrete steps; a closing with one action. No invented figures or quotes.",
+    "variations": 1
   },
   {
     "slug": "article-rewriter",
     "name": "Article Rewriter",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered article rewriter",
+    "description": "Rewrites your article in fresh words and keeps the meaning.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%282%29.mp4",
     "tabs": [
       {
@@ -1414,9 +1463,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your article",
         "type": "textarea",
-        "placeholder": "Describe your article rewriter requirements...",
+        "placeholder": "Paste the article, and say what should change: clearer, shorter, friendlier.",
         "required": true
       },
       {
@@ -1439,14 +1488,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "The rewritten article only, with the same facts, names and numbers; then \"What changed\" in three bullets.",
+    "variations": 1
   },
   {
     "slug": "article-summarizer",
     "name": "Article Summarizer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered article summarizer",
+    "description": "Shortens a long text to what matters.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%283%29.mp4",
     "tabs": [
       {
@@ -1487,9 +1538,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Text to summarize",
         "type": "textarea",
-        "placeholder": "Describe your article summarizer requirements...",
+        "placeholder": "Paste the article or report here.",
         "required": true
       },
       {
@@ -1512,14 +1563,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Summary in two sentences; key points as bullets; figures and dates mentioned; anything the text leaves open.",
+    "variations": 1
   },
   {
     "slug": "audience-optimization-tool",
     "name": "Audience Optimization Tool",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
-    "description": "Optimize your Google Ads audience targeting. Analyze audience segment performance, find high-value custom segments, and refine in-market and affinity audiences for better ROAS.",
+    "description": "Improves your Google Ads audiences from your setup and results.",
     "heroVideo": "",
     "tabs": [
       {
@@ -1562,7 +1615,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Audience Strategy",
         "type": "textarea",
-        "placeholder": "Describe your current audience setup: segments used, observation vs targeting, performance data...",
+        "placeholder": "e.g. In-market \"Home renovation\": 400 clicks, 6 leads. Remarketing: 90 clicks, 9 leads.",
         "required": true
       },
       {
@@ -1591,14 +1644,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of audience, result and decision (raise, keep, lower, exclude); audiences to add with the reason; observation or targeting advice for each; next step.",
+    "variations": 1
   },
   {
     "slug": "auto-scaling-budget-tool",
     "name": "Auto Scaling Budget Tool",
     "badge": "Budget",
     "badgeColor": "#48bb78",
-    "description": "Automatically scale budgets based on campaign performance. Increase spend on high-ROAS campaigns and reduce spend on underperformers with configurable rules and safety limits.",
+    "description": "Writes safe rules for raising and cutting budgets.",
     "heroVideo": "",
     "tabs": [
       {
@@ -1641,7 +1696,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Scaling Strategy",
         "type": "textarea",
-        "placeholder": "Describe your scaling needs: which campaigns to scale, performance thresholds, budget limits...",
+        "placeholder": "e.g. Scale campaigns with ROAS over 4, never above $200 a day, stop if CPA is over $35.",
         "required": true
       },
       {
@@ -1663,14 +1718,16 @@ module.exports = [
         "placeholder": "20",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of rules with condition, action, limit and how often; a worked example using the numbers given; a safety stop; where to set the rules up in Google Ads.",
+    "variations": 1
   },
   {
     "slug": "automated-ad-launch-tool",
     "name": "Automated Ad Launch Tool",
     "badge": "Advertising",
     "badgeColor": "#e53e3e",
-    "description": "AI-powered automated ad launch tool",
+    "description": "Prepares a batch of ads so you can launch in one sitting.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%286%29.mp4",
     "tabs": [
       {
@@ -1711,19 +1768,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product, offer and audiences",
         "type": "textarea",
-        "placeholder": "Describe your automated ad launch tool requirements...",
+        "placeholder": "e.g. Online yoga pass, $15 a month, for new mums and for office workers.",
         "required": true
       }
-    ]
+    ],
+    "output": "A naming pattern; a table of ad name, audience, headline, primary text and button for six ads; the upload order; checks before pressing publish.",
+    "variations": 1
   },
   {
     "slug": "autonomous-marketing-manager",
     "name": "Autonomous Marketing Manager",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered autonomous marketing manager",
+    "description": "Gives you a 30-day marketing plan you can follow alone.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%288%29.mp4",
     "tabs": [
       {
@@ -1764,19 +1823,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your business and goal",
         "type": "textarea",
-        "placeholder": "Describe your autonomous marketing manager requirements...",
+        "placeholder": "e.g. Home bakery in Leeds, 20 orders a month, want 50, two hours a day.",
         "required": true
       }
-    ]
+    ],
+    "output": "Goal and the one number to watch; week-by-week plan with daily tasks that fit the time given; ready text for the first three posts or messages; when to change course.",
+    "variations": 1
   },
   {
     "slug": "backlink-outreach-email-generator",
     "name": "Backlink Outreach Email Generator",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered backlink outreach email generator",
+    "description": "Writes a short outreach email that gets read.",
     "heroVideo": "/media/videos/Digital%20Marketing%20Tips%20for%20Beginners%20Social%20Media%20Growth%20Strateg%20%289%29.mp4",
     "tabs": [
       {
@@ -1847,14 +1908,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Subject line; an email under 120 words that names the page, says what is useful to their readers and asks for one thing; a follow-up under 50 words. Do not pretend to have read something the user did not describe.",
+    "variations": 3
   },
   {
     "slug": "bid-optimization-engine",
     "name": "Bid Optimization Engine",
     "badge": "Budget",
     "badgeColor": "#48bb78",
-    "description": "Optimize bids across your Google Ads account with advanced algorithms. Adjust bids by keyword, device, location, time of day, and audience to maximize conversions within your budget.",
+    "description": "Suggests bid changes by keyword, device, place and time.",
     "heroVideo": "",
     "tabs": [
       {
@@ -1897,7 +1960,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Bid Strategy Details",
         "type": "textarea",
-        "placeholder": "Describe your current bidding setup: strategy type, target metrics, manual or automated...",
+        "placeholder": "e.g. Mobile CPA $60, desktop CPA $30, evenings convert best, manual CPC.",
         "required": true
       },
       {
@@ -1921,14 +1984,16 @@ module.exports = [
         "placeholder": "25",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of segment, result, suggested change in percent and reason; the strategy to use now and when to switch; risks; when to check again.",
+    "variations": 1
   },
   {
     "slug": "bid-suggestions-tool",
     "name": "Bid Suggestions Tool",
     "badge": "Budget",
     "badgeColor": "#48bb78",
-    "description": "Get data-driven bid recommendations for every keyword in your account. Based on historical conversion data, competitive landscape, and your target CPA to suggest optimal max CPC bids.",
+    "description": "Works out a sensible max CPC for each keyword.",
     "heroVideo": "",
     "tabs": [
       {
@@ -1971,7 +2036,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Keywords & Current Bids",
         "type": "textarea",
-        "placeholder": "List keywords with current bids and performance, or describe what you need bid suggestions for...",
+        "placeholder": "e.g. emergency plumber: CPC $9, 120 clicks, 8 leads. Target CPA $80.",
         "required": true
       },
       {
@@ -1993,14 +2058,16 @@ module.exports = [
         "placeholder": "100",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, conversion rate, highest CPC that still meets the target CPA (target CPA times conversion rate) and suggestion; keywords with too little data to judge; next step.",
+    "variations": 1
   },
   {
     "slug": "blog-conclusion-writer",
     "name": "Blog Conclusion Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered blog conclusion writer",
+    "description": "Writes an ending that sums up and moves the reader to act.",
     "heroVideo": "/media/videos/Facebook%20Instagram%20Ads%20Setup%20for%20Growth%20%282%29.mp4",
     "tabs": [
       {
@@ -2041,9 +2108,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your post and the action you want",
         "type": "textarea",
-        "placeholder": "Describe your blog conclusion writer requirements...",
+        "placeholder": "Paste the post or its main points. Action: book a free call.",
         "required": true
       },
       {
@@ -2066,14 +2133,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "One conclusion of 80-150 words with the main point in new words, why it matters and one call to action.",
+    "variations": 3
   },
   {
     "slug": "blog-intro-writer",
     "name": "Blog Intro Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered blog intro writer",
+    "description": "Writes an opening that makes people read on.",
     "heroVideo": "/media/videos/Facebook%20Instagram%20Ads%20Setup%20for%20Growth%20%283%29.mp4",
     "tabs": [
       {
@@ -2114,9 +2183,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic and reader",
         "type": "textarea",
-        "placeholder": "Describe your blog intro writer requirements...",
+        "placeholder": "e.g. Why indoor plants die. For beginners who already killed two.",
         "required": true
       },
       {
@@ -2139,14 +2208,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "One introduction of 60-120 words that opens with the reader's problem, promises what they will get and leads into the post. Each variation uses a different kind of opening.",
+    "variations": 3
   },
   {
     "slug": "blog-outline-writer",
     "name": "Blog Outline Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered blog outline writer",
+    "description": "Builds an outline you can write from straight away.",
     "heroVideo": "/media/videos/Facebook%20Instagram%20Ads%20Setup%20for%20Growth%20%284%29.mp4",
     "tabs": [
       {
@@ -2187,9 +2258,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic, reader and goal",
         "type": "textarea",
-        "placeholder": "Describe your blog outline writer requirements...",
+        "placeholder": "e.g. Choosing a wedding photographer. Couples on a budget. Goal: enquiries.",
         "required": true
       },
       {
@@ -2212,14 +2283,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Working title; search question it answers; headings with two or three points under each; examples to add; call to action; suggested length per section.",
+    "variations": 1
   },
   {
     "slug": "blog-post-ideas",
     "name": "Blog Post Ideas",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered blog post ideas",
+    "description": "Gives you blog ideas your customers would really search for.",
     "heroVideo": "/media/videos/Facebook%20Instagram%20Ads%20Setup%20for%20Growth.mp4",
     "tabs": [
       {
@@ -2260,9 +2333,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Business and customers",
         "type": "textarea",
-        "placeholder": "Describe your blog post ideas requirements...",
+        "placeholder": "e.g. Dog groomer in Bristol, customers worry about nervous dogs.",
         "required": true
       },
       {
@@ -2285,14 +2358,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Ten ideas in a table: title, question it answers, reader stage (learning, comparing, ready to buy). Then the three to write first and why.",
+    "variations": 1
   },
   {
     "slug": "blog-writer",
     "name": "Blog Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "AI-powered blog post generation",
+    "description": "Writes a complete blog post, ready to edit and publish.",
     "heroVideo": "/media/videos/Facebook%20and%20Instagram%20ads%20setup%20for%20scalable%20growth%20conversions%20%281%29.mp4",
     "tabs": [
       {
@@ -2333,9 +2408,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic, reader and key points",
         "type": "textarea",
-        "placeholder": "Describe your blog writer requirements...",
+        "placeholder": "e.g. 5 signs your boiler needs a service. Homeowners. Mention our $79 check.",
         "required": true
       },
       {
@@ -2358,14 +2433,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title; meta description up to 155 characters; introduction; sections with headings, concrete advice and examples; conclusion with a call to action. No invented statistics.",
+    "variations": 1
   },
   {
     "slug": "brand-identity-builder",
     "name": "Brand Identity Builder",
     "badge": "Branding",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered brand identity builder with logo, colors, and style guide",
+    "description": "Defines your brand: name feel, colours, fonts, voice and logo direction.",
     "heroVideo": "/media/videos/4k-meta-universe-ai-intelligent-robot-4k-2025-12-09-07-47-47-utc.mp4",
     "tabs": [
       {
@@ -2392,9 +2469,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your business and the feeling you want",
         "type": "textarea",
-        "placeholder": "Describe your brand identity builder requirements...",
+        "placeholder": "e.g. Eco cleaning products, honest and fresh, young families.",
         "required": true
       },
       {
@@ -2411,14 +2488,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "Brand idea in one line; personality in three words with meaning; colour palette with names and hex codes and where to use each; font pairing; logo directions in words; voice with example lines. Say that the logo itself must be drawn separately.",
+    "variations": 1
   },
   {
     "slug": "brand-safety-monitor",
     "name": "Brand Safety Monitor",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered brand safety monitor",
+    "description": "Checks a post or placement for risks to your brand.",
     "heroVideo": "/media/videos/Facebook%20and%20Instagram%20ads%20setup%20for%20scalable%20growth%20conversions%20%282%29.mp4",
     "tabs": [
       {
@@ -2459,19 +2538,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Text, partner or placement to check",
         "type": "textarea",
-        "placeholder": "Describe your brand safety monitor requirements...",
+        "placeholder": "Paste the post, or name the site or creator and what they publish.",
         "required": true
       }
-    ]
+    ],
+    "output": "Risk level with the reason; a table of risk, where it appears and what to do; safer wording; what the user still has to check themselves. Judge only what was pasted.",
+    "variations": 1
   },
   {
     "slug": "brand-voice-generator",
     "name": "Brand Voice Generator",
     "badge": "Branding",
     "badgeColor": "#f6ad55",
-    "description": "Create consistent brand voice guidelines",
+    "description": "Writes a voice guide that keeps every text sounding like you.",
     "heroVideo": "/media/videos/Facebook%20and%20Instagram%20ads%20setup%20for%20scalable%20growth%20conversions%20%283%29.mp4",
     "tabs": [
       {
@@ -2512,9 +2593,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your business and a sample text",
         "type": "textarea",
-        "placeholder": "Describe your brand voice generator requirements...",
+        "placeholder": "e.g. Family bike shop. Paste a text you like.",
         "required": true
       },
       {
@@ -2531,14 +2612,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "Voice in three traits, each with \"we say\" and \"we do not say\"; words to use and avoid; the same message written for email, Instagram and a complaint reply.",
+    "variations": 1
   },
   {
     "slug": "budget-manager",
     "name": "Budget Manager",
     "badge": "Budget",
     "badgeColor": "#48bb78",
-    "description": "Centralized budget management for all your Google Ads campaigns. Track daily pacing, prevent overspend, redistribute budget to top performers, and forecast monthly costs.",
+    "description": "Checks your pacing and rebalances your Google Ads budget.",
     "heroVideo": "",
     "tabs": [
       {
@@ -2581,7 +2664,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Budget Overview",
         "type": "textarea",
-        "placeholder": "Describe your budget setup: total monthly budget, campaign breakdown, current pacing issues...",
+        "placeholder": "e.g. $3,000 a month, day 12, spent $1,700. Search $1,100, Display $600 with 1 lead.",
         "required": true
       },
       {
@@ -2610,14 +2693,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Pacing worked out from the input with expected and actual spend; a table of campaign, now, suggested and reason that adds up to the monthly budget; the daily budget for the rest of the month.",
+    "variations": 1
   },
   {
     "slug": "budget-performance-analyzer",
     "name": "Budget Performance Analyzer",
     "badge": "Budget",
     "badgeColor": "#48bb78",
-    "description": "Analyze how your budget is performing across campaigns. Find campaigns burning budget with no conversions, campaigns limited by budget that deserve more, and ROI gaps to fix.",
+    "description": "Finds the campaigns that waste money and those that deserve more.",
     "heroVideo": "",
     "tabs": [
       {
@@ -2660,7 +2745,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Performance Data",
         "type": "textarea",
-        "placeholder": "Describe or paste campaign names with spend, conversions, and CPA data...",
+        "placeholder": "e.g. Brand: $300, 25 conversions. Display: $800, 2 conversions.",
         "required": true
       },
       {
@@ -2688,14 +2773,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of campaign, spend, conversions, CPA and decision, sorted from worst CPA; money to move and where; one question to check before moving it.",
+    "variations": 1
   },
   {
     "slug": "campaign-ab-test-manager",
     "name": "Campaign Ab Test Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Set up and manage A/B tests across your Google Ads campaigns. Test bidding strategies, ad copy, landing pages, and audiences with proper experiment controls and statistical rigor.",
+    "description": "Designs a fair campaign test from start to decision.",
     "heroVideo": "",
     "tabs": [
       {
@@ -2738,7 +2825,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Test Plan",
         "type": "textarea",
-        "placeholder": "Describe what you want to A/B test: bid strategy, ad copy, landing page, audience...",
+        "placeholder": "e.g. Test Maximize conversions against target CPA $40 on a $100 a day campaign.",
         "required": true
       },
       {
@@ -2777,14 +2864,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Hypothesis; control and test settings side by side in a table; split and length; the one number that decides; what would spoil the test; decision rule.",
+    "variations": 1
   },
   {
     "slug": "campaign-audit-tool",
     "name": "Campaign Audit Tool",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Full campaign-level audit of your Google Ads account. Check campaign settings, targeting, bidding strategy alignment, budget allocation, and conversion tracking setup for errors.",
+    "description": "Audits your Google campaign setup from the details you give.",
     "heroVideo": "",
     "tabs": [
       {
@@ -2827,7 +2916,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Details",
         "type": "textarea",
-        "placeholder": "Describe your campaigns: types, settings, targeting, bidding strategies, any known issues...",
+        "placeholder": "e.g. 1 campaign, 1 ad group, 60 broad keywords, Display on, no conversion tracking.",
         "required": true
       },
       {
@@ -2857,14 +2946,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of area, finding, why it costs money, fix and priority; \"Fix today\" list of no more than five; what could not be judged from the input.",
+    "variations": 1
   },
   {
     "slug": "campaign-auto-optimizer",
     "name": "Campaign Auto Optimizer",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Automatically optimize your campaigns based on performance data. Adjust bids, pause low performers, reallocate budgets, and update ad schedules without manual intervention.",
+    "description": "Gives you this week's changes for a campaign, in order.",
     "heroVideo": "",
     "tabs": [
       {
@@ -2907,7 +2998,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Optimization Goals",
         "type": "textarea",
-        "placeholder": "Describe what you want optimized: which campaigns, target metrics, constraints...",
+        "placeholder": "e.g. CTR 2%, CPA $70, target $45, three ads, no negatives.",
         "required": true
       },
       {
@@ -2934,14 +3025,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Changes in order of effect, each with exact setting, from and to; what to leave alone; how to tell in seven days if it worked. Say that the user makes the changes.",
+    "variations": 1
   },
   {
     "slug": "campaign-budget-allocator",
     "name": "Campaign Budget Allocator",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Intelligently allocate budget across campaigns based on performance, goals, and priority. Automatically shift spend from underperformers to your highest-ROI campaigns.",
+    "description": "Splits your budget across campaigns by what they return.",
     "heroVideo": "",
     "tabs": [
       {
@@ -2984,7 +3077,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign List",
         "type": "textarea",
-        "placeholder": "List your campaigns with current budget, spend, and conversion data...",
+        "placeholder": "e.g. Brand $20 a day, 10 sales. Generic $80 a day, 6 sales. Total $3,000 a month.",
         "required": true
       },
       {
@@ -3006,14 +3099,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of campaign, current, new and reason that adds up to the total; the rule used; when to repeat it.",
+    "variations": 1
   },
   {
     "slug": "campaign-cloner-pro",
     "name": "Campaign Cloner Pro",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Clone and duplicate campaigns with smart modifications. Copy campaign structures to new markets, languages, or match types while adjusting bids, budgets, and targeting automatically.",
+    "description": "Adapts a winning campaign to a new place, language or audience.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3056,7 +3151,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Clone Requirements",
         "type": "textarea",
-        "placeholder": "Describe what to clone: source campaign, target market/language, what to modify...",
+        "placeholder": "e.g. Copy our London cleaning campaign to Manchester, budget $30 a day.",
         "required": true
       },
       {
@@ -3080,14 +3175,16 @@ module.exports = [
         "placeholder": "e.g. UK, Canada, Australia",
         "required": false
       }
-    ]
+    ],
+    "output": "What to keep and what to change in a table; new campaign and ad group names; adapted headlines and descriptions inside Google limits; local keywords; checks before launch.",
+    "variations": 1
   },
   {
     "slug": "campaign-compliance-checker",
     "name": "Campaign Compliance Checker",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Check your Google Ads campaigns for policy compliance issues before they get disapproved. Scan ad copy, landing pages, and targeting settings against Google's advertising policies.",
+    "description": "Checks ad wording for likely policy problems.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3130,7 +3227,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign to Check",
         "type": "textarea",
-        "placeholder": "Paste your ad copy, landing page URL, or describe the campaign to check for compliance...",
+        "placeholder": "Paste the ad and say what the page sells, e.g. weight-loss tea, \"Lose 10 kg in a week!\"",
         "required": true
       },
       {
@@ -3160,14 +3257,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of phrase, possible policy problem and safer wording; the corrected ad; proof or certificates the user may need. Say that only the ad platform decides.",
+    "variations": 1
   },
   {
     "slug": "campaign-health-monitor",
     "name": "Campaign Health Monitor",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Real-time health monitoring for your Google Ads campaigns. Track conversion rates, budget pacing, impression share, and quality scores with alerts when metrics drop below thresholds.",
+    "description": "Turns this week's numbers into a health check.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3210,7 +3309,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Monitoring Setup",
         "type": "textarea",
-        "placeholder": "Describe which campaigns to monitor and what metrics matter most...",
+        "placeholder": "e.g. Last week: CTR 4%, CPA $30. This week: CTR 2.5%, CPA $48, impression share 40%.",
         "required": true
       },
       {
@@ -3237,14 +3336,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Status per metric in a table: last, now, change and green, amber or red; the most likely causes; what to check first; limits at which to worry next time.",
+    "variations": 1
   },
   {
     "slug": "campaign-optimization-engine",
     "name": "Campaign Optimization Engine",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Comprehensive campaign optimization powered by machine learning. Analyze performance patterns, identify optimization opportunities, and get a ranked list of changes by potential impact.",
+    "description": "Ranks the changes that would help your campaign most.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3287,7 +3388,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Data",
         "type": "textarea",
-        "placeholder": "Describe your campaigns: performance metrics, goals, current issues, optimization history...",
+        "placeholder": "e.g. $5,000 a month, CPA $60, CTR 1.8%, landing page 1% conversion.",
         "required": true
       },
       {
@@ -3314,14 +3415,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A ranked table of change, expected effect (high, medium, low), effort and why; the first change explained step by step; what not to touch yet.",
+    "variations": 1
   },
   {
     "slug": "campaign-performance-predictor",
     "name": "Campaign Performance Predictor",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Predict campaign performance before you launch. Input your targeting, budget, and bid strategy to get estimated impressions, clicks, conversions, CPA, and ROAS projections.",
+    "description": "Estimates results before you launch, with the maths shown.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3364,7 +3467,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Plan",
         "type": "textarea",
-        "placeholder": "Describe the planned campaign: product, audience, keywords, budget, bidding strategy...",
+        "placeholder": "e.g. $40 a day, CPC about $2, page converts at 3%, sale worth $90.",
         "required": true
       },
       {
@@ -3402,14 +3505,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Low, expected and high case in a table with clicks, conversions, CPA and revenue; every formula and assumption; which assumption matters most. Label everything as an estimate. If CPC or conversion rate is missing, state the assumption used.",
+    "variations": 1
   },
   {
     "slug": "campaign-scaling-assistant",
     "name": "Campaign Scaling Assistant",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Safely scale your winning Google Ads campaigns without killing performance. Get a step-by-step scaling plan with budget increases, bid adjustments, and new keyword expansion strategies.",
+    "description": "Plans how to grow a winning campaign without breaking it.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3452,7 +3557,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign to Scale",
         "type": "textarea",
-        "placeholder": "Describe the campaign: current spend, CPA, ROAS, conversion volume, how much you want to scale...",
+        "placeholder": "e.g. $1,000 a month, CPA $25, 40 sales. Want $3,000 a month.",
         "required": true
       },
       {
@@ -3481,14 +3586,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Ready to scale or not, with the reason; steps by week with budget amounts; new keywords or audiences to add; the CPA at which to stop; how to go back.",
+    "variations": 1
   },
   {
     "slug": "campaign-template-library",
     "name": "Campaign Template Library",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Pre-built campaign templates for every Google Ads campaign type. Launch new Search, Shopping, Display, and Performance Max campaigns with proven structures, settings, and best practices.",
+    "description": "Gives you a filled-in campaign template for your business.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3531,7 +3638,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What are you advertising?",
         "type": "textarea",
-        "placeholder": "Describe your product/service, target audience, and campaign goals...",
+        "placeholder": "e.g. Mobile car wash in Tampa, want bookings.",
         "required": true
       },
       {
@@ -3556,14 +3663,16 @@ module.exports = [
         "placeholder": "50",
         "required": false
       }
-    ]
+    ],
+    "output": "Settings; ad groups with keywords and match types; negative keywords; headlines and descriptions inside Google limits; extensions; tracking to set up first.",
+    "variations": 1
   },
   {
     "slug": "campaign-tools-suite",
     "name": "Campaign Tools Suite",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Complete toolkit for Google Ads campaign management. Create, optimize, and scale campaigns with bulk editing, automated rules, performance tracking, and competitive analysis in one place.",
+    "description": "Helps with any campaign job: build, fix, bulk edit or scale.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3606,7 +3715,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What do you need?",
         "type": "textarea",
-        "placeholder": "Describe your campaign management needs: create new campaigns, optimize existing, bulk edits...",
+        "placeholder": "e.g. Need new headlines for 5 ad groups and a negative list for a law firm.",
         "required": true
       },
       {
@@ -3634,14 +3743,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Do exactly the job asked, in paste-ready form; then a short check list of what to look at after the change.",
+    "variations": 1
   },
   {
     "slug": "caption-creator",
     "name": "Caption Creator",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "Generate engaging social media captions for any platform \u2014 Instagram, Facebook, LinkedIn, TikTok, and Twitter. AI adapts tone, length, hashtags, and CTAs to each platform's best practices automatically.",
+    "description": "Writes captions that fit the platform you choose.",
     "heroVideo": "",
     "tabs": [
       {
@@ -3684,7 +3795,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Post Topic",
         "type": "textarea",
-        "placeholder": "Describe what your post is about and the key message you want to convey",
+        "placeholder": "e.g. New winter menu at our cafe, hot chocolate is back, cosy mood.",
         "required": true
       },
       {
@@ -3713,14 +3824,17 @@ module.exports = [
           "Promotional"
         ]
       }
-    ]
+    ],
+    "output": "One caption with a first line that works alone, body, call to action and hashtags that fit the platform. Each variation has a different opening.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "cart-recovery-ads",
     "name": "Cart Recovery Ads",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered cart recovery ads",
+    "description": "Writes ads that bring back people who left their cart.",
     "heroVideo": "/media/videos/Pinterest%20%2812%29.mp4",
     "tabs": [
       {
@@ -3761,9 +3875,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and why people hesitate",
         "type": "textarea",
-        "placeholder": "Describe your cart recovery ads requirements...",
+        "placeholder": "e.g. $120 backpack, people worry about size and returns. Free 30-day returns.",
         "required": true
       },
       {
@@ -3780,14 +3894,17 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "One complete ad that answers one named doubt: primary text, headline up to 40 characters, button and image idea. Each variation answers a different doubt. No fake urgency.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "case-study-writer",
     "name": "Case Study Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "Generate professional case studies",
+    "description": "Turns a real customer result into a case study.",
     "heroVideo": "/media/videos/Pinterest%20%2813%29.mp4",
     "tabs": [
       {
@@ -3828,9 +3945,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Customer, problem, work and result",
         "type": "textarea",
-        "placeholder": "Describe your case study writer requirements...",
+        "placeholder": "e.g. Bakery client, few online orders, we rebuilt the menu page, orders went from 20 to 55 a month.",
         "required": true
       },
       {
@@ -3853,14 +3970,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title with the result; customer and problem; what was done; result with only the numbers given; lesson; call to action. Put [add quote from customer] where a quote belongs; never write one.",
+    "variations": 1
   },
   {
     "slug": "client-reporting-portal",
     "name": "Client Reporting Portal",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered client reporting portal",
+    "description": "Turns raw numbers into a report your client understands.",
     "heroVideo": "/media/videos/Pinterest%20%2814%29.mp4",
     "tabs": [
       {
@@ -3901,19 +4020,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Client, period and numbers",
         "type": "textarea",
-        "placeholder": "Describe your client reporting portal requirements...",
+        "placeholder": "e.g. June: spend $2,100, 64 leads, CPA $33. May: $2,000, 50 leads, CPA $40.",
         "required": true
       }
-    ]
+    ],
+    "output": "Summary in three sentences; a table of metric, last period, this period and change; what was done; what it means; plan for next month.",
+    "variations": 1
   },
   {
     "slug": "code-comments-generator",
     "name": "Code Comments Generator",
     "badge": "Developer",
     "badgeColor": "#a0aec0",
-    "description": "AI-powered code comments generator",
+    "description": "Adds clear comments to your code without changing it.",
     "heroVideo": "/media/videos/Pinterest%20%2815%29.mp4",
     "tabs": [
       {
@@ -3954,19 +4075,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your code",
         "type": "textarea",
-        "placeholder": "Describe your code comments generator requirements...",
+        "placeholder": "Paste the function or file.",
         "required": true
       }
-    ]
+    ],
+    "output": "The same code in one code block with comments that explain why, not what; then anything unclear or risky noticed. Do not change the code.",
+    "variations": 1
   },
   {
     "slug": "cold-outreach-email",
     "name": "Cold Outreach Email",
     "badge": "Email",
     "badgeColor": "#d69e2e",
-    "description": "Create effective cold outreach emails",
+    "description": "Writes a short cold email that earns a reply.",
     "heroVideo": "/media/videos/Pinterest%20%2816%29.mp4",
     "tabs": [
       {
@@ -4007,9 +4130,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Who you write to and what you offer",
         "type": "textarea",
-        "placeholder": "Describe your cold outreach email requirements...",
+        "placeholder": "e.g. Dentists in Ohio. We fill empty slots with text reminders.",
         "required": true
       },
       {
@@ -4026,14 +4149,16 @@ module.exports = [
         "placeholder": "Shop Now, Learn More...",
         "required": false
       }
-    ]
+    ],
+    "output": "Subject up to 50 characters; email under 110 words: why them, one problem, one offer, one easy question; a follow-up for three days later. No false \"I saw your post\" claims.",
+    "variations": 3
   },
   {
     "slug": "comparison-chart-creator",
     "name": "Comparison Chart Creator",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "Build professional comparison charts",
+    "description": "Builds a fair comparison table.",
     "heroVideo": "/media/videos/Pinterest%20%2817%29.mp4",
     "tabs": [
       {
@@ -4074,19 +4199,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What to compare and for whom",
         "type": "textarea",
-        "placeholder": "Describe your comparison chart creator requirements...",
+        "placeholder": "e.g. Our plan against two rivals. Paste features and prices for each.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table with the points buyers care about; \"Best for\" line per option; short advice on how to choose. Write \"not given\" for facts the user did not supply.",
+    "variations": 1
   },
   {
     "slug": "competitive-benchmarking-ai",
     "name": "Competitive Benchmarking Ai",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered competitive benchmarking ai",
+    "description": "Shows where you stand next to competitors, from facts you paste.",
     "heroVideo": "/media/videos/Pinterest%20%2818%29.mp4",
     "tabs": [
       {
@@ -4127,19 +4254,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "You and your competitors",
         "type": "textarea",
-        "placeholder": "Describe your competitive benchmarking ai requirements...",
+        "placeholder": "Paste prices, ratings, offers or follower counts for you and 2-3 rivals.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of point, you, each rival and who leads; where you win; where you lose; three moves. Use only the facts given.",
+    "variations": 1
   },
   {
     "slug": "competitor-analysis-tool",
     "name": "Competitor Analysis Tool",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered competitor analysis tool",
+    "description": "Analyses a competitor from what you know and finds your edge.",
     "heroVideo": "/media/videos/Pinterest%20%2819%29.mp4",
     "tabs": [
       {
@@ -4180,19 +4309,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Competitor and what you know",
         "type": "textarea",
-        "placeholder": "Describe your competitor analysis tool requirements...",
+        "placeholder": "e.g. FreshBox: $9 a meal, weekly plan, ads push speed. We cost $8 and are local.",
         "required": true
       }
-    ]
+    ],
+    "output": "Strengths; weaknesses; who they target; gaps to use; a one-line positioning for the user; three messages to test. Separate facts given from guesses.",
+    "variations": 1
   },
   {
     "slug": "content-gap-finder",
     "name": "Content Gap Finder",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered content gap finder",
+    "description": "Suggests topics your site should cover in your niche.",
     "heroVideo": "/media/videos/Pinterest%20%282%29.mp4",
     "tabs": [
       {
@@ -4252,14 +4383,16 @@ module.exports = [
         "placeholder": "e.g. Digital Marketing",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of topic, question it answers, reader stage and page type; the five to write first and why. Say that the sites were not opened and that search volume must be checked in a keyword tool.",
+    "variations": 1
   },
   {
     "slug": "content-rewriter",
     "name": "Content Rewriter",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered content rewriter",
+    "description": "Rewrites your text to fit a new goal or reader.",
     "heroVideo": "/media/videos/Pinterest%20%2820%29.mp4",
     "tabs": [
       {
@@ -4300,19 +4433,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your text and what to change",
         "type": "textarea",
-        "placeholder": "Describe your content rewriter requirements...",
+        "placeholder": "Paste the text. Make it simpler and friendlier for new customers.",
         "required": true
       }
-    ]
+    ],
+    "output": "The rewritten text only, with every fact kept.",
+    "variations": 3
   },
   {
     "slug": "conversion-path-analyzer",
     "name": "Conversion Path Analyzer",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
-    "description": "AI-powered conversion path analyzer",
+    "description": "Finds where buyers drop out between first click and sale.",
     "heroVideo": "/media/videos/Pinterest%20%2821%29.mp4",
     "tabs": [
       {
@@ -4353,19 +4488,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your steps and numbers",
         "type": "textarea",
-        "placeholder": "Describe your conversion path analyzer requirements...",
+        "placeholder": "e.g. Ad 5,000 clicks, page 5,000, form start 600, form sent 150, sales 30.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of step, people, rate to the next step and loss; the biggest leak; likely reasons; three fixes; what to measure next.",
+    "variations": 1
   },
   {
     "slug": "copy-generator",
     "name": "Copy Generator",
     "badge": "Copywriting",
     "badgeColor": "#01b574",
-    "description": "AI-powered copy generator",
+    "description": "Writes marketing copy for whatever you need.",
     "heroVideo": "/media/videos/Pinterest%20%2822%29.mp4",
     "tabs": [
       {
@@ -4406,9 +4543,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What you need and for whom",
         "type": "textarea",
-        "placeholder": "Describe your copy generator requirements...",
+        "placeholder": "e.g. Homepage text for a mobile dog groomer. Busy owners. Calm tone.",
         "required": true
       },
       {
@@ -4431,14 +4568,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "The finished copy in the format asked, with headline, body and call to action. Each variation uses a different angle.",
+    "variations": 3
   },
   {
     "slug": "creative-fatigue-predictor",
     "name": "Creative Fatigue Predictor",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "Predict when your Facebook and Instagram ad creatives will hit fatigue before performance drops. Monitor frequency, engagement decay, and CTR trends to know exactly when to refresh your ads.",
+    "description": "Estimates when an ad will wear out, from its trend.",
     "heroVideo": "",
     "tabs": [
       {
@@ -4479,9 +4618,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account or Campaign ID",
+        "label": "Weekly ad results",
         "type": "text",
-        "placeholder": "Enter your Ad Account ID or Campaign ID to analyze",
+        "placeholder": "e.g. Week 1: frequency 1.3, CTR 2.4%. Week 2: 1.9, 2.0%. Week 3: 2.6, 1.6%.",
         "required": true
       },
       {
@@ -4505,14 +4644,16 @@ module.exports = [
           "Last 60 days"
         ]
       }
-    ]
+    ],
+    "output": "Trend in a table; estimated time until CTR halves, with the sum shown and labelled as an estimate; warning signs; when to have the next ad ready; three ideas for it.",
+    "variations": 1
   },
   {
     "slug": "creative-intelligence-platform",
     "name": "Creative Intelligence Platform",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "Comprehensive creative intelligence platform that uses computer vision and machine learning to automatically tag, categorize, and score your ad creatives across Facebook and Instagram campaigns.",
+    "description": "Groups your ads by style and shows what the winners share.",
     "heroVideo": "",
     "tabs": [
       {
@@ -4553,9 +4694,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "Your ads and results",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID for creative analysis",
+        "placeholder": "Describe each ad: image or video, headline, colour, CTR and sales.",
         "required": true
       },
       {
@@ -4581,14 +4722,16 @@ module.exports = [
           "Stories/Reels"
         ]
       }
-    ]
+    ],
+    "output": "A table of ad with tags for format, hook, people, colour and result; what winners share; what losers share; a brief for the next ad. Say that only the descriptions were read.",
+    "variations": 1
   },
   {
     "slug": "creative-optimization-ai",
     "name": "Creative Optimization Ai",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "AI engine that continuously tests and optimizes your Facebook ad creatives in real-time. Automatically identifies winning visual elements, copy combinations, and formats to maximize conversion rates.",
+    "description": "Improves one ad and plans which part to test first.",
     "heroVideo": "",
     "tabs": [
       {
@@ -4629,9 +4772,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Campaign or Ad Set to Optimize",
+        "label": "The ad and its results",
         "type": "textarea",
-        "placeholder": "Enter the campaign name or Ad Set ID where you want AI creative optimization",
+        "placeholder": "Describe the image or video, paste the text, add CTR and CPA.",
         "required": true
       },
       {
@@ -4656,14 +4799,16 @@ module.exports = [
           "Aggressive (1-2 days)"
         ]
       }
-    ]
+    ],
+    "output": "The weakest part and why; improved version in full; test order of hook, visual, offer and button; what result means a win.",
+    "variations": 1
   },
   {
     "slug": "creative-performance-analyzer",
     "name": "Creative Performance Analyzer",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "Deep-dive creative performance analyzer that breaks down your Facebook and Instagram ad performance by visual elements, copy length, CTA type, format, and placement for actionable creative insights.",
+    "description": "Compares your ads and explains why some do better.",
     "heroVideo": "",
     "tabs": [
       {
@@ -4704,9 +4849,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account or Campaign ID",
+        "label": "Ads and results to compare",
         "type": "text",
-        "placeholder": "Enter your Ad Account ID or Campaign ID to analyze",
+        "placeholder": "e.g. Ad A: video, CTR 2.8%, CPA $18. Ad B: photo, CTR 1.1%, CPA $41.",
         "required": true
       },
       {
@@ -4734,14 +4879,16 @@ module.exports = [
           "Conversion Rate"
         ]
       }
-    ]
+    ],
+    "output": "A ranked table with the numbers given; likely reasons tied to format, hook, length and button; what to repeat; what to stop; next ad to make.",
+    "variations": 1
   },
   {
     "slug": "creative-refresh-agent",
     "name": "Creative Refresh Agent",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "Automated creative refresh agent that monitors ad fatigue signals and generates new creative variations when performance starts declining. Keep your Facebook and Instagram ads fresh without manual intervention.",
+    "description": "Writes fresh versions of a tired ad.",
     "heroVideo": "",
     "tabs": [
       {
@@ -4782,9 +4929,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Campaign or Ad Set to Monitor",
+        "label": "The tired ad",
         "type": "textarea",
-        "placeholder": "Enter the campaign or Ad Set ID to monitor for creative refresh",
+        "placeholder": "Paste the ad and say what still works, e.g. the offer is good, the image is old.",
         "required": true
       },
       {
@@ -4810,14 +4957,17 @@ module.exports = [
           "Auto-replace lowest performer"
         ]
       }
-    ]
+    ],
+    "output": "What to keep; one refreshed ad with new hook, primary text, headline up to 40 characters, button and visual idea. Each variation changes the hook, not the offer.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "cross-sell-ad-generator",
     "name": "Cross Sell Ad Generator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered cross sell ad generator",
+    "description": "Writes ads that offer past buyers the right next product.",
     "heroVideo": "/media/videos/Pinterest%20%2828%29.mp4",
     "tabs": [
       {
@@ -4858,9 +5008,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What they bought and what goes with it",
         "type": "textarea",
-        "placeholder": "Describe your cross sell ad generator requirements...",
+        "placeholder": "e.g. Bought a coffee machine. Offer our monthly bean box, $18.",
         "required": true
       },
       {
@@ -4877,14 +5027,17 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "One complete ad that links both products: primary text, headline up to 40 characters, button, image idea and who to show it to.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "cta-writer",
     "name": "Cta Writer",
     "badge": "Copywriting",
     "badgeColor": "#01b574",
-    "description": "AI-powered cta writer",
+    "description": "Writes calls to action people actually tap.",
     "heroVideo": "/media/videos/Pinterest%20%2829%29.mp4",
     "tabs": [
       {
@@ -4925,9 +5078,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What happens when they tap",
         "type": "textarea",
-        "placeholder": "Describe your cta writer requirements...",
+        "placeholder": "e.g. Free 15-minute skin check for acne clients.",
         "required": true
       },
       {
@@ -4950,14 +5103,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Ten calls to action in a table: button text up to 25 characters, line to put above it and when to use it. Then the two to test first.",
+    "variations": 1
   },
   {
     "slug": "ctr-predictor",
     "name": "Ctr Predictor",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
-    "description": "Predict click-through rates for your Google Ads before going live. Input ad copy, keywords, and position data to estimate CTR and identify improvements to boost clicks.",
+    "description": "Judges how clickable your Google ad is before it goes live.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5000,7 +5155,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Copy to Predict",
         "type": "textarea",
-        "placeholder": "Paste your ad headlines and descriptions for CTR prediction...",
+        "placeholder": "Paste headlines, descriptions and the keyword.",
         "required": true
       },
       {
@@ -5022,14 +5177,16 @@ module.exports = [
         "placeholder": "e.g. insurance, software, retail",
         "required": false
       }
-    ]
+    ],
+    "output": "Likely CTR band (low, average, high) with the reasons and labelled as a judgement, not a measured number; a table of headline, strength and problem; improved headlines up to 30 characters.",
+    "variations": 1
   },
   {
     "slug": "customer-journey-intelligence",
     "name": "Customer Journey Intelligence",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered customer journey intelligence",
+    "description": "Maps your customer's path and what to say at each step.",
     "heroVideo": "/media/videos/Pinterest%20%2830%29.mp4",
     "tabs": [
       {
@@ -5070,19 +5227,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Customer and how they buy",
         "type": "textarea",
-        "placeholder": "Describe your customer journey intelligence requirements...",
+        "placeholder": "e.g. Couples booking a wedding venue, usually 3 months of comparing.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of stage, what they think, where they look, what stops them and what to send; the weakest stage; one ready message for it.",
+    "variations": 1
   },
   {
     "slug": "dayparting-optimizer",
     "name": "Dayparting Optimizer",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
-    "description": "Optimize your ad schedule by hour and day of week. Analyze conversion patterns to increase bids during peak hours, reduce bids during dead zones, and maximize ROI around the clock.",
+    "description": "Plans the hours and days your ads should run.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5125,7 +5284,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Schedule Analysis Request",
         "type": "textarea",
-        "placeholder": "Describe your business hours, peak times, and current ad schedule setup...",
+        "placeholder": "e.g. Open 9-6, most calls 10-12, weekend clicks but no sales.",
         "required": true
       },
       {
@@ -5148,14 +5307,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A weekly schedule table with bid change in percent per block; reasons from the input; hours to switch off; when to check again.",
+    "variations": 1
   },
   {
     "slug": "device-optimization",
     "name": "Device Optimization",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
-    "description": "Optimize your Google Ads performance by device type. Analyze mobile vs desktop vs tablet performance and set device bid adjustments to maximize conversions on each platform.",
+    "description": "Suggests what to change for mobile, desktop and tablet.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5198,7 +5359,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Device Performance Data",
         "type": "textarea",
-        "placeholder": "Share your performance by device: mobile CTR, desktop CPA, tablet conversion rate...",
+        "placeholder": "e.g. Mobile: 3% CTR, CPA $70. Desktop: 2% CTR, CPA $32.",
         "required": true
       },
       {
@@ -5221,14 +5382,16 @@ module.exports = [
         "placeholder": "e.g. ecommerce, lead gen, app installs",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of device, result, bid change and reason; fixes for the weaker device's page; when to check again.",
+    "variations": 1
   },
   {
     "slug": "dynamic-product-ads",
     "name": "Dynamic Product Ads",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered dynamic product ads",
+    "description": "Writes text templates for catalog ads.",
     "heroVideo": "/media/videos/Pinterest%20%2833%29.mp4",
     "tabs": [
       {
@@ -5269,9 +5432,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your catalog and audience",
         "type": "textarea",
-        "placeholder": "Describe your dynamic product ads requirements...",
+        "placeholder": "e.g. 200 dresses, $40-90, women 25-40, free returns.",
         "required": true
       },
       {
@@ -5288,14 +5451,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "Primary text and headline templates using {{product.name}} and {{product.price}} for viewed, added to cart and bought; who to exclude; feed fields to check first.",
+    "variations": 1
   },
   {
     "slug": "ecommerce-ad-platform",
     "name": "Ecommerce Ad Platform",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered ecommerce ad platform",
+    "description": "Plans ads for your online shop from first visit to repeat order.",
     "heroVideo": "/media/videos/Pinterest%20%2834%29.mp4",
     "tabs": [
       {
@@ -5336,9 +5501,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, products and budget",
         "type": "textarea",
-        "placeholder": "Describe your ecommerce ad platform requirements...",
+        "placeholder": "e.g. Pet toys, average order $32, $900 a month.",
         "required": true
       },
       {
@@ -5355,14 +5520,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of stage, audience, channel, budget and message that adds up to the budget; one finished ad per stage; numbers to watch.",
+    "variations": 1
   },
   {
     "slug": "email-writer",
     "name": "Email Writer",
     "badge": "Email",
     "badgeColor": "#d69e2e",
-    "description": "AI-powered email writer",
+    "description": "Writes the email you need, ready to send.",
     "heroVideo": "/media/videos/Pinterest%20%2835%29.mp4",
     "tabs": [
       {
@@ -5403,9 +5570,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Who it is for and what it should do",
         "type": "textarea",
-        "placeholder": "Describe your email writer requirements...",
+        "placeholder": "e.g. Tell clients prices go up 8% from March, keep them happy.",
         "required": true
       },
       {
@@ -5422,14 +5589,16 @@ module.exports = [
         "placeholder": "Shop Now, Learn More...",
         "required": false
       }
-    ]
+    ],
+    "output": "Subject; email with greeting, clear point in the first two lines, body and one action. Each variation takes a different approach.",
+    "variations": 3
   },
   {
     "slug": "engagement-calculator",
     "name": "Engagement Calculator",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered engagement calculator",
+    "description": "Works out your engagement rate and what it means.",
     "heroVideo": "/media/videos/Pinterest%20%2836%29.mp4",
     "tabs": [
       {
@@ -5470,19 +5639,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Followers and post numbers",
         "type": "textarea",
-        "placeholder": "Describe your engagement calculator requirements...",
+        "placeholder": "e.g. 4,200 followers. Last 5 posts: 120, 95, 300, 80, 150 likes and 6, 4, 22, 3, 9 comments.",
         "required": true
       }
-    ]
+    ],
+    "output": "Engagement rate per post and average with the formula shown; best and worst post; what the best one tells; three ideas to raise it.",
+    "variations": 1
   },
   {
     "slug": "exam-prep-content",
     "name": "Exam Prep Content",
     "badge": "Education",
     "badgeColor": "#63b3ed",
-    "description": "AI-powered exam prep content",
+    "description": "Makes practice questions and answers from your topic.",
     "heroVideo": "/media/videos/Pinterest%20%2837%29.mp4",
     "tabs": [
       {
@@ -5523,19 +5694,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Subject, level and topics",
         "type": "textarea",
-        "placeholder": "Describe your exam prep content requirements...",
+        "placeholder": "e.g. GCSE Biology, photosynthesis and respiration.",
         "required": true
       }
-    ]
+    ],
+    "output": "Key facts; ten questions from easy to hard; answers with a short reason in a separate section; common mistakes.",
+    "variations": 1
   },
   {
     "slug": "explainer-generator",
     "name": "Explainer Generator",
     "badge": "Developer",
     "badgeColor": "#a0aec0",
-    "description": "AI-powered explainer generator",
+    "description": "Explains something hard in simple words.",
     "heroVideo": "/media/videos/Pinterest%20%284%29.mp4",
     "tabs": [
       {
@@ -5576,19 +5749,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What to explain and to whom",
         "type": "textarea",
-        "placeholder": "Describe your explainer generator requirements...",
+        "placeholder": "e.g. Explain compound interest to a 14-year-old.",
         "required": true
       }
-    ]
+    ],
+    "output": "One-line answer; step-by-step explanation; everyday example; common misunderstanding; quick check question with answer.",
+    "variations": 1
   },
   {
     "slug": "facebook-ads-manager",
     "name": "Facebook Ads Manager",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Centralized Facebook Ads Manager alternative with bulk editing, AI bidding, performance trend tracking, and unified campaign oversight that goes beyond native Meta tools.",
+    "description": "Reviews your Facebook campaigns and says what to change today.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5629,9 +5804,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "Campaign results",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. Campaign A: $300, 12 sales. Campaign B: $280, 2 sales, frequency 5.",
         "required": true
       },
       {
@@ -5656,14 +5831,16 @@ module.exports = [
           "Last 90 days"
         ]
       }
-    ]
+    ],
+    "output": "A table of campaign, result and action (scale, keep, fix, pause) with the reason; steps in Ads Manager for the first action; what to check tomorrow.",
+    "variations": 1
   },
   {
     "slug": "facebook-ads-orchestrator",
     "name": "Facebook Ads Orchestrator",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Orchestrate complex multi-campaign Facebook ad strategies from a single command center. Coordinate budget allocation, audience distribution, and creative rotation across all active campaigns.",
+    "description": "Plans several Facebook campaigns so they work together.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5706,7 +5883,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Strategy Description",
         "type": "textarea",
-        "placeholder": "Describe your multi-campaign strategy and objectives",
+        "placeholder": "e.g. Spring launch: cold audience, retargeting and past buyers, $4,000 a month.",
         "required": true
       },
       {
@@ -5726,14 +5903,16 @@ module.exports = [
         "type": "number",
         "placeholder": "10000"
       }
-    ]
+    ],
+    "output": "A table of campaign, objective, audience, exclusions, budget and message that adds up to the total; order and dates; how to avoid overlap; decision rules.",
+    "variations": 1
   },
   {
     "slug": "facebook-ads-performance-grader",
     "name": "Facebook Ads Performance Grader",
     "badge": "Grader",
     "badgeColor": "#38a169",
-    "description": "AI-powered facebook ads performance grader",
+    "description": "Grades your Facebook ads from your numbers.",
     "heroVideo": "/media/videos/Pinterest%20%287%29.mp4",
     "tabs": [
       {
@@ -5774,19 +5953,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your numbers",
         "type": "textarea",
-        "placeholder": "Describe your facebook ads performance grader requirements...",
+        "placeholder": "e.g. Spend $1,200, CTR 0.8%, CPC $1.90, 20 sales, $58 average order.",
         "required": true
       }
-    ]
+    ],
+    "output": "CPA and ROAS worked out with the sums shown; a table of metric, value, grade A-F and reason; three fixes in order. Say that grades are a judgement from the numbers given.",
+    "variations": 1
   },
   {
     "slug": "facebook-marketing-suite",
     "name": "Facebook Marketing Suite",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "All-in-one Facebook marketing suite combining ad creation, audience targeting, performance analytics, and content scheduling into a unified workspace for streamlined social media marketing.",
+    "description": "Gives you a month of Facebook: posts, one ad and replies.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5827,9 +6008,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Facebook Page URL or Business Name",
+        "label": "Your business",
         "type": "textarea",
-        "placeholder": "Enter your Facebook Page URL or business name",
+        "placeholder": "e.g. Family pizzeria in Cork, want more weekday orders.",
         "required": true
       },
       {
@@ -5853,14 +6034,16 @@ module.exports = [
           "Facebook + Instagram + Messenger"
         ]
       }
-    ]
+    ],
+    "output": "Goal; four weeks of post ideas in a table; three posts written in full; one ad; replies to common comments.",
+    "variations": 1
   },
   {
     "slug": "facebook-performance-dashboard",
     "name": "Facebook Performance Dashboard",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Real-time Facebook performance dashboard that consolidates campaign metrics, audience insights, and creative analytics into live, always-updated visualizations \u2014 replacing manual spreadsheets entirely.",
+    "description": "Turns your Facebook numbers into a clear one-page view.",
     "heroVideo": "",
     "tabs": [
       {
@@ -5901,9 +6084,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "Your numbers by period",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. May: reach 20k, spend $400, 15 sales. June: 26k, $520, 14 sales.",
         "required": true
       },
       {
@@ -5927,14 +6110,16 @@ module.exports = [
           "Daily"
         ]
       }
-    ]
+    ],
+    "output": "A table of metric, before, now and change; what improved; what got worse; the likely reason; the one thing to do next.",
+    "variations": 1
   },
   {
     "slug": "faq-generator",
     "name": "Faq Generator",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "Generate SEO-optimized FAQ content",
+    "description": "Writes the questions customers ask, with clear answers.",
     "heroVideo": "/media/videos/Pinterest%281%29.mp4",
     "tabs": [
       {
@@ -5975,9 +6160,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Business and facts",
         "type": "textarea",
-        "placeholder": "Describe your faq generator requirements...",
+        "placeholder": "e.g. Airbnb near York. Check-in 3 pm, dogs allowed, free parking, no lift.",
         "required": true
       },
       {
@@ -6000,14 +6185,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Eight to ten questions with short answers based on the facts given; write [add your answer] where a fact is missing.",
+    "variations": 1
   },
   {
     "slug": "faq-schema-writer",
     "name": "Faq Schema Writer",
     "badge": "Schema",
     "badgeColor": "#4299e1",
-    "description": "AI-powered faq schema writer",
+    "description": "Turns your questions and answers into FAQ schema code.",
     "heroVideo": "/media/videos/Pinterest%2810%29.mp4",
     "tabs": [
       {
@@ -6060,14 +6247,16 @@ module.exports = [
         "placeholder": "https://example.com/page",
         "required": false
       }
-    ]
+    ],
+    "output": "One valid JSON-LD FAQPage script in a code block using exactly the questions and answers given; where to paste it; how to test it.",
+    "variations": 1
   },
   {
     "slug": "free-keyword-tools",
     "name": "Free Keyword Tools",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered free keyword tools",
+    "description": "Suggests keywords around your main term.",
     "heroVideo": "/media/videos/Pinterest%2811%29.mp4",
     "tabs": [
       {
@@ -6140,14 +6329,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, intent and page to use it on, about 20 rows; five long keywords to start with. Do not give search volumes; say they must be checked in a keyword tool.",
+    "variations": 1
   },
   {
     "slug": "geo-targeting-optimizer",
     "name": "Geo Targeting Optimizer",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
-    "description": "Optimize geographic targeting and bid adjustments in Google Ads. Analyze performance by city, state, and region to increase bids in high-converting areas and cut spend in low-performers.",
+    "description": "Decides which places deserve more or less ad money.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6190,7 +6381,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Geographic Strategy",
         "type": "textarea",
-        "placeholder": "Describe your target markets, current geo performance, and expansion goals...",
+        "placeholder": "e.g. Austin: $500, 20 leads. Dallas: $500, 6 leads. Want to add Houston.",
         "required": true
       },
       {
@@ -6213,14 +6404,16 @@ module.exports = [
         "placeholder": "e.g. New York, California, United States",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of place, spend, leads, CPA and bid change; places to exclude; how to test a new place; next check.",
+    "variations": 1
   },
   {
     "slug": "google-ads-budget-calculator",
     "name": "Google Ads Budget Calculator",
     "badge": "Google Ads",
     "badgeColor": "#EA4335",
-    "description": "Calculate the right Google Ads budget for your business goals. Input your target CPA, conversion targets, and industry to get recommended daily and monthly budgets with ROI projections.",
+    "description": "Works out the Google Ads budget your goal needs.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6263,7 +6456,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Budget Requirements",
         "type": "textarea",
-        "placeholder": "Describe your business, goals, and current advertising experience...",
+        "placeholder": "e.g. Roofing company, 20 leads a month, a job is worth $3,000.",
         "required": true
       },
       {
@@ -6296,14 +6489,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Monthly and daily budget from target conversions times CPA, with the sum shown; low and high case; what it returns; what to do if the budget is too high. State any CPA assumed.",
+    "variations": 1
   },
   {
     "slug": "google-ads-performance-grader",
     "name": "Google Ads Performance Grader",
     "badge": "Grader",
     "badgeColor": "#38a169",
-    "description": "Grade your Google Ads account performance across 10 key areas: Quality Score, click-through rate, impression share, wasted spend, long-tail keywords, and more. Get a letter grade with fixes.",
+    "description": "Grades your Google Ads account and lists the fixes.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6346,7 +6541,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Account Performance Data",
         "type": "textarea",
-        "placeholder": "Share your account metrics: total spend, conversions, average CPA, CTR, QS distribution...",
+        "placeholder": "e.g. $2,500 a month, 50 leads, CTR 3%, Quality Score around 5, 200 broad keywords.",
         "required": true
       },
       {
@@ -6376,14 +6571,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of area, what the numbers say, grade A-F and fix; overall grade; top three fixes in order; what could not be graded.",
+    "variations": 1
   },
   {
     "slug": "google-analytics-grader",
     "name": "Google Analytics Grader",
     "badge": "Grader",
     "badgeColor": "#38a169",
-    "description": "Audit your Google Analytics setup and configuration. Check tracking code installation, goal setup, event tracking, conversion attribution, and data accuracy to ensure reliable reporting.",
+    "description": "Checks your Analytics setup from what you describe.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6426,7 +6623,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Analytics Setup Details",
         "type": "textarea",
-        "placeholder": "Describe your GA4 setup: properties, goals, events, linked accounts, any known issues...",
+        "placeholder": "e.g. GA4 installed, no conversions set, two tags on the same page, Ads not linked.",
         "required": true
       },
       {
@@ -6454,14 +6651,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of area, status, risk and fix; \"Set up first\" steps in order; how to test each one in GA4.",
+    "variations": 1
   },
   {
     "slug": "hashtag-generator",
     "name": "Hashtag Generator",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "Generate research-backed hashtag sets for Instagram and TikTok that maximize discoverability. AI analyzes hashtag volume, competition, and relevance to find the perfect mix of broad, niche, and branded tags.",
+    "description": "Builds hashtag sets for a post.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6504,7 +6703,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Post Topic or Niche",
         "type": "textarea",
-        "placeholder": "Describe your post topic, niche, and target audience for hashtag research",
+        "placeholder": "e.g. Vegan lunch ideas for office workers, small account.",
         "required": true
       },
       {
@@ -6530,14 +6729,16 @@ module.exports = [
           "30 hashtags (Instagram max)"
         ]
       }
-    ]
+    ],
+    "output": "One set mixing broad, niche and specific tags in the number asked, in a copy-ready line; a first caption line to go with it. Say that current popularity was not checked.",
+    "variations": 3
   },
   {
     "slug": "image-resizer",
     "name": "Image Resizer",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "Intelligent image resizer for Meta ad creatives that automatically adapts your designs to all Facebook and Instagram placement dimensions \u2014 Feed (1:1), Stories (9:16), Reels (9:16), and Marketplace \u2014 while preserving visual quality.",
+    "description": "Tells you the right sizes and crops for every Meta placement.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6580,7 +6781,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Image URL or Description",
         "type": "textarea",
-        "placeholder": "Paste your image URL or describe the creative you want to resize",
+        "placeholder": "e.g. Square product photo with text at the bottom. Need Stories and Reels.",
         "required": true
       },
       {
@@ -6605,14 +6806,16 @@ module.exports = [
           "WebP (Modern Browsers)"
         ]
       }
-    ]
+    ],
+    "output": "A table of placement, size in pixels, ratio and how to crop this image; where to keep text clear of buttons; steps in a free editor. Say that this tool gives sizes and does not edit the file.",
+    "variations": 1
   },
   {
     "slug": "instagram-ai-automation",
     "name": "Instagram Ai Automation",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Automate your Instagram marketing workflow \u2014 schedule posts, auto-engage with followers, manage DMs, and trigger actions based on comments and story interactions to grow your account on autopilot.",
+    "description": "Plans your Instagram replies and routines so you save time.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6653,9 +6856,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Instagram Handle or Business Description",
+        "label": "Your account and what takes time",
         "type": "textarea",
-        "placeholder": "Enter your @handle or describe your Instagram business and goals",
+        "placeholder": "e.g. Nail salon, 40 DMs a day asking prices and free slots.",
         "required": true
       },
       {
@@ -6681,14 +6884,16 @@ module.exports = [
           "Multiple per day"
         ]
       }
-    ]
+    ],
+    "output": "What to automate and what to answer yourself; ready replies for the five most common messages; comment and DM trigger words; weekly routine. Say that the rules are set up in Instagram or a messaging tool.",
+    "variations": 1
   },
   {
     "slug": "instagram-caption-generator",
     "name": "Instagram Caption Generator",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Create scroll-stopping Instagram captions with AI that understands your brand voice, audience psychology, and platform best practices. Generate captions for Feed posts, Reels, Stories, and carousels with optimized hashtags.",
+    "description": "Writes captions that stop the scroll.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6731,7 +6936,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Post Topic or Image Description",
         "type": "textarea",
-        "placeholder": "Describe what your post is about \u2014 the image/video content, message, and target audience",
+        "placeholder": "e.g. Reel of our baker shaping croissants at 5 am. Audience: locals.",
         "required": true
       },
       {
@@ -6771,14 +6976,17 @@ module.exports = [
           "30 hashtags (max)"
         ]
       }
-    ]
+    ],
+    "output": "One caption: first line under 100 characters, short body with line breaks, call to action and hashtags. Each variation has a different hook.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "instagram-content-scheduler",
     "name": "Instagram Content Scheduler",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Plan and schedule your entire Instagram content calendar weeks in advance. Visual grid preview shows how your feed will look, with optimal posting times calculated from your audience analytics.",
+    "description": "Builds your Instagram calendar with post ideas and captions.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6821,7 +7029,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Content Plan Description",
         "type": "textarea",
-        "placeholder": "Describe your content themes, target audience, and posting goals for the scheduling period",
+        "placeholder": "e.g. Plant shop, 4 posts a week, want more online orders.",
         "required": true
       },
       {
@@ -6847,14 +7055,16 @@ module.exports = [
           "Custom Mix"
         ]
       }
-    ]
+    ],
+    "output": "A table for two weeks with day, format, idea, hook and goal; full captions for the first three posts; what to prepare in one sitting.",
+    "variations": 1
   },
   {
     "slug": "instagram-engagement-analyzer",
     "name": "Instagram Engagement Analyzer",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Deep-dive analytics for your Instagram engagement \u2014 track likes, comments, saves, shares, story interactions, and Reel plays. Identify what content types, posting times, and hashtags drive the most meaningful engagement.",
+    "description": "Finds what your followers react to, from your post numbers.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6895,9 +7105,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Instagram Handle",
+        "label": "Post results",
         "type": "text",
-        "placeholder": "Enter your @handle (e.g., @yourbrand)",
+        "placeholder": "e.g. Reel: 300 likes, 40 saves. Photo: 90 likes, 2 saves. 4,000 followers.",
         "required": true
       },
       {
@@ -6923,14 +7133,16 @@ module.exports = [
           "Last 90 days"
         ]
       }
-    ]
+    ],
+    "output": "Engagement rate per post with the formula; a ranked table; what the best posts share; what to post next week; what to stop.",
+    "variations": 1
   },
   {
     "slug": "instagram-influencer-finder",
     "name": "Instagram Influencer Finder",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Discover and vet Instagram influencers for brand partnerships. Search by niche, location, audience demographics, engagement rate, and follower authenticity to find creators who deliver real ROI.",
+    "description": "Helps you choose the right creators and write to them.",
     "heroVideo": "",
     "tabs": [
       {
@@ -6973,7 +7185,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Niche or Product Category",
         "type": "textarea",
-        "placeholder": "Describe your niche, product, and ideal influencer profile (e.g., 'fitness supplements, female creators, 10K-50K followers')",
+        "placeholder": "e.g. Skincare for teens, $500 budget, UK, 10k-50k followers.",
         "required": true
       },
       {
@@ -6994,14 +7206,16 @@ module.exports = [
         "type": "text",
         "placeholder": "e.g., United States, UK, India"
       }
-    ]
+    ],
+    "output": "Profile of the right creator; search terms and hashtags to find them; a check list to spot fake followers; a first message; fair things to offer for the budget. Never invent names of creators.",
+    "variations": 1
   },
   {
     "slug": "instagram-management-tools",
     "name": "Instagram Management Tools",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Complete Instagram management toolkit \u2014 content creation, scheduling, analytics, comment moderation, DM management, and competitor tracking all in one unified dashboard for brands and agencies.",
+    "description": "Sets up a simple weekly system for running Instagram.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7042,9 +7256,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Instagram Account(s)",
+        "label": "Account and time you have",
         "type": "textarea",
-        "placeholder": "Enter your Instagram handle(s) to manage (e.g., @brand1, @brand2)",
+        "placeholder": "e.g. 2 accounts, one person, 5 hours a week.",
         "required": true
       },
       {
@@ -7070,14 +7284,16 @@ module.exports = [
           "10+ accounts"
         ]
       }
-    ]
+    ],
+    "output": "A weekly timetable; what to check each day; ready replies; what to track in a small table; what to drop.",
+    "variations": 1
   },
   {
     "slug": "instagram-marketing-platform",
     "name": "Instagram Marketing Platform",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "End-to-end Instagram marketing platform for growth, engagement, and monetization. Combines content strategy, ad management, audience insights, shopping integration, and performance analytics into one workflow.",
+    "description": "Builds an Instagram plan from followers to sales.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7120,7 +7336,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Business Description & Goals",
         "type": "textarea",
-        "placeholder": "Describe your business, Instagram goals (growth, sales, brand awareness), and target audience",
+        "placeholder": "e.g. Handmade rings, 1,200 followers, want 10 sales a month.",
         "required": true
       },
       {
@@ -7148,14 +7364,16 @@ module.exports = [
           "Community Building"
         ]
       }
-    ]
+    ],
+    "output": "Profile fixes; content pillars with examples; path from post to purchase; one ad; four-week plan; numbers to watch.",
+    "variations": 1
   },
   {
     "slug": "instagram-reels-optimizer",
     "name": "Instagram Reels Optimizer",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Optimize your Instagram Reels for maximum reach and virality. AI analyzes trending audio, optimal video length, hook timing, caption strategy, and hashtags to boost your Reels performance by 3-10x.",
+    "description": "Improves your Reel idea or script for more watch time.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7198,7 +7416,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Reel Topic or Script",
         "type": "textarea",
-        "placeholder": "Describe your Reel concept, topic, or paste your script for optimization suggestions",
+        "placeholder": "e.g. 30-second Reel: how we pack an order. Starts with our logo.",
         "required": true
       },
       {
@@ -7225,14 +7443,16 @@ module.exports = [
           "Promote Product"
         ]
       }
-    ]
+    ],
+    "output": "What slows it down; new script in a table of seconds, picture, words on screen and voice; three hooks; caption. Do not name trending sounds; say where to find them.",
+    "variations": 1
   },
   {
     "slug": "instagram-shopping-ads",
     "name": "Instagram Shopping Ads",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Create and optimize Instagram Shopping ads that turn browsers into buyers. Set up product catalogs, tag products in posts and Stories, and run targeted Shopping campaigns with AI-optimized audiences and placements.",
+    "description": "Writes shopping ads for your products on Instagram.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7275,7 +7495,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Product or Catalog Description",
         "type": "textarea",
-        "placeholder": "Describe your products, price range, and target buyer persona for Shopping ad optimization",
+        "placeholder": "e.g. Silver earrings, $35-60, women 25-40, gifts.",
         "required": true
       },
       {
@@ -7299,14 +7519,17 @@ module.exports = [
           "All Formats"
         ]
       }
-    ]
+    ],
+    "output": "One complete ad: products to show, primary text, headline up to 40 characters, button, image idea and audience.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "instagram-story-ads-manager",
     "name": "Instagram Story Ads Manager",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
-    "description": "Create and manage high-converting Instagram Story ads with full-screen immersive formats. Design swipe-up sequences, interactive polls, quiz stickers, and countdown timers that drive action and engagement.",
+    "description": "Writes Story ads screen by screen.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7349,7 +7572,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Campaign Description",
         "type": "textarea",
-        "placeholder": "Describe your Story ad campaign \u2014 product, message, target audience, and desired action (swipe up, shop, etc.)",
+        "placeholder": "e.g. Flash sale on gym wear, 24 hours, want website visits.",
         "required": true
       },
       {
@@ -7376,14 +7599,17 @@ module.exports = [
           "Brand Awareness"
         ]
       }
-    ]
+    ],
+    "output": "A Story of three to five screens in a table: picture, words on screen up to ten words, sticker; call to action; audience.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "intelligent-automation-platform",
     "name": "Intelligent Automation Platform",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered intelligent automation platform",
+    "description": "Finds marketing tasks to automate and shows how.",
     "heroVideo": "/media/videos/Pinterest%2829%29.mp4",
     "tabs": [
       {
@@ -7424,19 +7650,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Tasks you repeat",
         "type": "textarea",
-        "placeholder": "Describe your intelligent automation platform requirements...",
+        "placeholder": "e.g. Copy leads from Facebook to a sheet, then email them by hand.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of task, trigger, action, tool type and time saved only if the user gave times; the first one step by step; what to keep manual.",
+    "variations": 1
   },
   {
     "slug": "internal-linking-suggestions",
     "name": "Internal Linking Suggestions",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered internal linking suggestions",
+    "description": "Plans links between your pages.",
     "heroVideo": "/media/videos/Pinterest%283%29.mp4",
     "tabs": [
       {
@@ -7501,14 +7729,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Link ideas in a table: from page, words to link, to page and why; rules to follow. Work only from the addresses given and say that the pages were not opened.",
+    "variations": 1
   },
   {
     "slug": "inventory-based-ad-manager",
     "name": "Inventory Based Ad Manager",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered inventory based ad manager",
+    "description": "Decides what to advertise from your stock.",
     "heroVideo": "/media/videos/Pinterest%2830%29.mp4",
     "tabs": [
       {
@@ -7549,9 +7779,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products and stock",
         "type": "textarea",
-        "placeholder": "Describe your inventory based ad manager requirements...",
+        "placeholder": "e.g. Red mug 3 left, blue mug 120 left, plates 40 left and slow.",
         "required": true
       },
       {
@@ -7568,14 +7798,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of product, stock and decision (push, keep, pause) with the reason; an ad for the product to push; a clearance idea for slow stock.",
+    "variations": 1
   },
   {
     "slug": "keyword-audit-tool",
     "name": "Keyword Audit Tool",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Audit your keyword portfolio for wasted spend, cannibalization, and missed opportunities. Find keywords with high cost but no conversions, overlapping keywords, and Quality Score issues.",
+    "description": "Finds wasteful and overlapping keywords in your list.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7618,7 +7850,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Keywords to Audit",
         "type": "textarea",
-        "placeholder": "Paste your keyword list with metrics, or describe what you want audited...",
+        "placeholder": "Paste keyword, cost, clicks, conversions, one per line.",
         "required": true
       },
       {
@@ -7646,14 +7878,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, problem and action; money spent without a conversion, added up; overlapping groups; negatives to add; keywords to raise.",
+    "variations": 1
   },
   {
     "slug": "keyword-cluster-generator",
     "name": "Keyword Cluster Generator",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered keyword cluster generator",
+    "description": "Groups your keywords into topics, one page each.",
     "heroVideo": "/media/videos/Pinterest%2832%29.mp4",
     "tabs": [
       {
@@ -7710,14 +7944,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of cluster, main keyword, other keywords and page type; order to build the pages. Every keyword given must appear exactly once.",
+    "variations": 1
   },
   {
     "slug": "keyword-intent-detector",
     "name": "Keyword Intent Detector",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered keyword intent detector",
+    "description": "Labels what searchers want from each keyword.",
     "heroVideo": "/media/videos/Pinterest%2833%29.mp4",
     "tabs": [
       {
@@ -7774,14 +8010,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, intent (learn, compare, buy, find a site), why, and page to send them to. Cover every keyword given.",
+    "variations": 1
   },
   {
     "slug": "keyword-research-tool",
     "name": "Keyword Research Tool",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered keyword research tool",
+    "description": "Suggests keywords with intent and a page for each.",
     "heroVideo": "/media/videos/Pinterest%2835%29.mp4",
     "tabs": [
       {
@@ -7853,14 +8091,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "About 25 keywords in a table: keyword, intent, difficulty guess (easy, medium, hard) marked as a guess, page idea; five to start with. No search volumes; say where to check them.",
+    "variations": 1
   },
   {
     "slug": "landing-page-audit",
     "name": "Landing Page Audit",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Audit your Google Ads landing pages for conversion rate optimization. Check page speed, mobile experience, message match with ads, form design, and trust signals.",
+    "description": "Reviews your landing page from the text you paste.",
     "heroVideo": "",
     "tabs": [
       {
@@ -7901,9 +8141,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Landing Page URL",
+        "label": "Page text and traffic source",
         "type": "textarea",
-        "placeholder": "Enter your landing page URL(s) and describe what traffic you're sending there...",
+        "placeholder": "Paste the headline, text and button, and say where visitors come from.",
         "required": true
       },
       {
@@ -7926,14 +8166,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "First impression in one line; a table of part, problem and fix for headline, offer, proof, form and button; rewritten top section; three tests. Say that the page was not opened and speed was not measured.",
+    "variations": 1
   },
   {
     "slug": "lead-magnet-creator",
     "name": "Lead Magnet Creator",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "Design high-converting lead magnets",
+    "description": "Plans and writes a free download people want.",
     "heroVideo": "/media/videos/Pinterest%2837%29.mp4",
     "tabs": [
       {
@@ -7974,19 +8216,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Business and ideal lead",
         "type": "textarea",
-        "placeholder": "Describe your lead magnet creator requirements...",
+        "placeholder": "e.g. Accountant for freelancers, leads worry about tax dates.",
         "required": true
       }
-    ]
+    ],
+    "output": "Title; what it is and why it works for this lead; full contents written out; form text; thank-you email.",
+    "variations": 1
   },
   {
     "slug": "linkedin-ad-copy-generator",
     "name": "Linkedin Ad Copy Generator",
     "badge": "LinkedIn",
     "badgeColor": "#0077B5",
-    "description": "Create professional LinkedIn ad copy",
+    "description": "Writes LinkedIn ads for business buyers.",
     "heroVideo": "/media/videos/Pinterest%2838%29.mp4",
     "tabs": [
       {
@@ -8027,19 +8271,22 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Offer and job titles",
         "type": "textarea",
-        "placeholder": "Describe your linkedin ad copy generator requirements...",
+        "placeholder": "e.g. Payroll software demo for HR managers, 50-200 staff.",
         "required": true
       }
-    ]
+    ],
+    "output": "One ad: intro text up to 150 characters, headline up to 70, description, button, image idea and audience by job title and company size.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "long-tail-keyword-generator",
     "name": "Long Tail Keyword Generator",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered long tail keyword generator",
+    "description": "Finds longer, easier keywords from your main one.",
     "heroVideo": "/media/videos/Pinterest%2839%29.mp4",
     "tabs": [
       {
@@ -8109,14 +8356,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "The number of keywords asked in a table: keyword, intent and page title idea. No search volumes.",
+    "variations": 1
   },
   {
     "slug": "market-research-summary",
     "name": "Market Research Summary",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "Generate market research summaries",
+    "description": "Turns your notes into a clear market summary.",
     "heroVideo": "/media/videos/Pinterest%284%29.mp4",
     "tabs": [
       {
@@ -8157,19 +8406,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your notes and question",
         "type": "textarea",
-        "placeholder": "Describe your market research summary requirements...",
+        "placeholder": "Paste survey answers, reviews or facts, and the decision you need to make.",
         "required": true
       }
-    ]
+    ],
+    "output": "Answer to the question first; who buys and why; needs in order; competition from the notes; risks; what to find out next. Use only the notes given.",
+    "variations": 1
   },
   {
     "slug": "marketing-ai-agents-hub",
     "name": "Marketing Ai Agents Hub",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
-    "description": "AI-powered marketing ai agents hub",
+    "description": "Helps you choose which marketing jobs to hand to AI.",
     "heroVideo": "/media/videos/Pinterest%2841%29.mp4",
     "tabs": [
       {
@@ -8210,19 +8461,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your marketing week",
         "type": "textarea",
-        "placeholder": "Describe your marketing ai agents hub requirements...",
+        "placeholder": "e.g. Shop owner: posts, replies, ads and newsletter take 12 hours.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of job, AI or you, which tool type and why; three ready prompts to use today; what to check by hand.",
+    "variations": 1
   },
   {
     "slug": "marketing-asset-library",
     "name": "Marketing Asset Library",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered marketing asset library",
+    "description": "Lists the marketing files you need and how to name them.",
     "heroVideo": "/media/videos/Pinterest%2842%29.mp4",
     "tabs": [
       {
@@ -8263,19 +8516,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Business and channels",
         "type": "textarea",
-        "placeholder": "Describe your marketing asset library requirements...",
+        "placeholder": "e.g. New gym, Instagram, flyers, website, Google profile.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of asset, size or length, where used and priority; folder structure; naming pattern; the first five to make.",
+    "variations": 1
   },
   {
     "slug": "marketing-budget-planner",
     "name": "Marketing Budget Planner",
     "badge": "Budget",
     "badgeColor": "#48bb78",
-    "description": "Plan your marketing budget across Google Ads, Meta, and other channels. Get data-driven allocation recommendations based on your goals, industry benchmarks, and historical performance.",
+    "description": "Splits your marketing budget by channel, with reasons.",
     "heroVideo": "",
     "tabs": [
       {
@@ -8318,7 +8573,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Marketing Plan",
         "type": "textarea",
-        "placeholder": "Describe your marketing goals, channels, and total budget for planning...",
+        "placeholder": "e.g. $5,000 a month, online furniture, Google works, Instagram new.",
         "required": true
       },
       {
@@ -8348,14 +8603,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of channel, amount, share and goal that adds up to the total; test money; rule for moving it after 30 days.",
+    "variations": 1
   },
   {
     "slug": "marketing-calendar",
     "name": "Marketing Calendar",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "AI-powered social media marketing calendar that plans content themes, posting schedules, campaign launches, and promotional events across all your social channels with drag-and-drop simplicity.",
+    "description": "Plans your content and campaigns by date.",
     "heroVideo": "",
     "tabs": [
       {
@@ -8398,7 +8655,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Business & Content Strategy",
         "type": "textarea",
-        "placeholder": "Describe your business, content pillars, posting frequency goals, and upcoming campaigns",
+        "placeholder": "e.g. Florist, 3 posts a week, Mother's Day is the big one.",
         "required": true
       },
       {
@@ -8423,14 +8680,16 @@ module.exports = [
           "Instagram + TikTok + YouTube"
         ]
       }
-    ]
+    ],
+    "output": "A calendar table with date or week, channel, theme, format and call to action; key dates; what to prepare early.",
+    "variations": 1
   },
   {
     "slug": "marketing-copy-generator",
     "name": "Marketing Copy Generator",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered marketing copy generator",
+    "description": "Writes copy for a page, flyer, ad or post.",
     "heroVideo": "/media/videos/Pinterest%2845%29.mp4",
     "tabs": [
       {
@@ -8471,19 +8730,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What you need and the offer",
         "type": "textarea",
-        "placeholder": "Describe your marketing copy generator requirements...",
+        "placeholder": "e.g. Flyer for a kids' swimming course, starts 4 March, $80.",
         "required": true
       }
-    ]
+    ],
+    "output": "The finished copy for the format asked. Each variation uses a different angle.",
+    "variations": 3
   },
   {
     "slug": "marketing-efficiency-software",
     "name": "Marketing Efficiency Software",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered marketing efficiency software",
+    "description": "Finds where your marketing time and money leak.",
     "heroVideo": "/media/videos/Pinterest%2846%29.mp4",
     "tabs": [
       {
@@ -8524,19 +8785,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Tasks, time, tools and cost",
         "type": "textarea",
-        "placeholder": "Describe your marketing efficiency software requirements...",
+        "placeholder": "e.g. 3 tools $180 a month, 6 hours on reports, 2 hours on posts.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of item, cost or time, value and decision (keep, cut, join); total saved worked out from the input; what to do this week.",
+    "variations": 1
   },
   {
     "slug": "marketing-kpi-dashboard",
     "name": "Marketing Kpi Dashboard",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered marketing kpi dashboard",
+    "description": "Chooses the few numbers you should watch and reads them.",
     "heroVideo": "/media/videos/Pinterest%2847%29.mp4",
     "tabs": [
       {
@@ -8577,19 +8840,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Goal and current numbers",
         "type": "textarea",
-        "placeholder": "Describe your marketing kpi dashboard requirements...",
+        "placeholder": "e.g. Goal: 40 bookings. Visits 2,000, enquiries 60, bookings 22.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of KPI, why, now, target and how to measure; rates worked out from the input; the number that needs work first.",
+    "variations": 1
   },
   {
     "slug": "marketing-proposal-generator",
     "name": "Marketing Proposal Generator",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered marketing proposal generator",
+    "description": "Writes a client proposal ready to send.",
     "heroVideo": "/media/videos/Pinterest%2848%29.mp4",
     "tabs": [
       {
@@ -8630,19 +8895,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Client, problem, service and price",
         "type": "textarea",
-        "placeholder": "Describe your marketing proposal generator requirements...",
+        "placeholder": "e.g. Local gym, few sign-ups, we offer ads and landing page, $900 a month.",
         "required": true
       }
-    ]
+    ],
+    "output": "Client's situation; goal; what you will do; timeline table; price as given; what is not included; next step. No invented results or references.",
+    "variations": 1
   },
   {
     "slug": "marketing-software-hub",
     "name": "Marketing Software Hub",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered marketing software hub",
+    "description": "Helps you pick marketing software for your needs.",
     "heroVideo": "/media/videos/Pinterest%2849%29.mp4",
     "tabs": [
       {
@@ -8683,19 +8950,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Needs, budget and current tools",
         "type": "textarea",
-        "placeholder": "Describe your marketing software hub requirements...",
+        "placeholder": "e.g. Email and booking for a spa, under $50 a month, have Square.",
         "required": true
       }
-    ]
+    ],
+    "output": "What you need and what you do not; a table of tool type, must-have features and options to look at; order to set up. Say that prices change and must be checked.",
+    "variations": 1
   },
   {
     "slug": "marketing-team-collaboration",
     "name": "Marketing Team Collaboration",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered marketing team collaboration",
+    "description": "Sets up who does what so nothing gets lost.",
     "heroVideo": "/media/videos/Pinterest%2850%29.mp4",
     "tabs": [
       {
@@ -8736,19 +9005,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Team, tasks and problems",
         "type": "textarea",
-        "placeholder": "Describe your marketing team collaboration requirements...",
+        "placeholder": "e.g. 3 people, posts go out late, nobody owns ads.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of task, owner, helper and deadline; weekly meeting plan in 15 minutes; approval steps; a brief template.",
+    "variations": 1
   },
   {
     "slug": "meta-ai-comment-responder",
     "name": "Meta Ai Comment Responder",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "AI-powered comment moderation and response system for Facebook and Instagram ads. Automatically reply to questions, hide spam, flag negative sentiment, and engage potential customers 24/7.",
+    "description": "Writes replies to the comments on your ads.",
     "heroVideo": "",
     "tabs": [
       {
@@ -8789,9 +9060,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account or Page ID",
+        "label": "Comments to answer",
         "type": "text",
-        "placeholder": "Enter your Facebook Page ID or Ad Account ID",
+        "placeholder": "Paste the comments, and facts such as price, delivery and opening hours.",
         "required": true
       },
       {
@@ -8816,14 +9087,16 @@ module.exports = [
           "Match Brand Voice"
         ]
       }
-    ]
+    ],
+    "output": "A table of comment, type (question, complaint, praise, spam) and ready reply under 40 words; which to hide; when to move to private message. Use only the facts given.",
+    "variations": 1
   },
   {
     "slug": "meta-attribution-tool",
     "name": "Meta Attribution Tool",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Multi-touch attribution modeling for Meta ads that tracks the full customer journey from first ad impression to final purchase. Understand which campaigns, ad sets, and creatives truly drive revenue.",
+    "description": "Explains which ads really bring sales, from your numbers.",
     "heroVideo": "",
     "tabs": [
       {
@@ -8864,9 +9137,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "Results by campaign",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. Ads Manager: 60 sales. Shop: 42 sales. Retargeting claims 40 of them.",
         "required": true
       },
       {
@@ -8893,14 +9166,16 @@ module.exports = [
           "28-day click + 1-day view"
         ]
       }
-    ]
+    ],
+    "output": "What the numbers can and cannot tell; a table of campaign, claimed result and how far to trust it; the gap worked out; a simple test to find the truth; budget advice until then.",
+    "variations": 1
   },
   {
     "slug": "meta-audience-builder",
     "name": "Meta Audience Builder",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Drag-and-drop Facebook audience builder that combines interests, behaviors, demographics, custom audiences, and lookalikes into precision-targeted segments. Intersect and exclude for laser-focused targeting.",
+    "description": "Builds Facebook audiences you can set up today.",
     "heroVideo": "",
     "tabs": [
       {
@@ -8943,7 +9218,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Target Customer Description",
         "type": "textarea",
-        "placeholder": "Describe your ideal customer \u2014 demographics, interests, behaviors, and purchase intent",
+        "placeholder": "e.g. Parents of toddlers in Chicago who buy organic food.",
         "required": true
       },
       {
@@ -8969,14 +9244,16 @@ module.exports = [
           "Very Broad (10M+)"
         ]
       }
-    ]
+    ],
+    "output": "Three audiences in a table: name, age and place, interests, exclusions, where in the funnel and first message. Say that interest names must be searched in Ads Manager because they change.",
+    "variations": 1
   },
   {
     "slug": "meta-budget-optimizer",
     "name": "Meta Budget Optimizer",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Intelligent Meta ad budget optimizer that automatically shifts spend from underperforming campaigns to top performers in real-time. Maximize ROAS while respecting your daily and lifetime budget limits.",
+    "description": "Moves your Meta budget to what works.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9017,9 +9294,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Campaign or Account ID",
+        "label": "Campaign results",
         "type": "textarea",
-        "placeholder": "Enter the campaign name or Ad Account ID to optimize",
+        "placeholder": "e.g. A: $50 a day, ROAS 4. B: $50 a day, ROAS 1.2. C: $20 a day, ROAS 5.",
         "required": true
       },
       {
@@ -9039,14 +9316,16 @@ module.exports = [
           "Balanced (ROAS + Volume)"
         ]
       }
-    ]
+    ],
+    "output": "A table of campaign, now, new and reason that adds up to the daily budget; how fast to move it; when to undo it.",
+    "variations": 1
   },
   {
     "slug": "meta-campaign-analyzer",
     "name": "Meta Campaign Analyzer",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Deep-dive Facebook campaign analysis that audits your account structure, identifies wasted spend, finds scaling opportunities, and benchmarks performance against industry standards.",
+    "description": "Analyses your Meta campaigns and finds the waste.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9087,9 +9366,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or Campaign URL",
+        "label": "Campaign results and setup",
         "type": "textarea",
-        "placeholder": "Enter your Meta Ad Account ID or campaign URL for analysis",
+        "placeholder": "Paste spend, CTR, CPA, ROAS and frequency by campaign, plus audiences used.",
         "required": true
       },
       {
@@ -9116,14 +9395,16 @@ module.exports = [
           "Agency"
         ]
       }
-    ]
+    ],
+    "output": "Verdict; a table of campaign, finding and action; money spent without results, added up; one scaling chance; order of fixes.",
+    "variations": 1
   },
   {
     "slug": "meta-comment-manager",
     "name": "Meta Comment Manager",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Manage and moderate comments across all your Facebook and Instagram ad campaigns from one inbox. Auto-hide spam, respond to inquiries, and monitor sentiment to protect your brand reputation.",
+    "description": "Sets rules and replies for comments on your ads.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9164,9 +9445,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account or Page ID",
+        "label": "Your business and typical comments",
         "type": "text",
-        "placeholder": "Enter your Facebook Page ID or Ad Account ID",
+        "placeholder": "e.g. Online shoe shop: \"scam?\", \"price?\", \"late delivery\", spam links.",
         "required": true
       },
       {
@@ -9191,14 +9472,16 @@ module.exports = [
           "All Comments"
         ]
       }
-    ]
+    ],
+    "output": "A table of comment type, action and ready reply; words to put on the hidden list; when to escalate; daily ten-minute routine.",
+    "variations": 1
   },
   {
     "slug": "meta-conversion-tracker",
     "name": "Meta Conversion Tracker",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Comprehensive Meta conversion tracking setup and optimization tool. Configure Pixel events, Conversions API, and custom conversions with proper deduplication for maximum attribution accuracy.",
+    "description": "Plans your Pixel events so sales are counted right.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9239,9 +9522,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Website URL or Pixel ID",
+        "label": "Website and what counts as success",
         "type": "text",
-        "placeholder": "Enter your website URL or Facebook Pixel ID",
+        "placeholder": "e.g. Shopify store, want purchases and newsletter sign-ups tracked.",
         "required": true
       },
       {
@@ -9266,14 +9549,16 @@ module.exports = [
           "Custom Events"
         ]
       }
-    ]
+    ],
+    "output": "A table of event, when it fires and values to send; setup steps for the platform given; how to avoid double counting; how to test in Events Manager.",
+    "variations": 1
   },
   {
     "slug": "meta-creative-studio",
     "name": "Meta Creative Studio",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "AI-powered creative studio for Facebook and Instagram ads. Design, generate, and test ad creatives across all formats \u2014 Feed, Stories, Reels, Carousel \u2014 with AI-driven recommendations for visual elements and copy.",
+    "description": "Creates full ad concepts for Meta formats.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9316,7 +9601,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Product/Brand Description",
         "type": "textarea",
-        "placeholder": "Describe your product, brand aesthetic, and the campaign message",
+        "placeholder": "e.g. Cold brew in cans, young and bold, launch in summer.",
         "required": true
       },
       {
@@ -9341,14 +9626,17 @@ module.exports = [
           "Minimal & Clean"
         ]
       }
-    ]
+    ],
+    "output": "One concept: idea, format, scene or frames, words on the image, primary text, headline up to 40 characters and button. Each variation is a different concept.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "meta-description-generator",
     "name": "Meta Description Generator",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered meta description generator",
+    "description": "Writes search descriptions that earn the click.",
     "heroVideo": "/media/videos/Pinterest%289%29.mp4",
     "tabs": [
       {
@@ -9408,14 +9696,16 @@ module.exports = [
         "placeholder": "e.g. best CRM software",
         "required": false
       }
-    ]
+    ],
+    "output": "One meta description of 140-155 characters with the keyword and a reason to click, followed by its character count.",
+    "variations": 3
   },
   {
     "slug": "meta-placement-optimizer",
     "name": "Meta Placement Optimizer",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Optimize ad placements across Facebook Feed, Stories, Reels, Marketplace, Messenger, Audience Network, and Instagram. Analyze placement-level performance to allocate budget where conversions happen.",
+    "description": "Decides which Meta placements to keep.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9456,9 +9746,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account or Campaign ID",
+        "label": "Results by placement",
         "type": "text",
-        "placeholder": "Enter your Ad Account ID or Campaign ID",
+        "placeholder": "e.g. Feed: $200, 10 sales. Reels: $150, 9 sales. Audience Network: $90, 0 sales.",
         "required": true
       },
       {
@@ -9483,14 +9773,16 @@ module.exports = [
           "Audience Network Included"
         ]
       }
-    ]
+    ],
+    "output": "A table of placement, spend, sales, CPA and decision; creative to make for the best one; how to set it in Ads Manager; when to check again.",
+    "variations": 1
   },
   {
     "slug": "microsoft-ads-grader",
     "name": "Microsoft Ads Grader",
     "badge": "Grader",
     "badgeColor": "#38a169",
-    "description": "AI-powered microsoft ads grader",
+    "description": "Grades your Microsoft Ads from your numbers.",
     "heroVideo": "/media/videos/Social%20Media%20Markeitn.mp4",
     "tabs": [
       {
@@ -9531,19 +9823,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your numbers and setup",
         "type": "textarea",
-        "placeholder": "Describe your microsoft ads grader requirements...",
+        "placeholder": "e.g. $600 a month, 15 leads, imported from Google, partner network on.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of area, finding, grade A-F and fix; overall grade; settings that often go wrong after an import; top three fixes.",
+    "variations": 1
   },
   {
     "slug": "multi-channel-attribution",
     "name": "Multi Channel Attribution",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
-    "description": "AI-powered multi channel attribution",
+    "description": "Compares how each channel helps a sale.",
     "heroVideo": "/media/videos/Social%20Media%20Templates%20%282%29.mp4",
     "tabs": [
       {
@@ -9584,19 +9878,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Sales and paths",
         "type": "textarea",
-        "placeholder": "Describe your multi channel attribution requirements...",
+        "placeholder": "e.g. 100 sales: 50 last click Google, 30 email, 20 Facebook. Many start on Facebook.",
         "required": true
       }
-    ]
+    ],
+    "output": "The same sales in a table under last click, first click and equal split where the data allows; what changes; which channel is undervalued; what to track to know more.",
+    "variations": 1
   },
   {
     "slug": "multi-platform-campaign-hub",
     "name": "Multi Platform Campaign Hub",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Manage campaigns across Google Ads, Microsoft Ads, and other platforms from a single hub. Sync settings, compare performance cross-platform, and manage budgets centrally.",
+    "description": "Compares your ad platforms side by side and splits the work.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9639,7 +9935,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Multi-Platform Setup",
         "type": "textarea",
-        "placeholder": "Describe your campaigns across platforms: Google Ads, Microsoft Ads, etc...",
+        "placeholder": "e.g. Google: $2,000, 60 leads. Microsoft: $400, 18 leads.",
         "required": true
       },
       {
@@ -9662,14 +9958,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of platform, spend, result, CPA and role; budget change that keeps the total; what to copy between platforms and what not; weekly routine.",
+    "variations": 1
   },
   {
     "slug": "negative-keyword-audit",
     "name": "Negative Keyword Audit",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Audit your negative keyword lists for gaps and conflicts. Find search terms wasting budget that need negatives, and check for negatives accidentally blocking profitable keywords.",
+    "description": "Finds missing and harmful negative keywords.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9712,7 +10010,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Negative Keywords & Search Terms",
         "type": "textarea",
-        "placeholder": "Paste your current negative keyword lists and recent search terms report...",
+        "placeholder": "Paste search terms with cost, and your current negatives.",
         "required": true
       },
       {
@@ -9734,14 +10032,16 @@ module.exports = [
         "placeholder": "5000",
         "required": false
       }
-    ]
+    ],
+    "output": "Negatives to add in a table with match type and reason; negatives that may block buyers; a copy-ready list; money saved, added up only from costs given.",
+    "variations": 1
   },
   {
     "slug": "on-page-seo-checker",
     "name": "On Page Seo Checker",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Check your landing pages for on-page SEO factors that affect Google Ads Quality Score. Analyze page titles, meta descriptions, content relevance, load speed, and mobile-friendliness.",
+    "description": "Checks page titles, headings and text you paste.",
     "heroVideo": "",
     "tabs": [
       {
@@ -9782,9 +10082,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Page URL",
+        "label": "Page address and text",
         "type": "textarea",
-        "placeholder": "Enter the URL(s) to check for on-page SEO and Quality Score factors...",
+        "placeholder": "Paste the title, headings and main text, with the keyword.",
         "required": true
       },
       {
@@ -9801,14 +10101,16 @@ module.exports = [
         "placeholder": "Keywords you want this page to rank/convert for",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of item, now, problem and better version for title, description, headings, keyword use and links; rewritten title and description; what was not checked, such as speed.",
+    "variations": 1
   },
   {
     "slug": "optimization-software-suite",
     "name": "Optimization Software Suite",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "AI-powered optimization software suite",
+    "description": "Gives you one optimization plan for site, ads and email.",
     "heroVideo": "/media/videos/Swipe%20up%20to%20discover%20how%20AI-powered%20analytics%20is%20revolutionizing.mp4",
     "tabs": [
       {
@@ -9849,19 +10151,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your results today",
         "type": "textarea",
-        "placeholder": "Describe your optimization software suite requirements...",
+        "placeholder": "e.g. Site converts 1%, ads CPA $50, email opens 18%.",
         "required": true
       }
-    ]
+    ],
+    "output": "The weakest channel and why; a table of fix, effect and effort; first week step by step.",
+    "variations": 1
   },
   {
     "slug": "paragraph-expander",
     "name": "Paragraph Expander",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered paragraph expander",
+    "description": "Makes a short paragraph fuller without padding.",
     "heroVideo": "/media/videos/The%20future%20of%20business%20modeling%20is%20here.%20Turn%20your%20ideas%20into%20in%20%281%29.mp4",
     "tabs": [
       {
@@ -9902,19 +10206,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your paragraph",
         "type": "textarea",
-        "placeholder": "Describe your paragraph expander requirements...",
+        "placeholder": "Paste it, and say what to add: example, reason or detail.",
         "required": true
       }
-    ]
+    ],
+    "output": "The expanded paragraph only, with the same meaning and no invented facts.",
+    "variations": 3
   },
   {
     "slug": "paragraph-improver",
     "name": "Paragraph Improver",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered paragraph improver",
+    "description": "Makes a paragraph clearer and stronger.",
     "heroVideo": "/media/videos/The%20future%20of%20business%20modeling%20is%20here.%20Turn%20your%20ideas%20into%20in%20%282%29.mp4",
     "tabs": [
       {
@@ -9955,19 +10261,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your paragraph",
         "type": "textarea",
-        "placeholder": "Describe your paragraph improver requirements...",
+        "placeholder": "Paste it, and say who reads it.",
         "required": true
       }
-    ]
+    ],
+    "output": "The improved paragraph; then the two main changes in one line each.",
+    "variations": 3
   },
   {
     "slug": "paragraph-rewriter",
     "name": "Paragraph Rewriter",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered paragraph rewriter",
+    "description": "Says the same thing in different words.",
     "heroVideo": "/media/videos/The%20future%20of%20business%20modeling%20is%20here.%20Turn%20your%20ideas%20into%20in.mp4",
     "tabs": [
       {
@@ -10008,19 +10316,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your paragraph",
         "type": "textarea",
-        "placeholder": "Describe your paragraph rewriter requirements...",
+        "placeholder": "Paste the paragraph here.",
         "required": true
       }
-    ]
+    ],
+    "output": "The rewritten paragraph only, same meaning and facts.",
+    "variations": 3
   },
   {
     "slug": "paragraph-shortener",
     "name": "Paragraph Shortener",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered paragraph shortener",
+    "description": "Cuts a paragraph to its point.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi%20%281%29.mp4",
     "tabs": [
       {
@@ -10061,19 +10371,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your paragraph",
         "type": "textarea",
-        "placeholder": "Describe your paragraph shortener requirements...",
+        "placeholder": "Paste it, and give a word limit if you have one.",
         "required": true
       }
-    ]
+    ],
+    "output": "The shortened paragraph only, no longer than half unless a limit is given.",
+    "variations": 3
   },
   {
     "slug": "paragraph-simplifier",
     "name": "Paragraph Simplifier",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered paragraph simplifier",
+    "description": "Turns a hard paragraph into plain words.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi%20%2810%29.mp4",
     "tabs": [
       {
@@ -10114,19 +10426,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your paragraph",
         "type": "textarea",
-        "placeholder": "Describe your paragraph simplifier requirements...",
+        "placeholder": "Paste it here.",
         "required": true
       }
-    ]
+    ],
+    "output": "The paragraph in short sentences and everyday words, with every fact kept.",
+    "variations": 3
   },
   {
     "slug": "performance-auto-alerts",
     "name": "Performance Auto Alerts",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered performance auto alerts",
+    "description": "Writes alert rules for your key numbers.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi%20%282%29.mp4",
     "tabs": [
       {
@@ -10167,19 +10481,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Numbers and normal range",
         "type": "textarea",
-        "placeholder": "Describe your performance auto alerts requirements...",
+        "placeholder": "e.g. CPA usually $25-35, spend $100 a day, 12 leads a day.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of metric, warning limit, serious limit, how often and what to do; limits worked out from the range given; where to set them up. Say that this tool writes the rules and does not watch the account.",
+    "variations": 1
   },
   {
     "slug": "performance-forecasting",
     "name": "Performance Forecasting",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered performance forecasting",
+    "description": "Projects your next months from past numbers.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi%20%283%29.mp4",
     "tabs": [
       {
@@ -10220,19 +10536,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Results by month",
         "type": "textarea",
-        "placeholder": "Describe your performance forecasting requirements...",
+        "placeholder": "e.g. Jan: $2k spend, 40 sales. Feb: $2.5k, 52. Mar: $3k, 55.",
         "required": true
       }
-    ]
+    ],
+    "output": "Trend with the maths; low, expected and high case for the next three months in a table, labelled as estimates; what could change it; what to do in each case.",
+    "variations": 1
   },
   {
     "slug": "performance-intelligence-dashboard",
     "name": "Performance Intelligence Dashboard",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered performance intelligence dashboard",
+    "description": "Explains what your numbers are telling you.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi%20%284%29.mp4",
     "tabs": [
       {
@@ -10273,19 +10591,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your numbers",
         "type": "textarea",
-        "placeholder": "Describe your performance intelligence dashboard requirements...",
+        "placeholder": "Paste this period and the last one: spend, clicks, leads, sales.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table with the change per metric; three insights, each with what happened, likely reason and action; one thing to watch.",
+    "variations": 1
   },
   {
     "slug": "pinterest-ad-generator",
     "name": "Pinterest Ad Generator",
     "badge": "Pinterest",
     "badgeColor": "#E60023",
-    "description": "Create stunning Pinterest ad content",
+    "description": "Writes Pinterest ads and pin ideas.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi%20%286%29.mp4",
     "tabs": [
       {
@@ -10326,19 +10646,22 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and who plans with it",
         "type": "textarea",
-        "placeholder": "Describe your pinterest ad generator requirements...",
+        "placeholder": "e.g. Wedding table decor, brides six months ahead.",
         "required": true
       }
-    ]
+    ],
+    "output": "One pin: picture idea in 2:3, words on the pin, title up to 100 characters, description up to 500 and keywords.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "placement-audit",
     "name": "Placement Audit",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Audit your Display Network and YouTube placements. Find sites and channels wasting your budget with low-quality traffic, and build placement exclusion lists to protect your spend.",
+    "description": "Finds Display and YouTube placements that waste money.",
     "heroVideo": "",
     "tabs": [
       {
@@ -10381,7 +10704,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Placement Data",
         "type": "textarea",
-        "placeholder": "Describe your Display/YouTube campaigns or paste placement performance data...",
+        "placeholder": "Paste placement, cost, clicks and conversions.",
         "required": true
       },
       {
@@ -10410,14 +10733,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of placement, result and decision; an exclusion list ready to copy; types of placement to block; money spent without a conversion, added up.",
+    "variations": 1
   },
   {
     "slug": "placement-optimization",
     "name": "Placement Optimization",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
-    "description": "Optimize your Display and YouTube ad placements for maximum performance. Identify top-converting sites, exclude poor performers, and build custom placement lists for targeted reach.",
+    "description": "Chooses better places for your Display and video ads.",
     "heroVideo": "",
     "tabs": [
       {
@@ -10460,7 +10785,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Placement Strategy",
         "type": "textarea",
-        "placeholder": "Describe your display/video goals, current placements, and performance metrics...",
+        "placeholder": "e.g. Travel bags, Display $500, most clicks from mobile games.",
         "required": true
       },
       {
@@ -10483,14 +10808,16 @@ module.exports = [
         "placeholder": "2000",
         "required": false
       }
-    ]
+    ],
+    "output": "Places and topics to target in a table with reason; exclusions; ad format per place; how to judge after two weeks.",
+    "variations": 1
   },
   {
     "slug": "podcast-script-writer",
     "name": "Podcast Script Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "Write professional podcast scripts",
+    "description": "Writes a podcast episode script.",
     "heroVideo": "/media/videos/We%20harness%20artificial%20intelligence%20to%20analyze%20complex%20data%20predi.mp4",
     "tabs": [
       {
@@ -10531,9 +10858,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic, length and host style",
         "type": "textarea",
-        "placeholder": "Describe your podcast script writer requirements...",
+        "placeholder": "e.g. 10 minutes, one host, how I priced my first product.",
         "required": true
       },
       {
@@ -10556,14 +10883,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title; opening hook; intro; segments with spoken text and time marks; closing with call to action; show notes.",
+    "variations": 1
   },
   {
     "slug": "post-scheduler",
     "name": "Post Scheduler",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "Schedule social media posts across Instagram, Facebook, TikTok, LinkedIn, and Twitter with AI-powered optimal timing. Auto-publish at the exact moments your audience is most active for maximum reach.",
+    "description": "Plans when to post what you wrote, with a version per platform.",
     "heroVideo": "",
     "tabs": [
       {
@@ -10606,7 +10935,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Post Content",
         "type": "textarea",
-        "placeholder": "Enter your post text, or describe what you want to schedule",
+        "placeholder": "Paste the post, or say what it is about. Tell us your country.",
         "required": true
       },
       {
@@ -10635,14 +10964,16 @@ module.exports = [
           "Custom Time"
         ]
       }
-    ]
+    ],
+    "output": "A table of platform, day and time to try, and why; the post adapted for each platform; how to find your own best time. Say that it plans and does not publish.",
+    "variations": 1
   },
   {
     "slug": "press-release-generator",
     "name": "Press Release Generator",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "Generate professional press releases",
+    "description": "Writes a press release editors can use.",
     "heroVideo": "/media/videos/artificial-intelligence-animation-with-machine-lea-2025-12-09-01-59-12-utc.mp4",
     "tabs": [
       {
@@ -10683,9 +11014,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "The news",
         "type": "textarea",
-        "placeholder": "Describe your press release generator requirements...",
+        "placeholder": "e.g. We open a second bike shop in Ghent on 3 May, 6 new jobs, test rides all day.",
         "required": true
       },
       {
@@ -10708,14 +11039,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Headline; place and date; first paragraph with who, what, when, where and why; details; [add quote from name and title]; about the company; contact line.",
+    "variations": 1
   },
   {
     "slug": "product-description-writer",
     "name": "Product Description Writer",
     "badge": "Copywriting",
     "badgeColor": "#01b574",
-    "description": "AI-powered product description writer",
+    "description": "Writes product descriptions that sell.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -10756,9 +11089,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product facts",
         "type": "textarea",
-        "placeholder": "Describe your product description writer requirements...",
+        "placeholder": "e.g. Linen apron, two pockets, washable, 4 colours, $38, for home cooks.",
         "required": true
       },
       {
@@ -10781,14 +11114,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "One description: opening line for the buyer, short paragraph on benefits, five bullets from the facts given, and a closing line. No invented features.",
+    "variations": 3
   },
   {
     "slug": "product-feed-optimizer",
     "name": "Product Feed Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered product feed optimizer",
+    "description": "Improves product titles and details for shopping ads.",
     "heroVideo": "/media/videos/innovative-marketing-strategies-with-digital-adver-2025-12-18-01-06-38-utc.mp4",
     "tabs": [
       {
@@ -10829,9 +11164,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products from your feed",
         "type": "textarea",
-        "placeholder": "Describe your product feed optimizer requirements...",
+        "placeholder": "Paste title, brand, colour, size, material and price for a few products.",
         "required": true
       },
       {
@@ -10848,14 +11183,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of old title, new title up to 150 characters with key facts first, and missing details; the title pattern to use for the rest; other feed fields to fix.",
+    "variations": 1
   },
   {
     "slug": "product-launch-email-sequence",
     "name": "Product Launch Email Sequence",
     "badge": "Email",
     "badgeColor": "#d69e2e",
-    "description": "Create launch email sequences",
+    "description": "Writes the emails for your launch.",
     "heroVideo": "/media/videos/new_media_0630.mp4",
     "tabs": [
       {
@@ -10896,9 +11233,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product, date and offer",
         "type": "textarea",
-        "placeholder": "Describe your product launch email sequence requirements...",
+        "placeholder": "e.g. New online course, opens 10 May, $149, $99 for the first 3 days.",
         "required": true
       },
       {
@@ -10915,14 +11252,16 @@ module.exports = [
         "placeholder": "Shop Now, Learn More...",
         "required": false
       }
-    ]
+    ],
+    "output": "Five emails: teaser, story, launch, doubts answered and last call. Each with send day, subject and full text. Use only real deadlines given.",
+    "variations": 1
   },
   {
     "slug": "product-performance-tracker",
     "name": "Product Performance Tracker",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered product performance tracker",
+    "description": "Ranks your products and tells you what to push.",
     "heroVideo": "/media/videos/new_media_0631.mp4",
     "tabs": [
       {
@@ -10963,9 +11302,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products and sales",
         "type": "textarea",
-        "placeholder": "Describe your product performance tracker requirements...",
+        "placeholder": "e.g. Lamp: 300 views, 12 sales, $45. Rug: 900 views, 4 sales, $120.",
         "required": true
       },
       {
@@ -10982,14 +11321,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of product, views, sales, conversion and revenue worked out from the input; winners, hidden chances and problems; one action for each.",
+    "variations": 1
   },
   {
     "slug": "product-recommendation-engine",
     "name": "Product Recommendation Engine",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered product recommendation engine",
+    "description": "Suggests which products to offer together.",
     "heroVideo": "/media/videos/new_media_0632.mp4",
     "tabs": [
       {
@@ -11030,9 +11371,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your products",
         "type": "textarea",
-        "placeholder": "Describe your product recommendation engine requirements...",
+        "placeholder": "List products with prices, and what people often buy together.",
         "required": true
       },
       {
@@ -11049,14 +11390,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of product, offer with it, why and where to show it; three bundles with price; text for the offer box.",
+    "variations": 1
   },
   {
     "slug": "quality-score-audit",
     "name": "Quality Score Audit",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Comprehensive audit of Quality Scores across your Google Ads account. Analyze expected CTR, ad relevance, and landing page experience for every keyword with a prioritized improvement plan.",
+    "description": "Turns Quality Score data into a fix list.",
     "heroVideo": "",
     "tabs": [
       {
@@ -11099,7 +11442,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Quality Score Data",
         "type": "textarea",
-        "placeholder": "Share your keywords with QS scores and components (expected CTR, ad relevance, landing page)...",
+        "placeholder": "e.g. running shoes: QS 4, CTR below average, relevance average, page below average.",
         "required": true
       },
       {
@@ -11122,14 +11465,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, weakest part and fix, sorted by effect; new ad group or headline where relevance is weak; what to change on the page; order of work.",
+    "variations": 1
   },
   {
     "slug": "quality-score-checker",
     "name": "Quality Score Checker",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Quick check of Quality Score health for any keyword or ad group. Instantly see which QS component (CTR, relevance, landing page) is dragging performance down and get targeted fixes.",
+    "description": "Explains what may hold a keyword's Quality Score back.",
     "heroVideo": "",
     "tabs": [
       {
@@ -11172,7 +11517,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Keywords to Check",
         "type": "textarea",
-        "placeholder": "Enter keywords you want to check Quality Scores for...",
+        "placeholder": "e.g. cheap flights rome. Ad: \"Book travel now\". Page: our homepage.",
         "required": true
       },
       {
@@ -11189,14 +11534,16 @@ module.exports = [
         "placeholder": "https://yoursite.com/page",
         "required": false
       }
-    ]
+    ],
+    "output": "For each keyword: likely weak part, reason from the ad and page given, and fix; a better headline up to 30 characters. Say that the real score is in Google Ads.",
+    "variations": 1
   },
   {
     "slug": "real-time-meta-optimizer",
     "name": "Real Time Meta Optimizer",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
-    "description": "Real-time Facebook ad optimization engine that continuously monitors campaign performance and makes instant adjustments to bids, budgets, and audience targeting \u2014 responding to market changes in seconds, not hours.",
+    "description": "Tells you what to change in a Meta campaign right now.",
     "heroVideo": "",
     "tabs": [
       {
@@ -11237,9 +11584,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Campaign or Ad Account ID",
+        "label": "Today's numbers",
         "type": "textarea",
-        "placeholder": "Enter the campaign name or Ad Account ID for real-time optimization",
+        "placeholder": "e.g. Spend $120, 2 sales, CTR 0.7%, frequency 3.8. Target CPA $30.",
         "required": true
       },
       {
@@ -11264,14 +11611,16 @@ module.exports = [
           "Conversion Rate"
         ]
       }
-    ]
+    ],
+    "output": "Act now or wait, with the reason; up to three changes with exact setting and amount; the limit at which to pause; when to look again. Say that you make the changes yourself.",
+    "variations": 1
   },
   {
     "slug": "reporting-tools",
     "name": "Reporting Tools",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered reporting tools",
+    "description": "Builds a report from the numbers you paste.",
     "heroVideo": "/media/videos/new_media_0636.mp4",
     "tabs": [
       {
@@ -11312,19 +11661,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Numbers, period and reader",
         "type": "textarea",
-        "placeholder": "Describe your reporting tools requirements...",
+        "placeholder": "e.g. For my boss: May spend $900, 30 leads. April $850, 24 leads.",
         "required": true
       }
-    ]
+    ],
+    "output": "Headline result; a table with change; three insights; next steps; one question the reader may ask, with an answer.",
+    "variations": 1
   },
   {
     "slug": "roas-prediction-platform",
     "name": "Roas Prediction Platform",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
-    "description": "AI-powered roas prediction platform",
+    "description": "Estimates ROAS with the maths shown.",
     "heroVideo": "/media/videos/new_media_0637.mp4",
     "tabs": [
       {
@@ -11365,19 +11716,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Spend, CPC, conversion rate and order value",
         "type": "textarea",
-        "placeholder": "Describe your roas prediction platform requirements...",
+        "placeholder": "e.g. $3,000, CPC $1.20, 2.5% conversion, $70 average order.",
         "required": true
       }
-    ]
+    ],
+    "output": "Low, expected and high case in a table with clicks, orders, revenue and ROAS; formulas; break-even ROAS if margin is given; what moves it most. Label as an estimate.",
+    "variations": 1
   },
   {
     "slug": "roi-calculator",
     "name": "Roi Calculator",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
-    "description": "AI-powered roi calculator",
+    "description": "Works out the return on your marketing.",
     "heroVideo": "/media/videos/new_media_0638.mp4",
     "tabs": [
       {
@@ -11418,19 +11771,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Costs and income",
         "type": "textarea",
-        "placeholder": "Describe your roi calculator requirements...",
+        "placeholder": "e.g. Ads $1,500, agency $500, sales from it $6,800, margin 40%.",
         "required": true
       }
-    ]
+    ],
+    "output": "ROI, profit and break-even with each formula; the same with and without extra costs; what it means in one line; what would double it.",
+    "variations": 1
   },
   {
     "slug": "roi-intelligence-platform",
     "name": "Roi Intelligence Platform",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
-    "description": "AI-powered roi intelligence platform",
+    "description": "Shows which activity pays and which does not.",
     "heroVideo": "/media/videos/new_media_0639.mp4",
     "tabs": [
       {
@@ -11471,19 +11826,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Costs and results by activity",
         "type": "textarea",
-        "placeholder": "Describe your roi intelligence platform requirements...",
+        "placeholder": "e.g. SEO $600: 8 clients. Flyers $400: 1 client. A client is worth $300.",
         "required": true
       }
-    ]
+    ],
+    "output": "A table of activity, cost, income, profit and ROI, ranked; what to grow, fix and stop; what the numbers leave out.",
+    "variations": 1
   },
   {
     "slug": "rule-based-campaign-manager",
     "name": "Rule Based Campaign Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Manage campaigns using custom IF/THEN rules. Set rules like 'IF CPA > $50 THEN reduce bid by 10%' or 'IF conversion rate > 5% THEN increase budget by 15%' for hands-free management.",
+    "description": "Turns your plain words into IF/THEN rules.",
     "heroVideo": "",
     "tabs": [
       {
@@ -11526,7 +11883,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Rules to Create",
         "type": "textarea",
-        "placeholder": "Describe your rules in plain language: IF [condition] THEN [action]...",
+        "placeholder": "e.g. If a keyword costs over $50 without a sale, pause it.",
         "required": true
       },
       {
@@ -11554,14 +11911,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of rule name, IF, THEN, period, how often and safety limit; rules that clash; where to enter them in the ad platform.",
+    "variations": 1
   },
   {
     "slug": "sales-page-copy-writer",
     "name": "Sales Page Copy Writer",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "Write high-converting sales page copy",
+    "description": "Writes a full sales page.",
     "heroVideo": "/media/videos/new_media_0641.mp4",
     "tabs": [
       {
@@ -11602,19 +11961,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Offer, buyer and proof you have",
         "type": "textarea",
-        "placeholder": "Describe your sales page copy writer requirements...",
+        "placeholder": "e.g. $199 photography course for beginners, 6 videos, feedback on 10 photos.",
         "required": true
       }
-    ]
+    ],
+    "output": "Headline and subheadline; problem; offer; what is included; who it is for and not for; [add customer quote]; price; questions and answers; call to action. No invented proof.",
+    "variations": 1
   },
   {
     "slug": "schema-generator",
     "name": "Schema Generator",
     "badge": "Schema",
     "badgeColor": "#4299e1",
-    "description": "AI-powered schema generator",
+    "description": "Writes structured data code for your page.",
     "heroVideo": "/media/videos/new_media_0642.mp4",
     "tabs": [
       {
@@ -11683,14 +12044,16 @@ module.exports = [
         "placeholder": "Provide details for schema generation",
         "required": true
       }
-    ]
+    ],
+    "output": "One valid JSON-LD script in a code block for the type chosen, using only the details given; required fields that are missing; where to paste it and how to test it. Never add ratings or reviews that were not given.",
+    "variations": 1
   },
   {
     "slug": "search-term-audit",
     "name": "Search Term Audit",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Audit your search terms report to find wasted spend and new opportunities. Identify irrelevant queries costing you money, discover new keyword ideas, and build negative keyword lists.",
+    "description": "Sorts your search terms into keep, block and add.",
     "heroVideo": "",
     "tabs": [
       {
@@ -11733,7 +12096,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Search Terms Data",
         "type": "textarea",
-        "placeholder": "Paste search terms from your report or describe what you want to analyze...",
+        "placeholder": "Paste search term, cost, clicks and conversions.",
         "required": true
       },
       {
@@ -11760,14 +12123,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Three tables: add as keyword, block as negative with match type, and watch; money spent without a conversion, added up; one pattern you notice.",
+    "variations": 1
   },
   {
     "slug": "seasonal-ecommerce-planner",
     "name": "Seasonal Ecommerce Planner",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered seasonal ecommerce planner",
+    "description": "Plans your shop's year around selling dates.",
     "heroVideo": "/media/videos/new_media_0644.mp4",
     "tabs": [
       {
@@ -11808,9 +12173,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, country and products",
         "type": "textarea",
-        "placeholder": "Describe your seasonal ecommerce planner requirements...",
+        "placeholder": "e.g. Toy shop in Canada, best months November and December.",
         "required": true
       },
       {
@@ -11827,14 +12192,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of date, event, products, offer idea and when to start; the next event in detail with email, post and ad text; stock reminder.",
+    "variations": 1
   },
   {
     "slug": "sentence-expander",
     "name": "Sentence Expander",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered sentence expander",
+    "description": "Makes a short sentence say more.",
     "heroVideo": "/media/videos/new_media_0645.mp4",
     "tabs": [
       {
@@ -11875,19 +12242,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your sentence",
         "type": "textarea",
-        "placeholder": "Describe your sentence expander requirements...",
+        "placeholder": "e.g. Our bread is fresh.",
         "required": true
       }
-    ]
+    ],
+    "output": "The expanded sentence only, with no invented facts.",
+    "variations": 3
   },
   {
     "slug": "sentence-rewriter",
     "name": "Sentence Rewriter",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered sentence rewriter",
+    "description": "Rewrites a sentence in a new way.",
     "heroVideo": "/media/videos/new_media_0646.mp4",
     "tabs": [
       {
@@ -11928,19 +12297,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your sentence",
         "type": "textarea",
-        "placeholder": "Describe your sentence rewriter requirements...",
+        "placeholder": "Paste the sentence here.",
         "required": true
       }
-    ]
+    ],
+    "output": "The rewritten sentence only, with the same meaning and facts.",
+    "variations": 3
   },
   {
     "slug": "sentence-shortener",
     "name": "Sentence Shortener",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered sentence shortener",
+    "description": "Makes a long sentence short.",
     "heroVideo": "/media/videos/new_media_0647.mp4",
     "tabs": [
       {
@@ -11981,19 +12352,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your sentence",
         "type": "textarea",
-        "placeholder": "Describe your sentence shortener requirements...",
+        "placeholder": "Paste the sentence here.",
         "required": true
       }
-    ]
+    ],
+    "output": "The short sentence only, same meaning.",
+    "variations": 3
   },
   {
     "slug": "sentence-simplifier",
     "name": "Sentence Simplifier",
     "badge": "Text Editing",
     "badgeColor": "#38b2ac",
-    "description": "AI-powered sentence simplifier",
+    "description": "Makes a hard sentence easy.",
     "heroVideo": "/media/videos/new_media_0648.mp4",
     "tabs": [
       {
@@ -12034,19 +12407,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your sentence",
         "type": "textarea",
-        "placeholder": "Describe your sentence simplifier requirements...",
+        "placeholder": "Paste the sentence here.",
         "required": true
       }
-    ]
+    ],
+    "output": "The simple sentence only, in everyday words.",
+    "variations": 3
   },
   {
     "slug": "seo-audit-tool",
     "name": "Seo Audit Tool",
     "badge": "Audit",
     "badgeColor": "#38a169",
-    "description": "Technical SEO audit for your Google Ads landing pages. Check crawlability, page speed, structured data, mobile usability, and Core Web Vitals that impact Quality Score and organic ranking.",
+    "description": "Reviews SEO from what you paste and gives a checklist for the rest.",
     "heroVideo": "",
     "tabs": [
       {
@@ -12087,9 +12462,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "URLs to Audit",
+        "label": "Page address, text and known problems",
         "type": "textarea",
-        "placeholder": "Enter URL(s) for SEO audit. Include both landing pages and main website pages...",
+        "placeholder": "Paste title, headings, text, and any PageSpeed or Search Console results.",
         "required": true
       },
       {
@@ -12112,14 +12487,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of item, finding, fix and priority from the input; a checklist for what must be tested, with the free tool for each; first three steps. Say that the page was not opened.",
+    "variations": 1
   },
   {
     "slug": "seo-title-generator",
     "name": "Seo Title Generator",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered seo title generator",
+    "description": "Writes search titles people click.",
     "heroVideo": "/media/videos/new_media_0650.mp4",
     "tabs": [
       {
@@ -12189,14 +12566,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "The number of titles asked in a table: title up to 60 characters, character count and why it may work; the one to try first.",
+    "variations": 1
   },
   {
     "slug": "serp-analyzer",
     "name": "Serp Analyzer",
     "badge": "SEO",
     "badgeColor": "#4299e1",
-    "description": "AI-powered serp analyzer",
+    "description": "Suggests what a page needs to rank for your keyword.",
     "heroVideo": "/media/videos/new_media_0651.mp4",
     "tabs": [
       {
@@ -12267,14 +12646,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Likely intent; page type and headings to cover; questions to answer; title and description; how to check the real results page. Say that live results were not read.",
+    "variations": 1
   },
   {
     "slug": "shopify-campaign-manager",
     "name": "Shopify Campaign Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Plans a campaign for your Shopify store from the goal, budget and audience you describe.",
+    "description": "Plans a campaign for your Shopify store from goal, budget and audience.",
     "heroVideo": "/media/videos/new_media_0652.mp4",
     "tabs": [
       {
@@ -12315,19 +12696,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your campaign",
         "type": "textarea",
-        "placeholder": "Describe your campaign: goal, budget and audience",
+        "placeholder": "e.g. Sell 50 candle sets before Mother's Day, $600, past buyers and gift shoppers.",
         "required": true
       }
-    ]
+    ],
+    "output": "Offer; a table of date, channel, message and budget that adds up; one ad, one email and one post in full; numbers to check.",
+    "variations": 1
   },
   {
     "slug": "shopify-marketing-tools",
     "name": "Shopify Marketing Tools",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Suggests how to price and promote your Shopify products from the details you enter.",
+    "description": "Suggests how to price and promote your Shopify products.",
     "heroVideo": "/media/videos/new_media_0653.mp4",
     "tabs": [
       {
@@ -12368,9 +12751,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products, prices and problem",
         "type": "textarea",
-        "placeholder": "Describe what you sell and what you want to improve",
+        "placeholder": "e.g. Phone cases at $19, cost $5, few repeat buyers.",
         "required": true
       },
       {
@@ -12387,14 +12770,16 @@ module.exports = [
         "placeholder": "Who is your ideal customer?",
         "required": false
       }
-    ]
+    ],
+    "output": "Price and bundle ideas with margin worked out where cost is given; three promotions; one ready ad and one email; what to try first.",
+    "variations": 1
   },
   {
     "slug": "shopping-campaign-intelligence",
     "name": "Shopping Campaign Intelligence",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "Competitive intelligence for Google Shopping campaigns. Analyze pricing strategies, product feed optimization, and competitor ad positions to win more clicks and conversions in Shopping.",
+    "description": "Finds ways to win more in Google Shopping.",
     "heroVideo": "",
     "tabs": [
       {
@@ -12437,7 +12822,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Shopping Campaign Details",
         "type": "textarea",
-        "placeholder": "Describe your Shopping campaigns: product categories, ROAS targets, competitor concerns...",
+        "placeholder": "e.g. 80 bags, ROAS 250%, target 400%, rivals $10 cheaper.",
         "required": true
       },
       {
@@ -12467,14 +12852,16 @@ module.exports = [
         "placeholder": "400",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of product group, problem and action; feed fixes; campaign split by margin or price; negatives; what to check on rivals yourself.",
+    "variations": 1
   },
   {
     "slug": "smart-scheduling-engine",
     "name": "Smart Scheduling Engine",
     "badge": "Automation",
     "badgeColor": "#0075ff",
-    "description": "AI-powered smart scheduling engine",
+    "description": "Plans when to do your marketing tasks.",
     "heroVideo": "/media/videos/new_media_0655.mp4",
     "tabs": [
       {
@@ -12515,19 +12902,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Tasks, time and deadlines",
         "type": "textarea",
-        "placeholder": "Describe your smart scheduling engine requirements...",
+        "placeholder": "e.g. 6 hours a week: 3 posts, newsletter, ads check, launch on the 20th.",
         "required": true
       }
-    ]
+    ],
+    "output": "A weekly timetable with tasks and minutes that fits the time given; what to batch; what to move if the week goes wrong.",
+    "variations": 1
   },
   {
     "slug": "social-analytics-dashboard",
     "name": "Social Analytics Dashboard",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "Unified social media analytics dashboard tracking followers, engagement, reach, impressions, and revenue across Instagram, Facebook, TikTok, and YouTube with beautiful visual reports and benchmarking.",
+    "description": "Compares your social channels from the numbers you paste.",
     "heroVideo": "",
     "tabs": [
       {
@@ -12568,9 +12957,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Social Media Handles",
+        "label": "Numbers per channel",
         "type": "textarea",
-        "placeholder": "Enter your social media handles (e.g., @brand on Instagram, Facebook page URL, TikTok handle)",
+        "placeholder": "e.g. Instagram: 3k followers, 200 likes a post. TikTok: 900, 5k views.",
         "required": true
       },
       {
@@ -12595,14 +12984,16 @@ module.exports = [
           "Custom Date Range"
         ]
       }
-    ]
+    ],
+    "output": "A table of channel, size, engagement and trend where given; the best channel for your time; what to post more; next month's target.",
+    "variations": 1
   },
   {
     "slug": "social-hashtag-generator",
     "name": "Social Hashtag Generator",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "Advanced hashtag research and generation tool that analyzes trending hashtags, competition levels, and audience overlap to create optimized hashtag strategies for maximum social media discoverability.",
+    "description": "Builds a hashtag plan for your topic.",
     "heroVideo": "",
     "tabs": [
       {
@@ -12645,7 +13036,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Content Topic or Niche",
         "type": "textarea",
-        "placeholder": "Describe your content niche, post topic, and target audience for hashtag optimization",
+        "placeholder": "e.g. Home workouts for beginners, Instagram and TikTok.",
         "required": true
       },
       {
@@ -12672,14 +13063,16 @@ module.exports = [
           "All Platforms"
         ]
       }
-    ]
+    ],
+    "output": "Hashtags in groups by broad, niche and specific; three ready sets to rotate; how to check each one in the app. Say that popularity was not checked.",
+    "variations": 1
   },
   {
     "slug": "social-media-post-generator",
     "name": "Social Media Post Generator",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
-    "description": "Generate complete social media posts with AI \u2014 captions, hashtags, emoji placement, and call-to-actions optimized for each platform. Creates Instagram carousels, TikTok scripts, LinkedIn articles, and Twitter threads.",
+    "description": "Writes complete posts for the platform you choose.",
     "heroVideo": "",
     "tabs": [
       {
@@ -12722,7 +13115,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Post Topic or Content Brief",
         "type": "textarea",
-        "placeholder": "Describe what you want to post about \u2014 topic, key message, target audience, and any specific requirements",
+        "placeholder": "e.g. We now open on Sundays. Friendly cafe, families.",
         "required": true
       },
       {
@@ -12750,14 +13143,17 @@ module.exports = [
           "10 posts"
         ]
       }
-    ]
+    ],
+    "output": "One complete post in the platform's style with hook, body, call to action, hashtags and image or video idea. Each variation has a different hook.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "study-notes-generator",
     "name": "Study Notes Generator",
     "badge": "Education",
     "badgeColor": "#63b3ed",
-    "description": "AI-powered study notes generator",
+    "description": "Turns a topic or text into study notes.",
     "heroVideo": "/media/videos/new_media_0659.mp4",
     "tabs": [
       {
@@ -12798,19 +13194,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic or text, and level",
         "type": "textarea",
-        "placeholder": "Describe your study notes generator requirements...",
+        "placeholder": "Paste your text, or e.g. Causes of World War I, high school.",
         "required": true
       }
-    ]
+    ],
+    "output": "Short overview; notes under headings; key terms with meaning; memory tip; five quick questions with answers.",
+    "variations": 1
   },
   {
     "slug": "technical-explanation-writer",
     "name": "Technical Explanation Writer",
     "badge": "Developer",
     "badgeColor": "#a0aec0",
-    "description": "AI-powered technical explanation writer",
+    "description": "Explains a technical topic for your reader.",
     "heroVideo": "/media/videos/new_media_0660.mp4",
     "tabs": [
       {
@@ -12851,19 +13249,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic and reader",
         "type": "textarea",
-        "placeholder": "Describe your technical explanation writer requirements...",
+        "placeholder": "e.g. What an API is, for a shop owner.",
         "required": true
       }
-    ]
+    ],
+    "output": "What it is in one line; how it works in steps; example; limits or risks; short glossary.",
+    "variations": 1
   },
   {
     "slug": "testimonial-generator",
     "name": "Testimonial Generator",
     "badge": "Marketing",
     "badgeColor": "#ed64a6",
-    "description": "Create compelling testimonial content",
+    "description": "Gets you real testimonials: request messages, and real feedback polished.",
     "heroVideo": "/media/videos/new_media_0661.mp4",
     "tabs": [
       {
@@ -12904,19 +13304,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Customer feedback or who you will ask",
         "type": "textarea",
-        "placeholder": "Describe your testimonial generator requirements...",
+        "placeholder": "Paste real feedback to tidy, or e.g. Ask 10 cleaning clients for a review.",
         "required": true
       }
-    ]
+    ],
+    "output": "If feedback was pasted: a short and a longer version that keep the customer's meaning, to be approved by the customer. If not: a request message, three easy questions to send and a thank-you reply. Never invent a testimonial.",
+    "variations": 1
   },
   {
     "slug": "tiktok-ad-creator",
     "name": "Tiktok Ad Creator",
     "badge": "TikTok",
     "badgeColor": "#00f2ea",
-    "description": "Create viral TikTok ad content",
+    "description": "Writes TikTok ad scripts that look native.",
     "heroVideo": "/media/videos/new_media_0662.mp4",
     "tabs": [
       {
@@ -12957,19 +13359,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and viewer",
         "type": "textarea",
-        "placeholder": "Describe your tiktok ad creator requirements...",
+        "placeholder": "e.g. Lint remover, pet owners, before and after on a black sofa.",
         "required": true
       }
-    ]
+    ],
+    "output": "One 15-30 second script in a table of seconds, picture, voice and words on screen; hook in the first two seconds; caption; filming tip.",
+    "variations": 3
   },
   {
     "slug": "twitter-thread-generator",
     "name": "Twitter Thread Generator",
     "badge": "Twitter/X",
     "badgeColor": "#1DA1F2",
-    "description": "Create engaging Twitter/X threads",
+    "description": "Writes an X thread people read to the end.",
     "heroVideo": "/media/videos/new_media_0663.mp4",
     "tabs": [
       {
@@ -13010,19 +13414,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic and point of view",
         "type": "textarea",
-        "placeholder": "Describe your twitter thread generator requirements...",
+        "placeholder": "e.g. 5 things I learned opening a food truck.",
         "required": true
       }
-    ]
+    ],
+    "output": "A thread of 6-9 posts, numbered, each up to 280 characters: hook, one idea per post, close with a question or call to action.",
+    "variations": 3
   },
   {
     "slug": "unified-analytics-platform",
     "name": "Unified Analytics Platform",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
-    "description": "AI-powered unified analytics platform",
+    "description": "Puts numbers from several tools into one picture.",
     "heroVideo": "/media/videos/new_media_0664.mp4",
     "tabs": [
       {
@@ -13063,19 +13469,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Numbers from each tool",
         "type": "textarea",
-        "placeholder": "Describe your unified analytics platform requirements...",
+        "placeholder": "e.g. GA4: 5,000 visits. Shop: 90 orders, $4,500. Ads: $1,100. Email: 20 orders.",
         "required": true
       }
-    ]
+    ],
+    "output": "One table with all sources; shared figures such as conversion and cost per order worked out; where numbers disagree and why that can happen; what to do next.",
+    "variations": 1
   },
   {
     "slug": "visual-performance-optimizer",
     "name": "Visual Performance Optimizer",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
-    "description": "Optimize the visual elements of your Facebook and Instagram ads using AI analysis. Identifies which colors, compositions, text overlays, and imagery styles drive the highest engagement and conversion rates.",
+    "description": "Improves the look of your ad from your description.",
     "heroVideo": "",
     "tabs": [
       {
@@ -13118,7 +13526,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Creative URL or Description",
         "type": "textarea",
-        "placeholder": "Paste your ad creative URL or describe the visual elements to analyze",
+        "placeholder": "e.g. Dark photo of a burger, small white text, logo top left, CTR 0.9%.",
         "required": true
       },
       {
@@ -13144,14 +13552,16 @@ module.exports = [
           "Competitor Creatives"
         ]
       }
-    ]
+    ],
+    "output": "A table of element, problem and change for picture, text, colour, layout and logo; new layout described from top to bottom; two versions to test. Say that the image itself was not seen.",
+    "variations": 1
   },
   {
     "slug": "webinar-script-writer",
     "name": "Webinar Script Writer",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "Write professional webinar scripts",
+    "description": "Writes a webinar script from welcome to offer.",
     "heroVideo": "/media/videos/new_media_0666.mp4",
     "tabs": [
       {
@@ -13192,9 +13602,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic, audience, length and offer",
         "type": "textarea",
-        "placeholder": "Describe your webinar script writer requirements...",
+        "placeholder": "e.g. 45 minutes, tax basics for freelancers, offer: $49 checklist pack.",
         "required": true
       },
       {
@@ -13217,14 +13627,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title; timed outline; spoken script for opening, each part and close; questions to ask the audience; offer; likely questions with answers.",
+    "variations": 1
   },
   {
     "slug": "website-grader",
     "name": "Website Grader",
     "badge": "Grader",
     "badgeColor": "#38a169",
-    "description": "Grade your website's performance for Google Ads and organic search. Check page speed, SEO health, mobile experience, security, and conversion readiness with a comprehensive score.",
+    "description": "Grades your website from what you describe and paste.",
     "heroVideo": "",
     "tabs": [
       {
@@ -13265,9 +13677,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Website URL",
+        "label": "Website address and what you see",
         "type": "textarea",
-        "placeholder": "Enter your website URL for a complete performance grade...",
+        "placeholder": "Paste the homepage text, and PageSpeed results if you have them.",
         "required": true
       },
       {
@@ -13291,14 +13703,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of area, finding from the input, grade A-F or \"not tested\", and fix; free tools for the untested parts; three fixes in order. Say that the site was not opened.",
+    "variations": 1
   },
   {
     "slug": "whitepaper-generator",
     "name": "Whitepaper Generator",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
-    "description": "Generate professional whitepapers",
+    "description": "Writes a whitepaper draft from your expertise.",
     "heroVideo": "/media/videos/new_media_0668.mp4",
     "tabs": [
       {
@@ -13339,9 +13753,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Topic, reader and your facts",
         "type": "textarea",
-        "placeholder": "Describe your whitepaper generator requirements...",
+        "placeholder": "e.g. Reducing food waste in hotels, for managers. Paste your data.",
         "required": true
       },
       {
@@ -13364,14 +13778,16 @@ module.exports = [
         "placeholder": "500",
         "required": false
       }
-    ]
+    ],
+    "output": "Title; summary; problem; approach; evidence using only the facts given with [add source] marks; steps; conclusion; about the author.",
+    "variations": 1
   },
   {
     "slug": "workflow-automation-builder",
     "name": "Workflow Automation Builder",
     "badge": "Automation",
     "badgeColor": "#0075ff",
-    "description": "AI-powered workflow automation builder",
+    "description": "Designs a marketing workflow you can set up.",
     "heroVideo": "/media/videos/new_media_0669.mp4",
     "tabs": [
       {
@@ -13412,19 +13828,21 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What should happen and your tools",
         "type": "textarea",
-        "placeholder": "Describe your workflow automation builder requirements...",
+        "placeholder": "e.g. New lead from a form: email, wait 2 days, text, then tell me.",
         "required": true
       }
-    ]
+    ],
+    "output": "Workflow as numbered steps with trigger, wait, condition and action; the text of each message; fields needed; test plan.",
+    "variations": 1
   },
   {
     "slug": "youtube-ad-script-writer",
     "name": "Youtube Ad Script Writer",
     "badge": "YouTube",
     "badgeColor": "#FF0000",
-    "description": "Write compelling YouTube ad scripts",
+    "description": "Writes YouTube ads that hold viewers past the skip button.",
     "heroVideo": "/media/videos/new_media_0670.mp4",
     "tabs": [
       {
@@ -13467,7 +13885,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Describe what you need",
         "type": "textarea",
-        "placeholder": "Describe your youtube ad script writer requirements...",
+        "placeholder": "e.g. Meal kit for students, $4 a meal, funny.",
         "required": true
       },
       {
@@ -13489,14 +13907,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "One script for the length chosen in a table of seconds, picture and voice; hook in the first five seconds; call to action; end screen text.",
+    "variations": 3
   },
   {
     "slug": "youtube-description-generator",
     "name": "Youtube Description Generator",
     "badge": "YouTube",
     "badgeColor": "#FF0000",
-    "description": "AI-powered youtube description generator",
+    "description": "Writes a YouTube description that helps viewers and search.",
     "heroVideo": "/media/videos/new_media_0671.mp4",
     "tabs": [
       {
@@ -13539,7 +13959,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Describe what you need",
         "type": "textarea",
-        "placeholder": "Describe your youtube description generator requirements...",
+        "placeholder": "e.g. How to repot an orchid, 8 minutes, link to our soil.",
         "required": true
       },
       {
@@ -13561,14 +13981,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "First two lines that work alone; summary; [00:00] chapter list to complete; links section; call to action; up to three hashtags.",
+    "variations": 1
   },
   {
     "slug": "youtube-title-generator",
     "name": "Youtube Title Generator",
     "badge": "YouTube",
     "badgeColor": "#FF0000",
-    "description": "AI-powered youtube title generator",
+    "description": "Writes YouTube titles worth clicking.",
     "heroVideo": "/media/videos/new_media_0672.mp4",
     "tabs": [
       {
@@ -13611,7 +14033,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Describe what you need",
         "type": "textarea",
-        "placeholder": "Describe your youtube title generator requirements...",
+        "placeholder": "e.g. I lived on $5 a day for a week.",
         "required": true
       },
       {
@@ -13633,14 +14055,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Ten titles up to 60 characters in a table with character count and style; the best two with a matching thumbnail text of up to four words.",
+    "variations": 1
   },
   {
     "slug": "ad-testing",
     "name": "Ad Testing & Optimization",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Run statistically valid A/B tests on your Google Ads with RSA asset performance tracking, generative AI for ad copy, and multi-metric analysis. Spend less time analyzing and more time optimizing.",
+    "description": "Writes ad variants and a fair test for them.",
     "heroVideo": "",
     "tabs": [
       {
@@ -13683,7 +14107,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Current Ad Copy",
         "type": "textarea",
-        "placeholder": "Paste your current ad headline and description...",
+        "placeholder": "Paste your headlines and descriptions, with CTR if you have it.",
         "required": true
       },
       {
@@ -13717,14 +14141,16 @@ module.exports = [
         "placeholder": "e.g. B2B SaaS, ecommerce shoppers, local services",
         "required": false
       }
-    ]
+    ],
+    "output": "Hypothesis; the number of variants asked, each with headlines up to 30 and descriptions up to 90 characters and the idea it tests; how long to run; how to choose the winner.",
+    "variations": 1
   },
   {
     "slug": "auditing",
     "name": "PPC Account Auditor",
     "badge": "Audit",
     "badgeColor": "#FBBC05",
-    "description": "Smarter PPC audits, faster results. Comprehensive audit of your Google Ads account structure, keyword conflicts, negative keyword gaps, and bidding alignment with a prioritized action plan.",
+    "description": "Audits your Google Ads account from what you describe.",
     "heroVideo": "",
     "tabs": [
       {
@@ -13767,14 +14193,14 @@ module.exports = [
         "name": "mainInput",
         "label": "Account Details",
         "type": "textarea",
-        "placeholder": "Describe your account: monthly spend, number of campaigns, main products/services...",
+        "placeholder": "e.g. $4,000 a month, 6 campaigns, leads for a law firm, no negatives for a year.",
         "required": true
       },
       {
         "name": "accountId",
-        "label": "Google Ads Account ID",
+        "label": "Main Goal",
         "type": "text",
-        "placeholder": "xxx-xxx-xxxx",
+        "placeholder": "e.g. more calls, lower cost per lead",
         "required": false
       },
       {
@@ -13804,14 +14230,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of area, finding, risk and fix; five fixes in order with effort; what data to export for a deeper check.",
+    "variations": 1
   },
   {
     "slug": "automation",
     "name": "Google Ads Automation Rules",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Save time and grow faster with intelligent Google Ads automation. Create rules to auto-pause underperformers, scale winners, adjust bids, and manage budgets based on real-time data.",
+    "description": "Turns a goal into safe Google Ads rules.",
     "heroVideo": "",
     "tabs": [
       {
@@ -13854,7 +14282,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What do you want to automate?",
         "type": "textarea",
-        "placeholder": "e.g. Pause keywords with CPA > $50 and less than 2 conversions in 30 days...",
+        "placeholder": "e.g. Pause keywords with CPA over $50 and fewer than 2 conversions in 30 days.",
         "required": true
       },
       {
@@ -13889,14 +14317,16 @@ module.exports = [
         "placeholder": "e.g. CPA > $30, CTR < 1%, Impressions > 1000",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of rule, condition, action, period and limit; steps to create it in Google Ads; what could go wrong; how to test on a small part first.",
+    "variations": 1
   },
   {
     "slug": "budget-management",
     "name": "Budget Management Tool",
     "badge": "Budget",
     "badgeColor": "#34A853",
-    "description": "Take control of your PPC budgets with real-time spend tracking, projections, alerts, and campaign automation. Ensure your best campaigns always get enough budget while staying within monthly limits.",
+    "description": "Keeps your monthly ad spend on plan.",
     "heroVideo": "",
     "tabs": [
       {
@@ -13939,7 +14369,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Budget Overview",
         "type": "textarea",
-        "placeholder": "Describe your current budget setup: total monthly spend, number of campaigns, goals...",
+        "placeholder": "e.g. $6,000 a month, day 10, spent $2,600, three campaigns.",
         "required": true
       },
       {
@@ -13969,14 +14399,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Pacing with the sum shown; what you will spend at this pace; new daily budgets by campaign; alert limits; month-end routine.",
+    "variations": 1
   },
   {
     "slug": "data-studio-reporting",
     "name": "Looker Studio Report Builder",
     "badge": "Analytics",
     "badgeColor": "#4285F4",
-    "description": "Automate your PPC reporting with professional Looker Studio templates. Pre-built dashboards with KPI scorecards, trend charts, and campaign breakdowns that update automatically.",
+    "description": "Designs a Looker Studio report you can build.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14019,7 +14451,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Report Requirements",
         "type": "textarea",
-        "placeholder": "What metrics and data do you want in your report? Who is the audience (client, manager, team)?",
+        "placeholder": "e.g. Monthly report for a hotel client: bookings, cost, best campaigns.",
         "required": true
       },
       {
@@ -14054,14 +14486,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Page layout from top to bottom; a table of chart, metric, dimension and source; calculated fields with formulas; build steps; summary text template.",
+    "variations": 1
   },
   {
     "slug": "free-ppc-tools",
     "name": "Free PPC Audit Report",
     "badge": "Audit",
     "badgeColor": "#FBBC05",
-    "description": "Get a free, instant PPC audit report. Analyze account structure, wasted spend, keyword conflicts, and quality score issues without any cost or commitment.",
+    "description": "Gives a quick PPC check from your description.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14104,7 +14538,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Account Description",
         "type": "textarea",
-        "placeholder": "Describe your PPC account: industry, monthly spend, number of campaigns, main issues...",
+        "placeholder": "e.g. Dentist, $1,200 a month, 2 campaigns, many calls for jobs.",
         "required": true
       },
       {
@@ -14132,14 +14566,16 @@ module.exports = [
         "placeholder": "e.g. high CPA, low CTR, wasted spend on irrelevant clicks",
         "required": false
       }
-    ]
+    ],
+    "output": "Likely leaks in a table with sign, cause and fix; negatives to add; three things to check in the account today.",
+    "variations": 1
   },
   {
     "slug": "free-tool-comparisons",
     "name": "PPC Tool Comparison Engine",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Compare PPC management tools side-by-side. Get unbiased analysis of features, pricing, and capabilities across Adalysis, Optmyzr, WordStream, and other platforms.",
+    "description": "Helps you compare PPC tools for your needs.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14182,7 +14618,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What are you looking for?",
         "type": "textarea",
-        "placeholder": "Describe your needs: what tools are you comparing? What features matter most?",
+        "placeholder": "e.g. Optmyzr or Adalysis for a 3-person agency, mainly ad testing.",
         "required": true
       },
       {
@@ -14205,14 +14641,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "What matters for you; a table of tool, good for, weak for and questions to ask; recommendation with the reason. Say that prices and features change and must be checked on each site.",
+    "variations": 1
   },
   {
     "slug": "google-ads-editor-alternative",
     "name": "Google Ads Editor Alternative",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "A smarter alternative to Google Ads Editor for bulk campaign management. Make mass edits, create campaigns from CSV, and manage RSAs across thousands of ad groups simultaneously.",
+    "description": "Prepares bulk edits you can paste into Google Ads Editor.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14255,7 +14693,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What bulk edits do you need?",
         "type": "textarea",
-        "placeholder": "Describe the changes: update headlines across 50 ad groups, change URLs, adjust bids...",
+        "placeholder": "e.g. Change \"Free quote\" to \"Free estimate\" in 30 ads, raise bids 10%.",
         "required": true
       },
       {
@@ -14284,14 +14722,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table or CSV in a code block with the columns Google Ads Editor needs; the steps to import; a check before posting; how to undo.",
+    "variations": 1
   },
   {
     "slug": "google-ads-quality-score",
     "name": "Quality Score Analyzer",
     "badge": "Grader",
     "badgeColor": "#EA4335",
-    "description": "The ultimate guide to Google Ads Quality Score. Deep-dive into expected CTR, ad relevance, and landing page experience with impression-weighted aggregate insights and specific fixes.",
+    "description": "Explains your Quality Scores and how to raise them.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14358,14 +14798,16 @@ module.exports = [
         "placeholder": "e.g. ecommerce, SaaS, local services",
         "required": false
       }
-    ]
+    ],
+    "output": "Average worked out from the input; a table of keyword, score, likely weak part and fix; better headlines up to 30 characters; page changes; what to fix first.",
+    "variations": 1
   },
   {
     "slug": "google-ads-manager",
     "name": "Google Ads Campaign Manager",
     "badge": "Campaign",
     "badgeColor": "#4285F4",
-    "description": "All-in-one Google Ads campaign management suite. Monitor performance, manage bids, optimize ad copy, and control budgets across Search, Display, Shopping, and Performance Max campaigns.",
+    "description": "Reviews your Google Ads and gives this week's plan.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14408,7 +14850,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Overview",
         "type": "textarea",
-        "placeholder": "Describe your campaigns: types (Search, Display, Shopping), goals, current performance...",
+        "placeholder": "e.g. Search: $900, 30 leads. PMax: $700, 9 leads. Want more leads.",
         "required": true
       },
       {
@@ -14446,14 +14888,16 @@ module.exports = [
         "placeholder": "5000",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of campaign, result and decision; changes with amounts; ad text to add; negatives; checks by day for the week.",
+    "variations": 1
   },
   {
     "slug": "monitoring",
     "name": "PPC Performance Monitor",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Never miss an issue or opportunity again. Real-time monitoring of your Google Ads accounts with alerts for performance drops, budget pacing issues, and anomalies.",
+    "description": "Sets what to watch in Google Ads and when to worry.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14496,7 +14940,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What do you want to monitor?",
         "type": "textarea",
-        "placeholder": "Describe your monitoring needs: which campaigns, what metrics, alert thresholds...",
+        "placeholder": "e.g. Two campaigns, 10 leads a day, CPA $30.",
         "required": true
       },
       {
@@ -14533,14 +14977,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of metric, normal, warning and what to do, using the numbers given; daily and weekly checks; how to create the alert in Google Ads. Say that this tool does not watch the account.",
+    "variations": 1
   },
   {
     "slug": "performance-max",
     "name": "Performance Max Optimizer",
     "badge": "Campaign",
     "badgeColor": "#4285F4",
-    "description": "Optimize your Performance Max campaigns across all Google channels. Analyze asset group performance, audience signals, and search categories to maximize conversions.",
+    "description": "Improves your Performance Max campaign.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14583,7 +15029,7 @@ module.exports = [
         "name": "mainInput",
         "label": "PMax Campaign Details",
         "type": "textarea",
-        "placeholder": "Describe your Performance Max campaign: products/services, asset groups, current results...",
+        "placeholder": "e.g. Furniture, 2 asset groups, $80 a day, ROAS 2, target 4.",
         "required": true
       },
       {
@@ -14612,14 +15058,16 @@ module.exports = [
         "placeholder": "100",
         "required": false
       }
-    ]
+    ],
+    "output": "Diagnosis; asset groups to create with theme; headlines up to 30, long headlines up to 90 and descriptions up to 90; audience signals; images needed; what to check after two weeks.",
+    "variations": 1
   },
   {
     "slug": "ppc-ad-management-tools",
     "name": "Ad Management Suite",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Boost efficiency with smart tools and AI. RSA asset tracking, generative AI for ad copy, and systematic A/B testing to find the highest-converting ad variations.",
+    "description": "Writes responsive search ads ready to paste.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14662,7 +15110,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Brief",
         "type": "textarea",
-        "placeholder": "Describe what you're advertising: product/service, target audience, key benefits, offer...",
+        "placeholder": "e.g. Emergency locksmith in Leeds, 30 minutes, fixed price, 24 hours.",
         "required": true
       },
       {
@@ -14699,14 +15147,16 @@ module.exports = [
         "placeholder": "e.g. Get Free Quote, Shop Now, Start Trial",
         "required": false
       }
-    ]
+    ],
+    "output": "Fifteen headlines up to 30 characters and four descriptions up to 90 in a table with character counts; which to pin; extensions to add.",
+    "variations": 1
   },
   {
     "slug": "ppc-audit-analysis-tools",
     "name": "PPC Audit & Analysis",
     "badge": "Audit",
     "badgeColor": "#FBBC05",
-    "description": "Smarter PPC audits with faster results. In-depth analysis covering account structure, keyword conflicts, negative keyword gaps, ad group themes, and bidding strategy alignment.",
+    "description": "Goes deep into your PPC structure.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14749,7 +15199,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Account Overview",
         "type": "textarea",
-        "placeholder": "Describe your account structure: campaigns, ad groups, keyword match types, bidding strategies...",
+        "placeholder": "e.g. 3 campaigns, ad groups with 40 keywords each, broad match, target CPA.",
         "required": true
       },
       {
@@ -14784,14 +15234,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of structure, keywords, negatives, ads and bidding with finding and fix; proposed structure; order of work by week.",
+    "variations": 1
   },
   {
     "slug": "ppc-audits-rule-engine",
     "name": "PPC Rule Engine",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Build custom audit rules that automatically flag issues in your Google Ads account. Set conditions for keywords, ads, and campaigns that trigger alerts when thresholds are breached.",
+    "description": "Writes audit rules that flag problems.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14834,7 +15286,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Rule Requirements",
         "type": "textarea",
-        "placeholder": "Describe the rules you want: e.g. Alert when any keyword has CPA > $50 with < 5 conversions in 30 days...",
+        "placeholder": "e.g. Flag keywords with CPA over $50 and fewer than 5 conversions in 30 days.",
         "required": true
       },
       {
@@ -14862,14 +15314,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of rule, condition, level, period and what to do; the same as a filter to save in Google Ads; rules you may also need.",
+    "variations": 1
   },
   {
     "slug": "ppc-bid-management-tools",
     "name": "Bid Management Tool",
     "badge": "Budget",
     "badgeColor": "#34A853",
-    "description": "Smart bidding tools and faster insights. Set target CPA or ROAS, automate bid adjustments by device, location, and time of day, and maximize ROI on every click.",
+    "description": "Chooses your bid strategy and targets.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14912,7 +15366,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Bidding Overview",
         "type": "textarea",
-        "placeholder": "Describe your current bidding: strategy type, target CPA/ROAS, manual vs automated...",
+        "placeholder": "e.g. Manual CPC, 45 conversions a month, CPA $38, want $30.",
         "required": true
       },
       {
@@ -14943,14 +15397,16 @@ module.exports = [
         "placeholder": "400",
         "required": false
       }
-    ]
+    ],
+    "output": "The strategy to use and why; starting target worked out from your numbers; device, place and time advice; change plan; when to go back.",
+    "variations": 1
   },
   {
     "slug": "ppc-bidding-tools",
     "name": "Smart Bidding Optimizer",
     "badge": "Budget",
     "badgeColor": "#34A853",
-    "description": "Smart bidding tools with faster insights for Google Ads. Optimize Smart Bidding strategies, analyze conversion lag, and fine-tune Target CPA/ROAS for maximum efficiency.",
+    "description": "Tunes Smart Bidding from your results.",
     "heroVideo": "",
     "tabs": [
       {
@@ -14993,7 +15449,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Current Bidding Setup",
         "type": "textarea",
-        "placeholder": "Describe your Smart Bidding: strategy type per campaign, conversion actions, current targets...",
+        "placeholder": "e.g. Target CPA $40, real CPA $55, sales come 7 days after the click.",
         "required": true
       },
       {
@@ -15016,14 +15472,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "What the gap means; how conversion delay affects it; new target with the reason; what not to change for two weeks; check list.",
+    "variations": 1
   },
   {
     "slug": "ppc-campaign-builder",
     "name": "PPC Campaign Builder",
     "badge": "Campaign",
     "badgeColor": "#4285F4",
-    "description": "The easy way to build campaigns at scale. Create large campaigns from CSV, generate thousands of ads in bulk, and manage RSAs across ad groups simultaneously.",
+    "description": "Builds a complete Google campaign on paper.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15066,7 +15524,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign Brief",
         "type": "textarea",
-        "placeholder": "Describe the campaign: products/services, target audience, locations, goals, budget...",
+        "placeholder": "e.g. Yoga studio in Austin, trial class $10, $30 a day.",
         "required": true
       },
       {
@@ -15108,14 +15566,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Campaign settings; ad groups in a table with keywords and match types; negatives; headlines up to 30 and descriptions up to 90; extensions; launch order.",
+    "variations": 1
   },
   {
     "slug": "ppc-keyword-analysis-tool",
     "name": "Keyword Analysis Tool",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Fast keyword insights and recommendations. Analyze keyword performance, find cannibalization issues, discover expansion opportunities, and optimize match type distribution.",
+    "description": "Analyses your keyword list and what to do with it.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15158,7 +15618,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Keywords to Analyze",
         "type": "textarea",
-        "placeholder": "Paste your keywords (one per line) or describe what you want to analyze...",
+        "placeholder": "Paste one keyword per line, with cost and conversions if you have them.",
         "required": true
       },
       {
@@ -15188,14 +15648,16 @@ module.exports = [
         "placeholder": "25",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, intent, problem and action; overlapping keywords; ideas to add; match type advice.",
+    "variations": 1
   },
   {
     "slug": "ppc-optimization-tools",
     "name": "PPC Optimization Suite",
     "badge": "PPC Optimization",
     "badgeColor": "#EA4335",
-    "description": "Scale your campaigns, not your workload. Complete PPC optimization covering bids, keywords, ads, audiences, and landing pages with impact-ranked recommendations.",
+    "description": "Ranks the best next steps for your PPC.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15238,7 +15700,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Current Performance",
         "type": "textarea",
-        "placeholder": "Describe your current PPC performance: spend, conversions, CPA, ROAS, and any issues...",
+        "placeholder": "e.g. $3,000, 50 sales, CPA $60, CTR 2%, page 1.5%.",
         "required": true
       },
       {
@@ -15268,14 +15730,16 @@ module.exports = [
         "placeholder": "30",
         "required": false
       }
-    ]
+    ],
+    "output": "A ranked table of step, why, effect and effort across bids, keywords, ads, audience and page; the first three explained.",
+    "variations": 1
   },
   {
     "slug": "ppc-performance-boost",
     "name": "Performance Booster",
     "badge": "PPC Optimization",
     "badgeColor": "#EA4335",
-    "description": "Find hidden opportunities faster. Quick-action performance improvements that identify the top changes for the biggest impact on your campaign performance this week.",
+    "description": "Finds quick wins for this week.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15318,7 +15782,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What needs boosting?",
         "type": "textarea",
-        "placeholder": "Describe what's underperforming: low CTR, high CPA, declining conversions...",
+        "placeholder": "e.g. CPA went from $30 to $52 in two weeks after new ads.",
         "required": true
       },
       {
@@ -15339,14 +15803,16 @@ module.exports = [
         "placeholder": "List your top campaigns to focus on",
         "required": false
       }
-    ]
+    ],
+    "output": "Most likely cause from the facts; three quick changes, each under 30 minutes; what to check tomorrow and in a week; what to leave alone.",
+    "variations": 1
   },
   {
     "slug": "ppc-performance-monitoring-tools",
     "name": "Performance Monitoring Dashboard",
     "badge": "Analytics",
     "badgeColor": "#4285F4",
-    "description": "Stay informed on big trends and small details. Centralized dashboard to monitor all PPC accounts with KPI tracking, anomaly detection, and trend analysis.",
+    "description": "Plans how to keep an eye on your PPC accounts.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15389,7 +15855,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Monitoring Needs",
         "type": "textarea",
-        "placeholder": "Describe what you want to monitor: which accounts, campaigns, metrics, and alert conditions...",
+        "placeholder": "e.g. 5 clients, want to spot spend jumps and lead drops.",
         "required": true
       },
       {
@@ -15411,14 +15877,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of metric, limit, how often and who acts; a one-page check sheet; weekly summary template. Say that it plans and does not watch accounts.",
+    "variations": 1
   },
   {
     "slug": "ppc-quality-score",
     "name": "Quality Score Improver",
     "badge": "Grader",
     "badgeColor": "#EA4335",
-    "description": "Impression-weighted aggregate Quality Score insights. Systematic approach to improving QS across your account with historical trend analysis and component-level action plans.",
+    "description": "Builds a Quality Score plan by component.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15483,14 +15951,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, component below average and fix; average score worked out; groups with the same problem; four-week plan.",
+    "variations": 1
   },
   {
     "slug": "ppc-reporting-solution",
     "name": "PPC Report Generator",
     "badge": "Analytics",
     "badgeColor": "#4285F4",
-    "description": "Automate your PPC reporting. Generate professional reports for clients and stakeholders with auto-populated data, insights, recommendations, and PDF or dashboard exports.",
+    "description": "Writes a PPC report for your client or boss.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15533,7 +16003,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Report Brief",
         "type": "textarea",
-        "placeholder": "What should the report cover? Time period, campaigns, KPIs, who is it for?",
+        "placeholder": "Paste spend, clicks, leads and sales for this period and the last.",
         "required": true
       },
       {
@@ -15573,14 +16043,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Summary; a table with change; what worked; what did not; what you will do; notes for the reader chosen.",
+    "variations": 1
   },
   {
     "slug": "ppc-reporting-tools",
     "name": "Automated Reporting Suite",
     "badge": "Analytics",
     "badgeColor": "#4285F4",
-    "description": "Automate your PPC reporting with scheduled delivery. Choose templates, customize metrics, add annotations, and auto-send weekly or monthly reports to stakeholders.",
+    "description": "Sets up your regular PPC report.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15623,7 +16095,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Reporting Setup",
         "type": "textarea",
-        "placeholder": "Describe your reporting needs: frequency, recipients, key metrics, comparison periods...",
+        "placeholder": "e.g. Weekly for the owner: spend, calls, cost per call.",
         "required": true
       },
       {
@@ -15645,14 +16117,16 @@ module.exports = [
         "placeholder": "team@company.com, client@email.com",
         "required": false
       }
-    ]
+    ],
+    "output": "Report template with sections and sample wording; metrics with their meaning; timetable; how to fill it in 15 minutes. Say that the report is not sent automatically.",
+    "variations": 1
   },
   {
     "slug": "ppc-search-term-analysis",
     "name": "Search Term Analyzer",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Fast search term insights and recommendations. Deep analysis of your search terms report to find wasted spend, discover keyword opportunities, and build negative keyword lists.",
+    "description": "Finds waste and new keywords in your search terms.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15695,7 +16169,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Search Terms",
         "type": "textarea",
-        "placeholder": "Paste your search terms or describe what you want to analyze...",
+        "placeholder": "Paste search term, cost and conversions.",
         "required": true
       },
       {
@@ -15718,14 +16192,16 @@ module.exports = [
         "placeholder": "3000",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of term, decision and match type; waste added up; negatives ready to copy; new keywords with ad group.",
+    "variations": 1
   },
   {
     "slug": "scientific-ad-testing",
     "name": "Scientific Ad Testing",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Statistically rigorous ad testing using Bayesian analysis. Multi-metric performance measurement beyond simple CTR\u2014measure lift in conversions and revenue per impression.",
+    "description": "Checks whether your ad test has a real winner.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15768,7 +16244,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Test Setup",
         "type": "textarea",
-        "placeholder": "Describe your ad test: control ad copy, variant(s), what you're testing, sample size...",
+        "placeholder": "e.g. A: 5,000 views, 100 clicks, 8 sales. B: 5,100 views, 140 clicks, 9 sales.",
         "required": true
       },
       {
@@ -15802,14 +16278,16 @@ module.exports = [
         "placeholder": "Your current best-performing headline",
         "required": false
       }
-    ]
+    ],
+    "output": "Rates for A and B with the sums; difference in percent; whether the data is enough, in plain words, with the method named; how much more data is needed; decision. Say that the result is approximate.",
+    "variations": 1
   },
   {
     "slug": "ad-position-tool",
     "name": "Ad Position Analyzer",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Analyze your ad position data to find the sweet spot between visibility and cost. Understand how position impacts CTR, CPA, and conversion rate for each campaign.",
+    "description": "Finds the position that pays best.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15852,7 +16330,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Campaign & Position Data",
         "type": "textarea",
-        "placeholder": "Describe your campaigns and current average positions, or paste position report data...",
+        "placeholder": "e.g. Top of page: CPC $6, CPA $70. Lower: CPC $3, CPA $45.",
         "required": true
       },
       {
@@ -15874,14 +16352,16 @@ module.exports = [
         "placeholder": "3000",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of position, cost and result; the best trade-off and why; bid change; note that Google now reports impression share at the top instead of average position.",
+    "variations": 1
   },
   {
     "slug": "ad-ranking-tool",
     "name": "Ad Rank Calculator",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Calculate and improve your Google Ads Ad Rank. Understand how bid, Quality Score, and ad extensions combine to determine your position and cost per click.",
+    "description": "Explains your Ad Rank and how to raise it cheaply.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15924,7 +16404,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Rank Details",
         "type": "textarea",
-        "placeholder": "Share your current bids, Quality Scores, and ad extensions for analysis...",
+        "placeholder": "e.g. Bid $3, Quality Score 5, rival seems to bid $4, no sitelinks.",
         "required": true
       },
       {
@@ -15948,14 +16428,16 @@ module.exports = [
         "placeholder": "e.g. Sitelinks, Callouts, Structured Snippets, Call",
         "required": false
       }
-    ]
+    ],
+    "output": "What lifts rank in your case; a simple comparison of raising bid or quality, labelled as simplified; extensions to add with text; order of steps.",
+    "variations": 1
   },
   {
     "slug": "adwords-keyword-tool",
     "name": "Google Ads Keyword Planner",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Find high-value keywords for your Google Ads campaigns. Get search volume, CPC estimates, competition levels, and keyword suggestions based on your products and competitors.",
+    "description": "Suggests keywords for your Google campaign.",
     "heroVideo": "",
     "tabs": [
       {
@@ -15998,7 +16480,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Seed Keywords or URL",
         "type": "textarea",
-        "placeholder": "Enter seed keywords (one per line) or a competitor URL to analyze...",
+        "placeholder": "e.g. wedding cake, birthday cake delivery, Seattle.",
         "required": true
       },
       {
@@ -16026,14 +16508,16 @@ module.exports = [
         "placeholder": "5",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, match type, intent and ad group; negatives; headlines for the best group. No volumes or CPC figures; say to check them in Keyword Planner.",
+    "variations": 1
   },
   {
     "slug": "ctr-optimizer",
     "name": "CTR Optimization Tool",
     "badge": "PPC Optimization",
     "badgeColor": "#EA4335",
-    "description": "Improve your Google Ads click-through rates with data-driven recommendations. Analyze ad copy, extensions, and positioning to find exactly what's suppressing your CTR.",
+    "description": "Finds why people do not click and rewrites the ad.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16076,7 +16560,7 @@ module.exports = [
         "name": "mainInput",
         "label": "CTR Data",
         "type": "textarea",
-        "placeholder": "Share your current CTR by campaign, ad copy text, and any patterns you've noticed...",
+        "placeholder": "e.g. CTR 1.6%. Headline: \"Quality Services\". Keyword: gutter cleaning.",
         "required": true
       },
       {
@@ -16099,14 +16583,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Reasons in order; before and after for each line with character counts; extensions to add; test plan.",
+    "variations": 1
   },
   {
     "slug": "dki-tool",
     "name": "Dynamic Keyword Insertion Tool",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Master Dynamic Keyword Insertion (DKI) in Google Ads. Generate DKI-enabled ad copy, test fallback text, and learn when DKI helps vs hurts your campaign performance.",
+    "description": "Writes ads with keyword insertion that read well.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16149,7 +16635,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Copy with DKI",
         "type": "textarea",
-        "placeholder": "Write your ad copy with {KeyWord:Default Text} placeholders...",
+        "placeholder": "e.g. {KeyWord:Running Shoes} On Sale Today",
         "required": true
       },
       {
@@ -16166,14 +16652,16 @@ module.exports = [
         "placeholder": "Text to show when keyword is too long",
         "required": false
       }
-    ]
+    ],
+    "output": "Headlines with correct {KeyWord:Default} code; how each keyword would look, with length check at 30 characters; keywords that read badly; when not to use it.",
+    "variations": 1
   },
   {
     "slug": "google-trends-tool",
     "name": "Google Trends for PPC",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Use Google Trends data to inform your PPC strategy. Identify seasonal demand patterns, emerging search trends, and geographic opportunities to time your campaigns perfectly.",
+    "description": "Helps you plan around seasons and check them in Google Trends.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16216,7 +16704,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Keywords to Research",
         "type": "textarea",
-        "placeholder": "Enter keywords you want to research trends for (one per line)...",
+        "placeholder": "e.g. air conditioner repair, heater repair",
         "required": true
       },
       {
@@ -16238,14 +16726,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Likely season for each keyword, labelled as general knowledge and not live data; what to compare in Google Trends; a plan by month; ad text for the peak.",
+    "variations": 1
   },
   {
     "slug": "keyword-grouping-tool",
     "name": "Keyword Grouping Tool",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Automatically group keywords into tightly themed ad groups. Build SKAG or STAG structures that maximize Quality Score and ad relevance for better CPC and conversion rates.",
+    "description": "Sorts keywords into tight ad groups.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16310,14 +16800,16 @@ module.exports = [
         "placeholder": "10",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of ad group and keywords where every keyword appears once; a headline per group up to 30 characters; negatives between groups.",
+    "variations": 1
   },
   {
     "slug": "keyword-intent-analyzer",
     "name": "Keyword Intent Analyzer",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Classify keywords by search intent: informational, navigational, commercial, or transactional. Align your ad copy and landing pages to match what searchers actually want.",
+    "description": "Shows what each searcher wants and what to show them.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16370,14 +16862,16 @@ module.exports = [
         "placeholder": "e.g. ecommerce shoes, B2B SaaS, local plumbing",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of keyword, intent, reason, ad message and page type for every keyword given; which to bid on first.",
+    "variations": 1
   },
   {
     "slug": "negative-keywords-tool",
     "name": "Negative Keyword Builder",
     "badge": "Google Ads",
     "badgeColor": "#4285F4",
-    "description": "Maximize your budget by preventing wasted ad spend. Discover irrelevant keywords proactively, review search term reports reactively, and build comprehensive negative keyword lists at account, campaign, or ad group level.",
+    "description": "Builds a negative keyword list for your business.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16420,7 +16914,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Search Terms or Keywords",
         "type": "textarea",
-        "placeholder": "Paste search terms from your report, or describe your product/service so we can suggest negatives...",
+        "placeholder": "e.g. Paid piano lessons for adults. People also search free, kids, sheet music.",
         "required": true
       },
       {
@@ -16442,14 +16936,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Negatives in themed groups with match type; a copy-ready list; words not to block by mistake; where to apply them.",
+    "variations": 1
   },
   {
     "slug": "ppc-budget-tool",
     "name": "PPC Budget Calculator",
     "badge": "Budget",
     "badgeColor": "#34A853",
-    "description": "Calculate the optimal PPC budget for your goals. Enter your target CPA, desired conversions, and industry benchmarks to get recommended monthly and daily budgets with confidence ranges.",
+    "description": "Works out your PPC budget from your target.",
     "heroVideo": "",
     "tabs": [
       {
@@ -16492,7 +16988,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Budget Requirements",
         "type": "textarea",
-        "placeholder": "Describe your budget needs: target conversions, industry, current CPA if known...",
+        "placeholder": "e.g. 30 bookings a month, CPA about $25, a booking is worth $90.",
         "required": true
       },
       {
@@ -16526,14 +17022,16 @@ module.exports = [
         ],
         "required": false
       }
-    ]
+    ],
+    "output": "Monthly and daily budget with the sum; careful, expected and bold case in a table; return at each; what to do with a smaller budget.",
+    "variations": 1
   },
   {
     "slug": "ad-copy-insights",
     "name": "Ad Copy Insights",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Analyze your ad copy performance across campaigns to discover which headlines, CTAs, and messaging angles drive the highest conversions and lowest CPA on Facebook and Instagram.",
+    "description": "Finds which messages work in your Facebook ads.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16555,9 +17053,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or URL",
+        "label": "Ads and results",
         "type": "textarea",
-        "placeholder": "Enter your Facebook Ad Account ID or paste your ad URL",
+        "placeholder": "Paste each ad text with CTR, CPA or sales.",
         "required": true
       },
       {
@@ -16583,14 +17081,16 @@ module.exports = [
           "Engagement Rate"
         ]
       }
-    ]
+    ],
+    "output": "A table of message angle, ads, result and lesson; words in the winners; what to stop saying; two new ads built on the best angle.",
+    "variations": 1
   },
   {
     "slug": "meta-ad-cost-calculator",
     "name": "Meta Ad Cost Calculator",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Calculate estimated Facebook and Instagram ad costs based on your target audience, placement, objective, and industry benchmarks. Plan budgets with confidence before launching campaigns.",
+    "description": "Estimates what your Meta ads may cost.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16651,14 +17151,16 @@ module.exports = [
         "type": "text",
         "placeholder": "e.g., United States, UK, India"
       }
-    ]
+    ],
+    "output": "Estimate in a table for low, middle and high CPM and CTR with clicks, cost per click and monthly spend; every assumption written out; what makes it cheaper. Label as an estimate, not live prices.",
+    "variations": 1
   },
   {
     "slug": "meta-ad-launcher",
     "name": "Meta Ad Launcher",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Launch hundreds of winning Facebook and Instagram ads instantly by combining top-performing creatives with high-converting ad copy. Convert organic posts into paid ads with one click.",
+    "description": "Writes a batch of Meta ads ready to paste.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16682,7 +17184,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Ad Creative Description",
         "type": "textarea",
-        "placeholder": "Describe your product/service and the creative direction you want",
+        "placeholder": "e.g. Teeth whitening kit, $39, 10 minutes a day, people who drink coffee.",
         "required": true
       },
       {
@@ -16718,14 +17220,17 @@ module.exports = [
           "50"
         ]
       }
-    ]
+    ],
+    "output": "The number of ads asked, each with name, primary text, headline up to 40 characters, description up to 30, button and visual; launch steps.",
+    "variations": 1,
+    "picture": true
   },
   {
     "slug": "ad-set-storyline",
     "name": "Ad Set Storyline",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Track every change made to your Facebook ad sets and see exactly how each modification impacts performance. Monitor team actions, automation triggers, and KPI shifts with color-coded analytics.",
+    "description": "Explains what changed your results, from your change history.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16747,9 +17252,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Set ID or Campaign URL",
+        "label": "Changes and results by date",
         "type": "textarea",
-        "placeholder": "Enter your Facebook Ad Set ID or campaign URL",
+        "placeholder": "e.g. 3 May budget $20 to $50. 5 May CPA $18 to $34. 8 May new image.",
         "required": true
       },
       {
@@ -16773,14 +17278,16 @@ module.exports = [
           "Last 60 days"
         ]
       }
-    ]
+    ],
+    "output": "A timeline table of date, change, result after it and likely link; what probably caused the turn; what to undo or repeat; how to log changes.",
+    "variations": 1
   },
   {
     "slug": "meta-ads-manager-2",
     "name": "Ads Manager 2.0",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Next-generation Facebook ads management with unified performance dashboards, bulk asset editing, AI-powered bidding optimization, and real-time ROAS trend tracking in one centralized platform.",
+    "description": "Reviews your Meta ads and sets the week's tasks.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16802,9 +17309,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "Results by campaign or ad set",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. Set 1: $210, ROAS 3.1. Set 2: $190, ROAS 0.9. Set 3: $60, ROAS 4.",
         "required": true
       },
       {
@@ -16830,14 +17337,16 @@ module.exports = [
           "Conversion Rate"
         ]
       }
-    ]
+    ],
+    "output": "A table of ad set, result and decision; budget changes that keep the total; new ad to make; tasks by day.",
+    "variations": 1
   },
   {
     "slug": "meta-ai-copywriter",
     "name": "Meta AI Copywriter",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Generate high-converting Facebook and Instagram ad copy with AI trained on Meta advertising data. Create compelling headlines, descriptions, and CTAs across multiple formats including Stories, Reels, and Feed ads.",
+    "description": "Writes Facebook and Instagram ad copy.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16861,7 +17370,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Product/Service Description",
         "type": "textarea",
-        "placeholder": "Describe what you're advertising \u2014 the product, key benefits, and target audience",
+        "placeholder": "e.g. Noise-cancelling headphones, $89, 40-hour battery, commuters.",
         "required": true
       },
       {
@@ -16897,14 +17406,17 @@ module.exports = [
           "10"
         ]
       }
-    ]
+    ],
+    "output": "One ad: primary text with the main point in the first 125 characters, headline up to 40, description up to 30 and button. Each variation uses a different angle.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "meta-ai-marketer",
     "name": "Meta AI Marketer",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Your personal AI advertising consultant that audits Meta ad accounts 24/7, delivers data-driven optimization recommendations, and prepares campaigns for one-click launch \u2014 eliminating costly manual mistakes.",
+    "description": "Acts as your Meta ads adviser.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16926,9 +17438,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or Business URL",
+        "label": "Business, goal and results",
         "type": "textarea",
-        "placeholder": "Enter your Meta Ad Account ID or business website URL",
+        "placeholder": "e.g. Online tutor, $600 a month, 12 leads, 2 became clients at $240.",
         "required": true
       },
       {
@@ -16949,14 +17461,16 @@ module.exports = [
         "type": "number",
         "placeholder": "5000"
       }
-    ]
+    ],
+    "output": "What is going on; cost per client worked out; the main problem; plan for the next 14 days; one ad ready to run.",
+    "variations": 1
   },
   {
     "slug": "meta-audience-launcher",
     "name": "Meta Audience Launcher",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Access 100+ ready-to-deploy Facebook audiences covering your entire sales funnel. Launch AI-powered preset audiences, Super Lookalikes, and data-driven demographics in just a few clicks.",
+    "description": "Gives ready audiences for each funnel stage.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -16980,7 +17494,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Business Description",
         "type": "textarea",
-        "placeholder": "Describe your business, product, and ideal customer",
+        "placeholder": "e.g. Camping gear, families, US.",
         "required": true
       },
       {
@@ -17004,14 +17518,16 @@ module.exports = [
           "Broad (Maximum Reach)"
         ]
       }
-    ]
+    ],
+    "output": "A table of stage, audience setup, exclusion, size to aim for and message; which to start with on a small budget. Interest names must be searched in Ads Manager.",
+    "variations": 1
   },
   {
     "slug": "meta-audience-studio",
     "name": "Meta Audience Studio",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Targeting intelligence platform that analyzes your Facebook ad account performance to rank interests by profitability, predict top targeting options, and build precision audiences with drag-and-drop tools.",
+    "description": "Judges your audiences and suggests the next ones.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17033,9 +17549,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or Niche",
+        "label": "Niche and audience results",
         "type": "textarea",
-        "placeholder": "Enter your Ad Account ID or describe your niche/industry",
+        "placeholder": "e.g. Interest \"Yoga\": $100, 8 sales. Lookalike 1%: $100, 12 sales.",
         "required": true
       },
       {
@@ -17060,14 +17576,16 @@ module.exports = [
           "Last 180 days"
         ]
       }
-    ]
+    ],
+    "output": "A ranked table with CPA; what the best share; three audiences to test next with the reason; what to exclude.",
+    "variations": 1
   },
   {
     "slug": "meta-automated-reporting",
     "name": "Meta Automated Reporting",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Generate and distribute white-labeled ad performance reports automatically on daily, weekly, or monthly schedules. Custom metrics, branded PDFs with your logo, and team-wide distribution built in.",
+    "description": "Writes your Meta ads report from the numbers.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17089,9 +17607,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or Campaign Name",
+        "label": "Results for the report",
         "type": "textarea",
-        "placeholder": "Enter the Ad Account ID or campaign name to report on",
+        "placeholder": "e.g. June: spend $1,000, reach 40k, 60 sales. May: $900, 35k, 45 sales.",
         "required": true
       },
       {
@@ -17116,14 +17634,16 @@ module.exports = [
           "Full Report (All Metrics)"
         ]
       }
-    ]
+    ],
+    "output": "Summary; a table with change; best ad and why if given; problems; next steps. Say that reports are not sent automatically.",
+    "variations": 1
   },
   {
     "slug": "meta-automation-tactics",
     "name": "Meta Automation Tactics",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Deploy 4 proven automation tactics used by top-tier media buyers for Facebook ads. Real-time triggers (not 15-30 minute delays) automatically scale winners, kill losers, and maximize ROAS.",
+    "description": "Writes rules to scale winners and stop losers.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17145,9 +17665,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Campaign or Ad Set to Automate",
+        "label": "Campaign, targets and results",
         "type": "textarea",
-        "placeholder": "Enter the campaign name or Ad Set ID you want to automate",
+        "placeholder": "e.g. Target CPA $25. Winner at $15, loser at $60 after $80 spend.",
         "required": true
       },
       {
@@ -17172,14 +17692,16 @@ module.exports = [
           "Aggressive"
         ]
       }
-    ]
+    ],
+    "output": "A table of four rules with condition, action, limit and period, using the targets given; worked example; how to enter them in Ads Manager; safety stop.",
+    "variations": 1
   },
   {
     "slug": "meta-autonomous-budget-optimizer",
     "name": "Meta Autonomous Budget Optimizer",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "AI-powered budget optimization that automatically redistributes Facebook ad spend to top-performing campaigns, ad sets, and creatives in real-time \u2014 maximizing ROAS without manual intervention.",
+    "description": "Decides daily budget moves from your results.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17201,9 +17723,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Campaign or Account to Optimize",
+        "label": "Results by campaign",
         "type": "textarea",
-        "placeholder": "Enter the campaign name or Ad Account ID for budget optimization",
+        "placeholder": "e.g. A $40 a day CPA $12, B $40 a day CPA $35, C $20 a day CPA $18.",
         "required": true
       },
       {
@@ -17223,14 +17745,16 @@ module.exports = [
           "Maximum Revenue"
         ]
       }
-    ]
+    ],
+    "output": "A table of campaign, now, tomorrow and reason that keeps the total; moves for the next days; the rule in one line so you can repeat it.",
+    "variations": 1
   },
   {
     "slug": "meta-conversions-api",
     "name": "Meta Conversions API Setup",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Set up and optimize Meta Conversions API (CAPI) for server-side event tracking. Restore attribution accuracy lost after iOS 14.5+ privacy changes and see 20-30% more conversion data in Ads Manager.",
+    "description": "Explains how to set up the Conversions API on your site.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17252,9 +17776,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Website URL or Pixel ID",
+        "label": "Website platform and events",
         "type": "textarea",
-        "placeholder": "Enter your website URL or Facebook Pixel ID",
+        "placeholder": "e.g. WooCommerce, want Purchase and Lead.",
         "required": true
       },
       {
@@ -17281,14 +17805,16 @@ module.exports = [
           "Full E-commerce Funnel"
         ]
       }
-    ]
+    ],
+    "output": "The easiest route for the platform; steps; a table of events and data to send; removing duplicates with event ID; testing; privacy and consent note.",
+    "variations": 1
   },
   {
     "slug": "meta-creative-insights",
     "name": "Meta Creative Insights",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "AI-powered creative analytics that unifies billions of data points to identify which Facebook and Instagram ad creatives generate the highest revenue, detect ad fatigue, and recommend creative direction.",
+    "description": "Shows which creatives earn and what to make next.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17310,9 +17836,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or Creative URL",
+        "label": "Creatives and results",
         "type": "textarea",
-        "placeholder": "Enter your Ad Account ID or paste a specific ad creative URL",
+        "placeholder": "Describe each ad with spend, sales and how long it has run.",
         "required": true
       },
       {
@@ -17338,14 +17864,16 @@ module.exports = [
           "Stories/Reels"
         ]
       }
-    ]
+    ],
+    "output": "A table of creative, result, strength and wear; patterns; brief for the next two creatives; which ad to rest.",
+    "variations": 1
   },
   {
     "slug": "meta-custom-audiences",
     "name": "Meta Custom Audiences Builder",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Build high-converting Facebook Custom Audiences from website visitors, customer lists, app users, and engagement data. Create layered audience segments for precise retargeting across Meta platforms.",
+    "description": "Shows how to build the audience you chose and use it.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17398,14 +17926,16 @@ module.exports = [
         "type": "text",
         "placeholder": "e.g., Website Visitors - Last 30 Days"
       }
-    ]
+    ],
+    "output": "Setup steps in Ads Manager; a table of two or three time windows with message and exclusion; an ad for the best one; consent note for customer lists.",
+    "variations": 1
   },
   {
     "slug": "meta-custom-automation",
     "name": "Meta Custom Automation",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Build personalized Facebook ad automation workflows from 300+ metrics. Create sophisticated rules that automatically scale winners, pause losers, and optimize budgets \u2014 like a trained media buyer working 24/7.",
+    "description": "Writes the automation you describe as exact rules.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17429,7 +17959,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What to Automate",
         "type": "textarea",
-        "placeholder": "Describe the automation you want \u2014 e.g., 'Pause ads with CPA above $50 and scale ads with ROAS above 3x'",
+        "placeholder": "e.g. Pause ads with CPA over $50. Raise budget if ROAS is over 3.",
         "required": true
       },
       {
@@ -17457,14 +17987,16 @@ module.exports = [
           "Multiple Actions"
         ]
       }
-    ]
+    ],
+    "output": "A table of rule, condition, period, action and limit; order if rules clash; a test on one campaign; a message text for the alert.",
+    "variations": 1
   },
   {
     "slug": "meta-full-automation-suite",
     "name": "Meta Full Automation Suite",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Comprehensive Facebook ad automation and optimization software that combines AI bidding, audience management, creative rotation, and budget allocation into one unified platform for hands-free campaign management.",
+    "description": "Plans which parts of your Meta ads to automate.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17486,9 +18018,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "How you run ads today",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. 6 campaigns, I change bids daily and make 2 ads a week.",
         "required": true
       },
       {
@@ -17513,14 +18045,16 @@ module.exports = [
           "Profit"
         ]
       }
-    ]
+    ],
+    "output": "A table of job, Meta feature or rule to use, risk and what stays manual; order to switch on; first rule in detail.",
+    "variations": 1
   },
   {
     "slug": "meta-ads-dashboard",
     "name": "Meta Ads Dashboard",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Cross-channel reporting dashboard that unifies Meta Ads, Google Ads, GA4, Shopify, Klaviyo, and TikTok data into real-time, always-updated dashboards \u2014 replacing manual spreadsheets and fragmented reports.",
+    "description": "Joins your ad, shop and email numbers in one view.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17542,9 +18076,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID or Business Name",
+        "label": "Numbers by channel",
         "type": "textarea",
-        "placeholder": "Enter your Meta Ad Account ID or business name",
+        "placeholder": "e.g. Meta $800, 30 sales. Google $500, 22. Email $40, 15. Shop total 70.",
         "required": true
       },
       {
@@ -17569,14 +18103,16 @@ module.exports = [
           "Agency Multi-Client"
         ]
       }
-    ]
+    ],
+    "output": "One table with cost per sale and share of sales; gaps between platform and shop numbers; best next dollar; weekly view to keep.",
+    "variations": 1
   },
   {
     "slug": "meta-target-audience-finder",
     "name": "Meta Target Audience Finder",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "AI-powered audience discovery that explores 100+ targeting opportunities, launches preset audiences built on eRFM modeling, and uses predictive analytics to identify your next best Facebook audience.",
+    "description": "Finds new people to show your ads to.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17600,7 +18136,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Business or Product Description",
         "type": "textarea",
-        "placeholder": "Describe your business, product category, and ideal customer profile",
+        "placeholder": "e.g. Left-handed kitchen tools, past buyers are 30-50, love cooking.",
         "required": true
       },
       {
@@ -17626,14 +18162,16 @@ module.exports = [
           "$100,000+"
         ]
       }
-    ]
+    ],
+    "output": "Five audience ideas in a table with who, why, how to target and first message; the cheapest one to test first; how to judge it.",
+    "variations": 1
   },
   {
     "slug": "meta-hidden-insights",
     "name": "Meta Hidden Insights",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Uncover performance blind spots and hidden audience segments in your Meta ad account that standard Ads Manager can't reveal. Discover untapped demographics, placements, and optimization opportunities.",
+    "description": "Looks for blind spots in your ad breakdowns.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17655,9 +18193,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "Breakdown by age, place or device",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. Women 45-54: $60, 9 sales. Women 25-34: $300, 11 sales.",
         "required": true
       },
       {
@@ -17683,14 +18221,16 @@ module.exports = [
           "Last 90 days"
         ]
       }
-    ]
+    ],
+    "output": "A table of segment, share of spend, share of sales and verdict; two hidden chances; one hidden waste; how to test them without drawing conclusions from tiny numbers.",
+    "variations": 1
   },
   {
     "slug": "meta-cloud-tracking",
     "name": "Meta Cloud Tracking",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Server-side tracking solution that restores accurate conversion data lost after iOS 14.5+ privacy updates. See approximately 20% more conversions in Meta Ads Manager with real-time event transmission and zero-maintenance cloud infrastructure.",
+    "description": "Plans server-side tracking for your shop.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17731,18 +18271,20 @@ module.exports = [
       },
       {
         "name": "pixelId",
-        "label": "Facebook Pixel ID",
+        "label": "What You Track Now",
         "type": "text",
-        "placeholder": "Enter your existing Pixel ID (optional)"
+        "placeholder": "e.g. Pixel with Purchase event, sales look too low"
       }
-    ]
+    ],
+    "output": "What you need and why; route for the platform chosen; steps; events table; how to compare before and after; costs and consent to check.",
+    "variations": 1
   },
   {
     "slug": "meta-smart-filter",
     "name": "Meta Smart Filter",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "Advanced filtering system for Facebook campaigns that lets you slice performance data by any combination of metrics, funnel stages, ad types, and custom parameters to instantly find what's working and what's not.",
+    "description": "Tells you which filters find problems in Ads Manager.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17764,9 +18306,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Ad Account ID",
+        "label": "What you want to find",
         "type": "text",
-        "placeholder": "Enter your Meta Ad Account ID",
+        "placeholder": "e.g. Ads that spend a lot and sell nothing in the last 14 days.",
         "required": true
       },
       {
@@ -17792,14 +18334,16 @@ module.exports = [
           "Bottom 10% (Losers)"
         ]
       }
-    ]
+    ],
+    "output": "A table of filter name, conditions and what to do with the result; steps to save it; if numbers were pasted, the rows that match.",
+    "variations": 1
   },
   {
     "slug": "meta-white-label",
     "name": "Meta White Label",
     "badge": "Facebook/Meta",
     "badgeColor": "info",
-    "description": "White-label Facebook ad management for agencies \u2014 rebrand campaigns, ad sets, and ads under your agency name. Generate branded PDF reports with your logo on automated schedules for professional client delivery.",
+    "description": "Writes client reports in your agency's name.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17821,16 +18365,16 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Agency Name",
+        "label": "Agency, client and results",
         "type": "text",
-        "placeholder": "Enter your agency or brand name",
+        "placeholder": "e.g. Agency Northlight, client Bean & Co, May: $700 spend, 52 orders.",
         "required": true
       },
       {
         "name": "clientAccount",
-        "label": "Client Ad Account ID",
+        "label": "Client Name",
         "type": "text",
-        "placeholder": "Enter the client's Meta Ad Account ID"
+        "placeholder": "e.g. Bean & Co"
       },
       {
         "name": "reportSchedule",
@@ -17843,14 +18387,16 @@ module.exports = [
           "Custom Schedule"
         ]
       }
-    ]
+    ],
+    "output": "Report with agency and client name, summary, results table, work done, next month and contact line; how to put it in your own design.",
+    "variations": 1
   },
   {
     "slug": "instagram-bio-optimizer",
     "name": "Instagram Bio Optimizer",
     "badge": "Instagram",
     "badgeColor": "secondary",
-    "description": "Optimize your Instagram bio for maximum profile visits, follows, and link clicks. AI analyzes top-performing bios in your niche to craft a compelling 150-character bio with strategic keywords, emojis, and CTA.",
+    "description": "Writes an Instagram bio that says why to follow.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17874,7 +18420,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Business Description",
         "type": "textarea",
-        "placeholder": "Describe your business, what you offer, and your target audience",
+        "placeholder": "e.g. Vegan bakery in Oslo, ships nationwide, for birthdays.",
         "required": true
       },
       {
@@ -17899,14 +18445,16 @@ module.exports = [
           "No emojis"
         ]
       }
-    ]
+    ],
+    "output": "One bio up to 150 characters with who it is for, what you offer and a call to action; its character count; a name field idea with a search word.",
+    "variations": 3
   },
   {
     "slug": "instagram-hashtag-strategy",
     "name": "Instagram Hashtag Strategy",
     "badge": "Instagram",
     "badgeColor": "secondary",
-    "description": "Build a complete Instagram hashtag strategy with researched sets organized by size, niche relevance, and content type. Get 5 rotating hashtag groups to maximize reach without risking shadowban.",
+    "description": "Builds hashtag groups you can rotate.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17930,7 +18478,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Niche & Content Type",
         "type": "textarea",
-        "placeholder": "Describe your niche, content themes, and target audience (e.g., 'vegan fitness, female 25-35, recipe content')",
+        "placeholder": "e.g. Small-space gardening tips, beginners, UK.",
         "required": true
       },
       {
@@ -17954,14 +18502,16 @@ module.exports = [
           "30"
         ]
       }
-    ]
+    ],
+    "output": "The number of groups asked, each with broad, niche and specific tags in a copy-ready line and the post type it suits; how to check and replace tags. Say that popularity was not checked.",
+    "variations": 1
   },
   {
     "slug": "instagram-competitor-analyzer",
     "name": "Instagram Competitor Analyzer",
     "badge": "Instagram",
     "badgeColor": "secondary",
-    "description": "Analyze your Instagram competitors' strategies \u2014 their posting frequency, content types, engagement patterns, top-performing posts, hashtag usage, and growth rate to find opportunities they're missing.",
+    "description": "Compares you with Instagram competitors, from what you note.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -17983,9 +18533,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Competitor Handles",
+        "label": "What you see on their profiles",
         "type": "textarea",
-        "placeholder": "Enter competitor Instagram handles (e.g., @competitor1, @competitor2, @competitor3)",
+        "placeholder": "e.g. @rival: 12k followers, 5 Reels a week, recipes get 400 likes. Us: 2k, photos.",
         "required": true
       },
       {
@@ -18009,14 +18559,16 @@ module.exports = [
           "Last 6 months"
         ]
       }
-    ]
+    ],
+    "output": "A table of account, content, frequency and what works; gaps; five post ideas they do not do; what not to copy. Say that the profiles were not opened.",
+    "variations": 1
   },
   {
     "slug": "instagram-ad-creative-generator",
     "name": "Instagram Ad Creative Generator",
     "badge": "Instagram",
     "badgeColor": "secondary",
-    "description": "Generate high-converting Instagram ad creatives with AI \u2014 Feed ads, Story ads, Reel ads, and Carousel ads designed specifically for Instagram's visual-first audience with scroll-stopping hooks and clear CTAs.",
+    "description": "Creates Instagram ad ideas with full text.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -18040,7 +18592,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Product/Campaign Description",
         "type": "textarea",
-        "placeholder": "Describe your product, campaign message, and target audience for the Instagram ad creative",
+        "placeholder": "e.g. Reusable water bottle with time marks, students, $18.",
         "required": true
       },
       {
@@ -18066,14 +18618,17 @@ module.exports = [
           "Before/After"
         ]
       }
-    ]
+    ],
+    "output": "One creative: format, scene or slides, words on screen, caption, headline and button. Each variation is a different idea.",
+    "variations": 3,
+    "picture": true
   },
   {
     "slug": "instagram-growth-strategy",
     "name": "Instagram Growth Strategy",
     "badge": "Instagram",
     "badgeColor": "secondary",
-    "description": "Get a personalized Instagram growth strategy based on your niche, current metrics, and goals. AI analyzes your account and generates a 30/60/90 day action plan for followers, engagement, and monetization.",
+    "description": "Plans your next 90 days on Instagram.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -18097,7 +18652,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Account Description & Current Stats",
         "type": "textarea",
-        "placeholder": "Describe your niche, current follower count, average engagement, and growth goals",
+        "placeholder": "e.g. 800 followers, pottery, 2 posts a week, want to sell classes.",
         "required": true
       },
       {
@@ -18125,14 +18680,16 @@ module.exports = [
           "Drive Website Traffic"
         ]
       }
-    ]
+    ],
+    "output": "Starting point; plan for days 30, 60 and 90 in a table; weekly routine; five post ideas; numbers to check. No promised follower counts.",
+    "variations": 1
   },
   {
     "slug": "instagram-carousel-designer",
     "name": "Instagram Carousel Designer",
     "badge": "Instagram",
     "badgeColor": "secondary",
-    "description": "Design high-performing Instagram carousel posts that drive saves and shares. AI generates slide-by-slide content outlines with hook, value, and CTA structure optimized for the carousel format's unique engagement pattern.",
+    "description": "Writes a carousel slide by slide.",
     "heroVideo": "",
     "tabs": [
       "overview"
@@ -18156,7 +18713,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Carousel Topic",
         "type": "textarea",
-        "placeholder": "Describe the topic for your carousel post (e.g., '5 tips for better sleep', '10 marketing mistakes to avoid')",
+        "placeholder": "e.g. 5 mistakes when choosing a mattress",
         "required": true
       },
       {
@@ -18181,14 +18738,17 @@ module.exports = [
           "Dark & Premium"
         ]
       }
-    ]
+    ],
+    "output": "A table of slide, headline up to eight words, text up to 25 words and picture; caption; hashtags. First slide is the hook, last one the call to action.",
+    "variations": 1,
+    "picture": true
   },
   {
     "slug": "ecommerce-kpi-dashboard",
     "name": "Ecommerce KPI Dashboard",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered dashboard tracking your top 20 ecommerce KPIs \u2014 AOV, CLV, ROAS, CPC, bounce rate \u2014 with automated alerts and trend analysis.",
+    "description": "Works out your shop's key numbers and what they say.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18229,9 +18789,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Your shop numbers",
         "type": "textarea",
-        "placeholder": "Describe your ecommerce KPI tracking requirements...",
+        "placeholder": "e.g. 8,000 visits, 120 orders, $5,400 sales, $1,200 ads, 20 repeat buyers.",
         "required": true
       },
       {
@@ -18248,14 +18808,16 @@ module.exports = [
         "placeholder": "e.g. Fashion, Electronics, Beauty",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of conversion rate, average order, ROAS, cost per order and repeat rate with formulas, where the data allows; the weakest one; two fixes.",
+    "variations": 1
   },
   {
     "slug": "conversion-rate-optimizer",
     "name": "Conversion Rate Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Analyzes your store's conversion funnel and generates AI recommendations to improve conversion rate and mobile checkout flow.",
+    "description": "Finds what stops visitors from buying.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18296,9 +18858,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Page, numbers and complaints",
         "type": "textarea",
-        "placeholder": "Describe your conversion optimization goals...",
+        "placeholder": "e.g. 2,000 product views, 60 carts, 15 orders. People ask about delivery.",
         "required": true
       },
       {
@@ -18315,14 +18877,16 @@ module.exports = [
         "placeholder": "e.g. 2.1%",
         "required": false
       }
-    ]
+    ],
+    "output": "Rate per step; the biggest drop; likely reasons; five changes with exact text or layout; the first A/B test.",
+    "variations": 1
   },
   {
     "slug": "customer-lifetime-value-calculator",
     "name": "Customer Lifetime Value Calculator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Calculates and predicts CLV per customer segment using purchase history, then recommends retention strategies to maximize it.",
+    "description": "Works out what a customer is worth over time.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18363,9 +18927,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Orders and margin",
         "type": "textarea",
-        "placeholder": "Describe your CLV analysis requirements...",
+        "placeholder": "e.g. Average order $45, 3 orders a year, stay 2 years, margin 35%.",
         "required": true
       },
       {
@@ -18382,14 +18946,16 @@ module.exports = [
         "placeholder": "e.g. $85",
         "required": false
       }
-    ]
+    ],
+    "output": "Lifetime value in sales and in profit with formulas; the most you can pay to win a customer; what changes it most; three ways to raise it.",
+    "variations": 1
   },
   {
     "slug": "roas-analyzer",
     "name": "ROAS Analyzer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Monitors Return on Ad Spend across all channels, identifies underperforming campaigns, and suggests budget reallocation for maximum efficiency.",
+    "description": "Compares your return on ad spend by channel.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18430,9 +18996,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Spend and sales by channel",
         "type": "textarea",
-        "placeholder": "Describe your ROAS analysis requirements...",
+        "placeholder": "e.g. Meta: $1,000, $2,800. Google: $600, $2,700. TikTok: $300, $200.",
         "required": true
       },
       {
@@ -18449,14 +19015,16 @@ module.exports = [
         "placeholder": "e.g. $5,000/month across channels",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of channel, spend, sales, ROAS and decision; break-even ROAS if margin is given; budget move; what ROAS does not show.",
+    "variations": 1
   },
   {
     "slug": "marketing-efficiency-ratio-tracker",
     "name": "Marketing Efficiency Ratio Tracker",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Tracks your MER (total revenue / total ad spend) with AI-driven insights on how to improve overall marketing efficiency.",
+    "description": "Works out MER: total sales against total ad spend.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18497,9 +19065,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Total sales and ad spend by month",
         "type": "textarea",
-        "placeholder": "Describe your marketing efficiency tracking needs...",
+        "placeholder": "e.g. April: $20,000 sales, $4,000 ads. May: $22,000, $5,500.",
         "required": true
       },
       {
@@ -18516,14 +19084,16 @@ module.exports = [
         "placeholder": "e.g. $50,000/month",
         "required": false
       }
-    ]
+    ],
+    "output": "MER per month with the formula; the trend; what extra spend brought in; spend limit that keeps your target; next step.",
+    "variations": 1
   },
   {
     "slug": "cart-abandonment-analyzer",
     "name": "Cart Abandonment Analyzer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Analyzes cart abandonment patterns, identifies top drop-off reasons, and generates targeted recovery strategies beyond basic email.",
+    "description": "Finds why carts are left and how to win them back.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18564,9 +19134,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Checkout steps and numbers",
         "type": "textarea",
-        "placeholder": "Describe your cart abandonment analysis needs...",
+        "placeholder": "e.g. 500 carts, 150 checkouts, 90 paid. Shipping shown last, $9.",
         "required": true
       },
       {
@@ -18583,14 +19153,16 @@ module.exports = [
         "placeholder": "e.g. 72%",
         "required": false
       }
-    ]
+    ],
+    "output": "Loss per step; likely reasons from the facts; fixes in order; one recovery email and one ad in full.",
+    "variations": 1
   },
   {
     "slug": "customer-acquisition-cost-optimizer",
     "name": "Customer Acquisition Cost Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Tracks CAC by channel and campaign, then uses AI to recommend the lowest-cost acquisition paths for your store.",
+    "description": "Works out your cost per new customer and how to lower it.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18631,9 +19203,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Spend and new customers by channel",
         "type": "textarea",
-        "placeholder": "Describe your CAC optimization goals...",
+        "placeholder": "e.g. Meta $900, 20 new. Referral $100, 8 new. Target $30.",
         "required": true
       },
       {
@@ -18650,14 +19222,16 @@ module.exports = [
         "placeholder": "e.g. $35 per customer",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of channel, spend, new customers, CAC and decision; the average; three ways to lower it; what you can afford if lifetime value is given.",
+    "variations": 1
   },
   {
     "slug": "attribution-window-optimizer",
     "name": "Attribution Window Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Helps set optimal attribution windows across Meta, Google, and TikTok with privacy-first tracking and incrementality testing.",
+    "description": "Chooses how many days after a click should count.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18698,9 +19272,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and time to buy",
         "type": "textarea",
-        "placeholder": "Describe your attribution optimization needs...",
+        "placeholder": "e.g. Sofa at $900, people take two weeks. Meta and Google ads.",
         "required": true
       },
       {
@@ -18717,14 +19291,16 @@ module.exports = [
         "placeholder": "e.g. Meta, Google, TikTok",
         "required": false
       }
-    ]
+    ],
+    "output": "Window to use per platform with the reason; how reports will change; how to compare platforms fairly; a simple on/off test.",
+    "variations": 1
   },
   {
     "slug": "ecommerce-reporting-automator",
     "name": "Ecommerce Reporting Automator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Auto-generates weekly/monthly ecommerce performance reports with AI-written insights, trend analysis, and actionable next steps.",
+    "description": "Writes your weekly or monthly shop report.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18765,9 +19341,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Numbers for the period",
         "type": "textarea",
-        "placeholder": "Describe your reporting automation needs...",
+        "placeholder": "e.g. This week 64 orders, $3,100. Last week 58, $2,700. Ads $500.",
         "required": true
       },
       {
@@ -18784,14 +19360,16 @@ module.exports = [
         "placeholder": "e.g. Weekly, Monthly",
         "required": false
       }
-    ]
+    ],
+    "output": "Headline; a table with change; why it may have changed; top and weak products if given; actions. Say that it is not sent automatically.",
+    "variations": 1
   },
   {
     "slug": "gross-margin-analyzer",
     "name": "Gross Margin Analyzer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Calculates and tracks gross margin per product and category, flags margin erosion, and recommends pricing adjustments.",
+    "description": "Works out margin per product and what to fix.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18832,9 +19410,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Price and cost per product",
         "type": "textarea",
-        "placeholder": "Describe your margin analysis requirements...",
+        "placeholder": "e.g. Mug: price $18, cost $6. Poster: $12, cost $8, shipping $3.",
         "required": true
       },
       {
@@ -18851,14 +19429,16 @@ module.exports = [
         "placeholder": "e.g. 60% gross margin",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of product, price, cost, profit and margin with the formula; the worst ones; the price needed to reach the target margin; what to do first.",
+    "variations": 1
   },
   {
     "slug": "welcome-series-generator",
     "name": "Welcome Series Generator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Creates a multi-step automated welcome email series for new subscribers with personalized content and progressive profiling.",
+    "description": "Writes the welcome emails for new subscribers.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18899,9 +19479,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, offer and tone",
         "type": "textarea",
-        "placeholder": "Describe your welcome email series requirements...",
+        "placeholder": "e.g. Tea shop, 10% off first order, warm and calm.",
         "required": true
       },
       {
@@ -18918,14 +19498,16 @@ module.exports = [
         "placeholder": "e.g. 15% off first order",
         "required": false
       }
-    ]
+    ],
+    "output": "Three to four emails with send time, subject, preview text and full text; goal of each; what to stop if the person buys.",
+    "variations": 1
   },
   {
     "slug": "post-purchase-follow-up-builder",
     "name": "Post-Purchase Follow-Up Builder",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Generates automated post-purchase email flows including review requests, usage tips, and cross-sell recommendations.",
+    "description": "Writes the emails customers get after buying.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -18966,9 +19548,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and delivery time",
         "type": "textarea",
-        "placeholder": "Describe your post-purchase flow requirements...",
+        "placeholder": "e.g. Skincare set, 4 days delivery, lasts 6 weeks.",
         "required": true
       },
       {
@@ -18985,14 +19567,16 @@ module.exports = [
         "placeholder": "e.g. 3-5 business days",
         "required": false
       }
-    ]
+    ],
+    "output": "Four messages: thank you, how to use, review request and next offer, each with timing, subject and full text. Ask for honest reviews only.",
+    "variations": 1
   },
   {
     "slug": "customer-winback-flow-creator",
     "name": "Customer Winback Flow Creator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Builds AI-powered re-engagement campaigns targeting lapsed customers with personalized incentives based on purchase history.",
+    "description": "Writes messages for customers who stopped buying.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19033,9 +19617,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop and how long they are gone",
         "type": "textarea",
-        "placeholder": "Describe your winback campaign requirements...",
+        "placeholder": "e.g. Coffee beans, no order for 90 days, can offer free shipping.",
         "required": true
       },
       {
@@ -19052,14 +19636,16 @@ module.exports = [
         "placeholder": "e.g. 90 days since last purchase",
         "required": false
       }
-    ]
+    ],
+    "output": "Three emails with timing, subject and full text from reminder to last message; who to leave out; when to stop writing.",
+    "variations": 1
   },
   {
     "slug": "loyalty-vip-rewards-designer",
     "name": "Loyalty VIP Rewards Designer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Designs tiered loyalty and VIP reward programs with automated trigger emails for milestone achievements and exclusive offers.",
+    "description": "Designs a loyalty programme you can afford.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19100,9 +19686,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, average order and margin",
         "type": "textarea",
-        "placeholder": "Describe your loyalty program requirements...",
+        "placeholder": "e.g. Pet food, $50 order, 30% margin, monthly buyers.",
         "required": true
       },
       {
@@ -19119,14 +19705,16 @@ module.exports = [
         "placeholder": "e.g. Fashion, Beauty, Electronics",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of level, condition and reward; cost of the rewards against margin with the sum; launch email; simple rules text.",
+    "variations": 1
   },
   {
     "slug": "replenishment-reminder-engine",
     "name": "Replenishment Reminder Engine",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Predicts product replenishment timing based on purchase frequency and sends automated restock reminders at the optimal moment.",
+    "description": "Plans reminders before a product runs out.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19167,9 +19755,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and how long it lasts",
         "type": "textarea",
-        "placeholder": "Describe your replenishment reminder needs...",
+        "placeholder": "e.g. 30-day vitamin pack, delivery takes 3 days.",
         "required": true
       },
       {
@@ -19186,14 +19774,16 @@ module.exports = [
         "placeholder": "e.g. 30 days, 60 days",
         "required": false
       }
-    ]
+    ],
+    "output": "Send day worked out from use and delivery time; three messages in full; offer for a subscription; who should not get it.",
+    "variations": 1
   },
   {
     "slug": "milestone-email-automator",
     "name": "Milestone Email Automator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Creates and schedules personalized milestone emails (birthdays, anniversaries, purchase anniversaries) with dynamic discount offers.",
+    "description": "Writes birthday and anniversary emails.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19234,9 +19824,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, milestones and gift",
         "type": "textarea",
-        "placeholder": "Describe your milestone email requirements...",
+        "placeholder": "e.g. Jewellery, birthday and one year as a customer, 15% off.",
         "required": true
       },
       {
@@ -19253,14 +19843,16 @@ module.exports = [
         "placeholder": "e.g. Birthday, Anniversary",
         "required": false
       }
-    ]
+    ],
+    "output": "One email per milestone with trigger, subject and full text; how long the gift is valid; the data you need and how to ask for it.",
+    "variations": 1
   },
   {
     "slug": "cross-sell-upsell-flow-builder",
     "name": "Cross-Sell Upsell Flow Builder",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Builds automated cross-sell and upsell email sequences triggered by specific purchases, using AI to select the best product pairings.",
+    "description": "Plans what to offer after each purchase.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19301,9 +19893,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products and prices",
         "type": "textarea",
-        "placeholder": "Describe your cross-sell/upsell flow needs...",
+        "placeholder": "e.g. Camera $400, bag $45, memory card $20, cleaning kit $15.",
         "required": true
       },
       {
@@ -19320,14 +19912,16 @@ module.exports = [
         "placeholder": "e.g. Bundle discount, Premium upgrade",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of bought, offer, when and why; two emails in full; text for the cart; a bundle with price and saving worked out.",
+    "variations": 1
   },
   {
     "slug": "ecommerce-workflow-automator",
     "name": "Ecommerce Workflow Automator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Creates trigger-action automation workflows for your entire ecommerce marketing stack \u2014 if-this-then-that style, no code required.",
+    "description": "Designs IF/THEN workflows for your shop.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19368,9 +19962,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What should happen, and your tools",
         "type": "textarea",
-        "placeholder": "Describe your workflow automation needs...",
+        "placeholder": "e.g. If stock is under 5, pause the ad and tell me. Shopify, Meta.",
         "required": true
       },
       {
@@ -19387,14 +19981,16 @@ module.exports = [
         "placeholder": "e.g. Klaviyo, Shopify, Slack",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of trigger, condition, action and tool; message texts; order to build; test for each one.",
+    "variations": 1
   },
   {
     "slug": "omnichannel-campaign-orchestrator",
     "name": "Omnichannel Campaign Orchestrator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Orchestrates coordinated marketing campaigns across email, SMS, push, and social ads with unified customer journey mapping.",
+    "description": "Plans one campaign across email, SMS, social and ads.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19435,9 +20031,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Offer, dates and audience",
         "type": "textarea",
-        "placeholder": "Describe your omnichannel campaign requirements...",
+        "placeholder": "e.g. Spring sale 20% off, 1-5 April, past buyers and new visitors.",
         "required": true
       },
       {
@@ -19454,14 +20050,16 @@ module.exports = [
         "placeholder": "e.g. Email, SMS, Meta Ads, Google Ads",
         "required": false
       }
-    ]
+    ],
+    "output": "A timeline table of day, channel, audience and message; the key texts in full; how to avoid sending too much; what to measure.",
+    "variations": 1
   },
   {
     "slug": "advantage-plus-campaign-builder",
     "name": "Advantage Plus Campaign Builder",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Sets up and optimizes Meta Advantage+ Shopping Campaigns with AI-driven audience targeting and budget allocation.",
+    "description": "Prepares an Advantage+ sales campaign.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19502,9 +20100,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products, budget and past results",
         "type": "textarea",
-        "placeholder": "Describe your Advantage+ campaign requirements...",
+        "placeholder": "e.g. Yoga mats, $70 a day, 90 sales last month, 4 ads.",
         "required": true
       },
       {
@@ -19521,14 +20119,16 @@ module.exports = [
         "placeholder": "e.g. $100/day",
         "required": false
       }
-    ]
+    ],
+    "output": "Ready or not, with the reason; settings; creatives to load with text for three ads; budget plan; what to check after seven days.",
+    "variations": 1
   },
   {
     "slug": "google-shopping-optimizer",
     "name": "Google Shopping Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Optimizes Google Shopping campaigns including product feed quality, bid strategies, and negative keyword management for better ROAS.",
+    "description": "Improves your Google Shopping results.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19569,9 +20169,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products, results and titles",
         "type": "textarea",
-        "placeholder": "Describe your Google Shopping optimization needs...",
+        "placeholder": "e.g. 120 lamps, ROAS 2, title \"Lamp 4431 blue\".",
         "required": true
       },
       {
@@ -19588,14 +20188,16 @@ module.exports = [
         "placeholder": "e.g. 500 products",
         "required": false
       }
-    ]
+    ],
+    "output": "Better titles in a table; campaign split; negatives; bid advice by product group; feed problems to fix first.",
+    "variations": 1
   },
   {
     "slug": "tiktok-ecommerce-ad-creator",
     "name": "TikTok Ecommerce Ad Creator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Generates TikTok-native ad scripts, hooks, and creative briefs optimized for Gen Z shoppers and ecommerce conversion.",
+    "description": "Writes TikTok ads for shop products.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19636,9 +20238,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and its best moment",
         "type": "textarea",
-        "placeholder": "Describe your TikTok ad creation needs...",
+        "placeholder": "e.g. Stain remover pen, coffee on a white shirt, $9.",
         "required": true
       },
       {
@@ -19655,14 +20257,16 @@ module.exports = [
         "placeholder": "e.g. Gen Z women 18-25, beauty enthusiasts",
         "required": false
       }
-    ]
+    ],
+    "output": "One script in a table of seconds, picture, voice and words on screen; hook in two seconds; caption; who should film it.",
+    "variations": 3
   },
   {
     "slug": "performance-max-campaign-manager",
     "name": "Performance Max Campaign Manager",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Manages and optimizes Google Performance Max campaigns with AI-driven asset group creation and audience signal tuning.",
+    "description": "Plans asset groups and signals for Performance Max.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19703,9 +20307,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products, goal and budget",
         "type": "textarea",
-        "placeholder": "Describe your Performance Max campaign needs...",
+        "placeholder": "e.g. Baby clothes, 3 collections, ROAS target 4, $60 a day.",
         "required": true
       },
       {
@@ -19722,14 +20326,16 @@ module.exports = [
         "placeholder": "e.g. Online sales, Target ROAS 400%",
         "required": false
       }
-    ]
+    ],
+    "output": "Asset groups in a table with products, audience signal and message; headlines up to 30 and descriptions up to 90 for the first group; images to make; first month plan.",
+    "variations": 1
   },
   {
     "slug": "ad-budget-allocator",
     "name": "Ad Budget Allocator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Uses AI to dynamically allocate ad budget across Meta, Google, TikTok, and Pinterest based on real-time ROAS performance data.",
+    "description": "Splits ad money between platforms by results.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19770,9 +20376,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Results by platform",
         "type": "textarea",
-        "placeholder": "Describe your budget allocation needs...",
+        "placeholder": "e.g. Meta $1,000 ROAS 2.5, Google $500 ROAS 4, TikTok $0. Budget $2,000.",
         "required": true
       },
       {
@@ -19789,14 +20395,16 @@ module.exports = [
         "placeholder": "e.g. $10,000/month total",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of platform, now, new, reason that adds up to the budget; test share; when to shift again.",
+    "variations": 1
   },
   {
     "slug": "retargeting-funnel-builder",
     "name": "Retargeting Funnel Builder",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Creates multi-stage retargeting campaigns across platforms, segmenting audiences by funnel stage \u2014 viewed, added-to-cart, abandoned checkout.",
+    "description": "Plans ads for people who already know you.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19837,9 +20445,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, traffic and platforms",
         "type": "textarea",
-        "placeholder": "Describe your retargeting funnel requirements...",
+        "placeholder": "e.g. 6,000 visits a month, 300 carts, Meta and Google.",
         "required": true
       },
       {
@@ -19856,14 +20464,16 @@ module.exports = [
         "placeholder": "e.g. Meta, Google, TikTok",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of group, days since visit, message, offer and exclusion; one ad in full per group; how often to show it; budget.",
+    "variations": 1
   },
   {
     "slug": "social-commerce-ad-launcher",
     "name": "Social Commerce Ad Launcher",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Launches shoppable ad campaigns across Facebook Shop, Instagram Shop, and Pinterest with integrated product catalog sync.",
+    "description": "Prepares shoppable ads for Facebook, Instagram and Pinterest.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19904,9 +20514,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products and shop status",
         "type": "textarea",
-        "placeholder": "Describe your social commerce campaign needs...",
+        "placeholder": "e.g. 30 scarves, Instagram Shop approved, gift season.",
         "required": true
       },
       {
@@ -19923,14 +20533,17 @@ module.exports = [
         "placeholder": "e.g. Facebook Shop, Instagram, Pinterest",
         "required": false
       }
-    ]
+    ],
+    "output": "Setup check; products to lead with; one ad per platform in full; tags and catalog details to check; launch order.",
+    "variations": 1,
+    "picture": true
   },
   {
     "slug": "amazon-ppc-optimizer",
     "name": "Amazon PPC Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Optimizes Amazon Sponsored Products and Sponsored Brands campaigns with AI bid management and keyword harvesting.",
+    "description": "Improves your Amazon ads from your report.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19971,9 +20584,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Search terms or campaign results",
         "type": "textarea",
-        "placeholder": "Describe your Amazon PPC optimization needs...",
+        "placeholder": "e.g. \"garlic press\": $40, 9 orders, $180 sales. \"kitchen gifts\": $35, 0.",
         "required": true
       },
       {
@@ -19990,14 +20603,16 @@ module.exports = [
         "placeholder": "e.g. 25% ACoS",
         "required": false
       }
-    ]
+    ],
+    "output": "ACoS per row with the formula; a table of term and action (raise, lower, negative, move to exact); campaign structure; next check.",
+    "variations": 1
   },
   {
     "slug": "creative-fatigue-detector",
     "name": "Creative Fatigue Detector",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Monitors ad creative performance decay, alerts when ads are fatiguing, and auto-suggests refresh strategies with new variations.",
+    "description": "Checks if your shop's ads are wearing out.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20038,9 +20653,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Ad numbers by week",
         "type": "textarea",
-        "placeholder": "Describe your creative fatigue monitoring needs...",
+        "placeholder": "e.g. Week 1 CTR 1.9%, week 3 1.1%, frequency 3.5.",
         "required": true
       },
       {
@@ -20057,14 +20672,17 @@ module.exports = [
         "placeholder": "e.g. Meta, Google, TikTok",
         "required": false
       }
-    ]
+    ],
+    "output": "Verdict with the change worked out; replace now or later; two fresh versions of the ad in full; limits to watch.",
+    "variations": 1,
+    "picture": true
   },
   {
     "slug": "shopify-store-audit",
     "name": "Shopify Store Audit",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Gives you a store review checklist for UX, speed, mobile and trust, based on what you describe. It does not open your store.",
+    "description": "Reviews your Shopify store from what you describe. It does not open the store.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20105,9 +20723,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What your store looks like",
         "type": "textarea",
-        "placeholder": "Describe your Shopify store audit requirements...",
+        "placeholder": "Describe the homepage, product page, menu and checkout, or paste the text.",
         "required": true
       },
       {
@@ -20124,14 +20742,16 @@ module.exports = [
         "placeholder": "e.g. Low conversion, slow loading, high bounce",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of area, problem from the description, fix and priority; a checklist to go through on your phone; first three fixes.",
+    "variations": 1
   },
   {
     "slug": "shopify-seo-optimizer",
     "name": "Shopify SEO Optimizer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Writes meta titles, descriptions, alt text and structured data for the Shopify pages you describe.",
+    "description": "Writes search titles, descriptions and alt text for your Shopify pages.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20172,9 +20792,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products or collections",
         "type": "textarea",
-        "placeholder": "Describe your Shopify SEO optimization needs...",
+        "placeholder": "e.g. Collection: Wool socks. Product: Merino hiking sock, grey, $16.",
         "required": true
       },
       {
@@ -20191,14 +20811,16 @@ module.exports = [
         "placeholder": "e.g. organic skincare, vegan beauty products",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of page, title up to 60 characters, description up to 155 and alt text; where to paste each in Shopify; product structured data only if price and stock were given.",
+    "variations": 1
   },
   {
     "slug": "shopify-email-flow-builder",
     "name": "Shopify Email Flow Builder",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Writes welcome, abandoned cart and win-back emails for your Shopify store from the details you enter.",
+    "description": "Writes welcome, cart and win-back emails for your store.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20239,9 +20861,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Store, products and offer",
         "type": "textarea",
-        "placeholder": "Describe your Shopify email flow requirements...",
+        "placeholder": "e.g. Candle store, 10% welcome code HELLO10, cosy tone.",
         "required": true
       },
       {
@@ -20258,14 +20880,16 @@ module.exports = [
         "placeholder": "e.g. Klaviyo, Omnisend",
         "required": false
       }
-    ]
+    ],
+    "output": "Three flows, each with trigger, timing, subject and full email text; settings to switch on. Use only codes the user gave.",
+    "variations": 1
   },
   {
     "slug": "shopify-theme-conversion-optimizer",
     "name": "Shopify Theme Conversion Optimizer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Suggests layout changes and CSS or Liquid code for the Shopify theme and problem you describe.",
+    "description": "Suggests changes and code for your Shopify theme.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20306,9 +20930,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Theme, page and problem",
         "type": "textarea",
-        "placeholder": "Describe your theme conversion optimization needs...",
+        "placeholder": "e.g. Dawn, product page, few people press Add to cart on mobile.",
         "required": true
       },
       {
@@ -20325,14 +20949,16 @@ module.exports = [
         "placeholder": "e.g. Dawn 2.0, Debut, Custom",
         "required": false
       }
-    ]
+    ],
+    "output": "Likely reasons; changes in the theme editor first; code in a code block only where needed, with the file name; backup step; how to measure.",
+    "variations": 1
   },
   {
     "slug": "shopify-product-page-enhancer",
     "name": "Shopify Product Page Enhancer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Rewrites product titles, descriptions, and bullet points using AI to maximize SEO visibility and conversion rate.",
+    "description": "Rewrites a product title, description and bullets.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20373,9 +20999,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Current product page",
         "type": "textarea",
-        "placeholder": "Describe your product page enhancement needs...",
+        "placeholder": "Paste the title, description and facts such as size and material.",
         "required": true
       },
       {
@@ -20392,14 +21018,16 @@ module.exports = [
         "placeholder": "e.g. wireless earbuds, noise cancelling",
         "required": false
       }
-    ]
+    ],
+    "output": "New title; description; five bullets from real facts; search title up to 60 and description up to 155 characters; photos to add.",
+    "variations": 1
   },
   {
     "slug": "shopify-upsell-strategy-generator",
     "name": "Shopify Upsell Strategy Generator",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Creates upsell and cross-sell strategies for your Shopify store including bundle offers, volume discounts, and post-purchase upsells.",
+    "description": "Plans bundles and offers that raise order value.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20440,9 +21068,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Products, prices and average order",
         "type": "textarea",
-        "placeholder": "Describe your upsell strategy requirements...",
+        "placeholder": "e.g. Average order $38. Shampoo $16, conditioner $16, brush $12.",
         "required": true
       },
       {
@@ -20459,14 +21087,16 @@ module.exports = [
         "placeholder": "e.g. $65",
         "required": false
       }
-    ]
+    ],
+    "output": "Offers in a table with price, saving and new order value worked out; where to show each; text for the offer; what to test first.",
+    "variations": 1
   },
   {
     "slug": "shopify-trust-badge-optimizer",
     "name": "Shopify Trust Badge Optimizer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Suggests trust badges, payment icons and social proof that suit your store's niche, and where to place them.",
+    "description": "Plans honest trust signals for your store.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20507,9 +21137,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "What you sell and what you can promise",
         "type": "textarea",
-        "placeholder": "Describe your trust badge optimization needs...",
+        "placeholder": "e.g. Supplements, lab tested, 30-day returns, pays by card and PayPal.",
         "required": true
       },
       {
@@ -20526,14 +21156,16 @@ module.exports = [
         "placeholder": "e.g. Luxury fashion, Health supplements",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of signal, text, place and proof needed; only promises the user stated; what not to show without proof; product page block text.",
+    "variations": 1
   },
   {
     "slug": "shopify-app-stack-advisor",
     "name": "Shopify App Stack Advisor",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Suggests email, SMS, analytics and review apps for your Shopify store based on your revenue and goals.",
+    "description": "Suggests which kinds of Shopify apps you need.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20574,9 +21206,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Sales, current apps and problem",
         "type": "textarea",
-        "placeholder": "Describe your app stack advisory needs...",
+        "placeholder": "e.g. $8k a month, Klaviyo, two review apps, site feels slow.",
         "required": true
       },
       {
@@ -20593,14 +21225,16 @@ module.exports = [
         "placeholder": "e.g. $10K-$50K/month",
         "required": false
       }
-    ]
+    ],
+    "output": "Keep, remove and add lists with reasons; a table of job, app type and must-have features; order to install. Say that prices must be checked in the App Store.",
+    "variations": 1
   },
   {
     "slug": "dynamic-pricing-optimizer",
     "name": "Dynamic Pricing Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Uses AI to recommend optimal pricing strategies based on competitor pricing, demand signals, margins, and inventory levels.",
+    "description": "Helps you set prices from cost, rivals and demand.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20641,9 +21275,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product, cost, price and rivals",
         "type": "textarea",
-        "placeholder": "Describe your dynamic pricing requirements...",
+        "placeholder": "e.g. Desk lamp: cost $14, price $35, rivals $32 and $45, 20 sold a month.",
         "required": true
       },
       {
@@ -20660,14 +21294,16 @@ module.exports = [
         "placeholder": "e.g. Amazon, Walmart, Target",
         "required": false
       }
-    ]
+    ],
+    "output": "Margin now; two or three price options in a table with margin and sales needed to earn the same profit, with the sum; recommendation; how to test it.",
+    "variations": 1
   },
   {
     "slug": "predictive-inventory-manager",
     "name": "Predictive Inventory Manager",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Forecasts product demand using AI, recommends reorder quantities, and identifies slow-moving inventory before it becomes deadstock.",
+    "description": "Works out when to reorder and how much.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20708,9 +21344,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Stock, sales and delivery time",
         "type": "textarea",
-        "placeholder": "Describe your inventory management needs...",
+        "placeholder": "e.g. Blue bottle: 80 in stock, 5 sold a day, supplier needs 10 days.",
         "required": true
       },
       {
@@ -20727,14 +21363,16 @@ module.exports = [
         "placeholder": "e.g. 200 SKUs",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of product, days left, reorder point and amount with formulas; slow stock and what to do; what could change it.",
+    "variations": 1
   },
   {
     "slug": "ecommerce-chatbot-builder",
     "name": "Ecommerce Chatbot Builder",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Creates an AI customer service chatbot script trained on your product catalog, shipping policies, and FAQ for instant support.",
+    "description": "Writes the answers and flows for a shop chatbot.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20775,9 +21413,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Facts and common questions",
         "type": "textarea",
-        "placeholder": "Describe your chatbot requirements...",
+        "placeholder": "e.g. Delivery 3 days, returns 30 days, sizes run small, hours 9-5.",
         "required": true
       },
       {
@@ -20794,14 +21432,16 @@ module.exports = [
         "placeholder": "e.g. Shipping time, Return policy, Order tracking",
         "required": false
       }
-    ]
+    ],
+    "output": "Welcome message; buttons; a table of question and answer using only the facts given; when to hand over to a person; messages for when it does not know.",
+    "variations": 1
   },
   {
     "slug": "ecommerce-growth-roadmap-generator",
     "name": "Ecommerce Growth Roadmap Generator",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Generates a customized 12-month growth plan covering marketing channels, budget allocation, and milestone targets for your store.",
+    "description": "Plans 12 months of growth for your shop.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20842,9 +21482,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, sales today and target",
         "type": "textarea",
-        "placeholder": "Describe your growth planning requirements...",
+        "placeholder": "e.g. Skincare, $6k a month, want $15k, 10 hours a week, $800 ads.",
         "required": true
       },
       {
@@ -20861,14 +21501,16 @@ module.exports = [
         "placeholder": "e.g. $100K/month in 12 months",
         "required": false
       }
-    ]
+    ],
+    "output": "Gap and what must change, with the sums; plan by quarter in a table; first 30 days in detail; numbers to check monthly.",
+    "variations": 1
   },
   {
     "slug": "platform-expansion-planner",
     "name": "Platform Expansion Planner",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Analyzes your current sales data and recommends which new platforms (TikTok, Pinterest, Amazon, Snapchat) to expand to and when.",
+    "description": "Decides which sales channel to add next.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20909,9 +21551,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Shop, products and results",
         "type": "textarea",
-        "placeholder": "Describe your platform expansion needs...",
+        "placeholder": "e.g. Handmade bags, Etsy and Instagram, $3k a month, 2 people.",
         "required": true
       },
       {
@@ -20928,14 +21570,16 @@ module.exports = [
         "placeholder": "e.g. Shopify + Meta Ads + Google Ads",
         "required": false
       }
-    ]
+    ],
+    "output": "A table of channel, fit, work, cost to check and risk; the one to choose and why; 60-day plan; when to stop.",
+    "variations": 1
   },
   {
     "slug": "ecommerce-ab-test-planner",
     "name": "Ecommerce A/B Test Planner",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Plans and generates A/B test hypotheses for product pages, ads, and emails with statistical significance calculators built in.",
+    "description": "Plans a shop test with a realistic sample size.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20976,9 +21620,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Page, idea and traffic",
         "type": "textarea",
-        "placeholder": "Describe your A/B testing requirements...",
+        "placeholder": "e.g. Product page, 3,000 visits a month, converts 2%, test a bigger photo.",
         "required": true
       },
       {
@@ -20995,14 +21639,16 @@ module.exports = [
         "placeholder": "e.g. 10,000 visitors/month",
         "required": false
       }
-    ]
+    ],
+    "output": "Hypothesis; versions A and B; number to measure; rough visitors and weeks needed with the assumption shown; what to do if traffic is too low; decision rule.",
+    "variations": 1
   },
   {
     "slug": "voice-search-product-optimizer",
     "name": "Voice Search Product Optimizer",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "Optimizes product listings and descriptions for voice search queries, targeting conversational keywords that voice shoppers use.",
+    "description": "Rewrites product text for spoken questions.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -21043,9 +21689,9 @@ module.exports = [
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Product and facts",
         "type": "textarea",
-        "placeholder": "Describe your voice search optimization needs...",
+        "placeholder": "e.g. Cordless drill, 18V, 1.2 kg, for home use, $69.",
         "required": true
       },
       {
@@ -21062,7 +21708,9 @@ module.exports = [
         "placeholder": "e.g. Alexa, Google Assistant, Siri",
         "required": false
       }
-    ]
+    ],
+    "output": "Likely spoken questions; short answers under 30 words from the facts; a product text that includes them; FAQ for the page.",
+    "variations": 1
   }
 ]
 ;

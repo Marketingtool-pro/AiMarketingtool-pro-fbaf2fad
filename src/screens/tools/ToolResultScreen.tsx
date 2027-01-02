@@ -30,6 +30,7 @@ import MarkdownText from '../../components/MarkdownText';
 // Shared tool-output pieces from the tool-UI blueprint (same set as the web app).
 import OutputToolbar from '../../components/tool-output/OutputToolbar';
 import EmptyState from '../../components/tool-output/EmptyState';
+import ResultPicture from '../../components/tool-output/ResultPicture';
 
 
 // Character threshold — outputs longer than this start collapsed for readability,
@@ -224,13 +225,14 @@ const ToolResultScreen = () => {
             </View>
             <View>
               <Text style={styles.toolName}>{tool.name}</Text>
-              <Text style={styles.outputCount}>{outputs.length} outputs generated</Text>
+              <Text style={styles.outputCount}>{outputs.length === 1 ? 'Your result' : `${outputs.length} versions`}</Text>
             </View>
           </View>
         )}
       </LinearGradient>
 
-      {/* Output Tabs */}
+      {/* Output Tabs: only when there is something to choose between */}
+      {outputs.length > 1 && (
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -252,6 +254,7 @@ const ToolResultScreen = () => {
           </TouchableOpacity>
         ))}
       </ScrollView>
+      )}
 
       {/* Content */}
       <ScrollView
@@ -305,6 +308,8 @@ const ToolResultScreen = () => {
             ) : (
               <MarkdownText content={output.content} />
             )}
+
+            {tool?.picture && !fromHistory && <ResultPicture toolSlug={tool.slug} text={output.content} />}
 
             {/* Collapse toggle for already-expanded long results */}
             {isLargeOutput && showFullContent && (
@@ -395,12 +400,9 @@ const ToolResultScreen = () => {
           </View>
         </View>
 
-        {/* Improvement Tips */}
         <View style={styles.tipsCard}>
-          <Text style={styles.tipsTitle}>💡 Tips for Better Results</Text>
-          <Text style={styles.tipText}>• Be specific with your input details</Text>
-          <Text style={styles.tipText}>• Try different tones for variety</Text>
-          <Text style={styles.tipText}>• Use keywords relevant to your audience</Text>
+          <Text style={styles.tipsTitle}>Check before you use it</Text>
+          <Text style={styles.tipText}>Read the facts, prices and promises. If a line starts with “Assumed:”, add the real detail and run it again.</Text>
         </View>
 
         <View style={{ height: 120 }} />

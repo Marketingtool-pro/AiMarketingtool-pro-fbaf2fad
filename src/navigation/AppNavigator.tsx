@@ -27,6 +27,7 @@ import TermsScreen from '../screens/profile/TermsScreen';
 import PrivacyScreen from '../screens/profile/PrivacyScreen';
 import ContactScreen from '../screens/profile/ContactScreen';
 import WebPageScreen from '../screens/web/WebPageScreen';
+import BusinessProfileScreen from '../screens/profile/BusinessProfileScreen';
 import HistoryScreen from '../screens/main/HistoryScreen';
 
 import { useAuthStore } from '../store/authStore';
@@ -42,6 +43,7 @@ export type RootStackParamList = {
   ToolResult: { toolSlug: string; result: any; inputs?: Record<string, any>; fromHistory?: boolean };
   MemeGenerator: undefined;
   Settings: undefined;
+  BusinessProfile: undefined;
   Subscription: undefined;
   Notifications: undefined;
   Terms: undefined;
@@ -201,6 +203,7 @@ const AppNavigator = () => {
               }}
             />
             <Stack.Screen name="Settings" component={SettingsScreen} />
+            <Stack.Screen name="BusinessProfile" component={BusinessProfileScreen} />
             <Stack.Screen name="Notifications" component={NotificationsScreen} />
             <Stack.Screen name="Subscription" component={SubscriptionScreen} />
             <Stack.Screen name="Terms" component={TermsScreen} />

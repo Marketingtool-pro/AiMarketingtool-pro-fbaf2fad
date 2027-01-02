@@ -98,6 +98,7 @@ const ProfileScreen = () => {
     {
       title: 'Account',
       items: [
+        { iconName: 'briefcase', label: 'My Business', screen: 'BusinessProfile' },
         { iconName: 'user', label: 'Edit Profile', screen: 'Settings' },
         { iconName: 'mail', label: 'Email Preferences', screen: 'Settings' },
         { iconName: 'lock', label: 'Change Password', screen: 'Settings' },
