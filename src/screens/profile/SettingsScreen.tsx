@@ -12,6 +12,7 @@ import {
   TextInput,
   Platform,
   KeyboardAvoidingView,
+  AppState,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Feather } from '@expo/vector-icons';
@@ -23,6 +24,9 @@ import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constan
 import { biometricService } from '../../services/biometric';
 import * as SecureStore from 'expo-secure-store';
 import * as Clipboard from 'expo-clipboard';
+import * as Notifications from 'expo-notifications';
+import { loadAppSettings, saveAppSetting } from '../../utils/appSettings';
+import { APP_VERSION } from '../../constants/version';
 
 const SettingsScreen = () => {
   const navigation = useNavigation();
@@ -30,14 +34,17 @@ const SettingsScreen = () => {
   const [biometricAvailable, setBiometricAvailable] = useState(false);
   const [biometricEnabled, setBiometricEnabled] = useState(false); 
 
-  const [settings, setSettings] = useState({
-    notifications: true,
-    emailUpdates: true,
-    marketingEmails: true,
-    biometricLogin: false,
-    darkMode: true,
-    autoSave: true,
-    hapticFeedback: true,
+  const [settings, setSettings] = useState(() => {
+    const prefs = user?.prefs as Record<string, unknown> | undefined;
+    return {
+      notifications: true,
+      emailUpdates: prefs?.emailUpdates !== false,
+      marketingEmails: prefs?.marketingEmails !== false,
+      biometricLogin: false,
+      darkMode: true,
+      autoSave: true,
+      hapticFeedback: true,
+    };
   });
 
   const [mfaEnabled, setMfaEnabled] = useState(false);
@@ -106,6 +113,21 @@ const SettingsScreen = () => {
     };
     loadState();
   }, [user]);
+
+  useEffect(() => {
+    void loadAppSettings().then(({ autoSave, hapticFeedback }) =>
+      setSettings(prev => ({ ...prev, autoSave, hapticFeedback })));
+    const readPermission = () => {
+      if (Platform.OS === 'web') return;
+      Notifications.getPermissionsAsync()
+        .then(({ granted }) => setSettings(prev => ({ ...prev, notifications: granted })))
+        .catch(() => {});
+    };
+    readPermission();
+    // Also after coming back from the system settings.
+    const sub = AppState.addEventListener('change', state => { if (state === 'active') readPermission(); });
+    return () => sub.remove();
+  }, []);
 
   const handle2FAToggle = async () => {
     // Reviewer/demo bypass account has no real Appwrite session, so 2FA setup
@@ -189,7 +211,32 @@ const SettingsScreen = () => {
       handleBiometricToggle();
       return;
     }
-    setSettings(prev => ({ ...prev, [key]: !prev[key] }));
+    const value = !settings[key];
+    if (key === 'notifications') {
+      void handleNotificationsToggle(value);
+      return;
+    }
+    if (key === 'darkMode') return; // always on
+    setSettings(prev => ({ ...prev, [key]: value }));
+    const save = key === 'autoSave' || key === 'hapticFeedback'
+      ? saveAppSetting(key, value)
+      : authService.savePrefs({ [key]: value }).then(updated => useAuthStore.setState({ user: updated }));
+    save.catch(() => {
+      setSettings(prev => ({ ...prev, [key]: !value }));
+      Alert.alert('Not saved', 'Your choice could not be saved. Please check your connection and try again.');
+    });
+  };
+
+  // The phone decides whether notifications show, so the switch follows the
+  // system permission. Once it has been answered only the system settings can change it.
+  const handleNotificationsToggle = async (value: boolean) => {
+    const current = await Notifications.getPermissionsAsync();
+    if (value && !current.granted && current.canAskAgain) {
+      const asked = await Notifications.requestPermissionsAsync();
+      setSettings(prev => ({ ...prev, notifications: asked.granted }));
+      return;
+    }
+    await Linking.openSettings();
   };
 
   const handleBiometricToggle = async () => {
@@ -430,7 +477,7 @@ const SettingsScreen = () => {
         {
           icon: 'info',
           label: 'App Version',
-          description: '1.5.0',
+          description: APP_VERSION,
           type: 'info',
         },
         {

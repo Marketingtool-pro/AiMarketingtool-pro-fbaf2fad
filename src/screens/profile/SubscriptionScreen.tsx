@@ -15,7 +15,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { useAuthStore, parseAppwriteResponse } from '../../store/authStore';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../../utils/haptics';
 import { billingService, PURCHASE_CANCELLED, TOKENS_SKU, entitlementForProduct, CREDITS_PER_TOKEN_PACK, type Entitlement } from '../../services/billingService';
 import { yearlySavingPercent, type StorePrice } from '../../services/storePrices';
 import { functions } from '../../services/appwrite';

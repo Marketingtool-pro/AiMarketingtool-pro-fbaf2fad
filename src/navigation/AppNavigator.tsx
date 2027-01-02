@@ -39,7 +39,7 @@ export type RootStackParamList = {
   Auth: undefined;
   Main: NavigatorScreenParams<MainTabParamList> | undefined;
   ToolDetail: { toolSlug: string; prefillInputs?: Record<string, any> };
-  ToolResult: { toolSlug: string; result: any; inputs?: Record<string, any> };
+  ToolResult: { toolSlug: string; result: any; inputs?: Record<string, any>; fromHistory?: boolean };
   MemeGenerator: undefined;
   Settings: undefined;
   Subscription: undefined;
@@ -156,9 +156,12 @@ const LoadingScreen = () => (
 
 // Main App Navigator
 const AppNavigator = () => {
-  const { isAuthenticated, isLoading } = useAuthStore();
+  const { isAuthenticated, hasCheckedAuth } = useAuthStore();
 
-  if (isLoading) {
+  // Only the first session check replaces the app. `isLoading` is also true
+  // while signing in, renaming or changing 2FA; using it here unmounted every
+  // screen, so the login form was wiped and Settings jumped back to Home.
+  if (!hasCheckedAuth) {
     return <LoadingScreen />;
   }
 

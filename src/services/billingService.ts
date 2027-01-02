@@ -3,6 +3,7 @@ import * as IAP from 'react-native-iap';
 import { functions } from './appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
 import { parseAppwriteResponse } from '../store/authStore';
+import type { Tier } from '../utils/tiers';
 import { extractStorePrices, type StorePrice } from './storePrices';
 
 export type PlanId = 'free' | 'starter' | 'pro' | 'growth' | 'agency';
@@ -76,7 +77,7 @@ export const entitlementForProduct = (productId: string): Entitlement | null =>
 // ── Tier model (matches marketingtool.pro/pricing) ───────────────────────────
 // Gates must be tier-aware, not binary: Starter buys the standard platform and
 // 200 generations/month, but PRO-badged tools require the Pro tier or higher.
-export type Tier = 'free' | 'starter' | 'pro' | 'growth' | 'enterprise';
+export type { Tier };
 export const TIER_RANK: Record<Tier, number> = { free: 0, starter: 1, pro: 2, growth: 3, enterprise: 4 };
 // The token pack adds 100 generations, "added instantly to your account".
 export const CREDITS_PER_TOKEN_PACK = 100;

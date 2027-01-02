@@ -19,6 +19,7 @@ import * as Linking from 'expo-linking';
 import { useAuthStore } from './src/store/authStore';
 import { completeOAuthFromUrl, restoreSession } from './src/services/appwrite';
 import { Colors } from './src/constants/theme';
+import { loadAppSettings } from './src/utils/appSettings';
 import { matomo } from './src/services/matomo';
 import { initializeAppCheck } from './src/services/firebaseAppCheck';
 // Firebase Performance removed: RNFBPerf with useFrameworks:static crashes iOS
@@ -72,6 +73,7 @@ export default function App() {
     // Persist received notifications so the Notifications screen has a real
     // history (Notification Center alone forgets dismissed items).
     initNotificationHistory();
+    void loadAppSettings();
     async function prepare() {
       try {
         // Run fonts and auth in parallel, each with its own timeout.

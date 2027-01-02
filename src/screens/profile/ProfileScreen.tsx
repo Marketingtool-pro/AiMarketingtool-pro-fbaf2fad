@@ -26,6 +26,7 @@ import { useAuthStore } from '../../store/authStore';
 import { openWebPage } from '../../utils/openWebPage';
 import { generationsLimitForTier } from '../../services/billingService';
 import { Colors, Spacing, BorderRadius } from '../../constants/theme';
+import { APP_VERSION } from '../../constants/version';
 
 const { width } = Dimensions.get('window');
 
@@ -264,7 +265,7 @@ const ProfileScreen = () => {
               </View>
               <View style={styles.upgradeInfo}>
                 <Text style={styles.upgradeTitle}>Upgrade to Pro</Text>
-                <Text style={styles.upgradeSubtitle}>Unlimited generations & premium features</Text>
+                <Text style={styles.upgradeSubtitle}>500 generations a month & priority support</Text>
               </View>
               <View style={styles.upgradeBtnIcon}>
                 <Feather name="chevron-right" size={20} color={Colors.white} />
@@ -327,7 +328,7 @@ const ProfileScreen = () => {
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Text style={styles.versionText}>MarketingTool v1.5.0</Text>
+          <Text style={styles.versionText}>MarketingTool v{APP_VERSION}</Text>
           <View style={styles.footerLinks}>
             <TouchableOpacity onPress={() => navigation.navigate('Terms' as any)}>
               <Text style={styles.footerLink}>Terms</Text>

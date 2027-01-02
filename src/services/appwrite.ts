@@ -1,4 +1,4 @@
-import { Client, Account, Databases, Storage, Functions, ID, Query, Models, OAuthProvider, AuthenticatorType } from 'react-native-appwrite';
+import { Client, Account, Databases, Storage, Functions, ID, Query, Models, OAuthProvider, AuthenticatorType, AuthenticationFactor } from 'react-native-appwrite';
 import * as SecureStore from 'expo-secure-store';
 import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
@@ -865,12 +865,15 @@ export const authService = {
 
   // Logout
   async logout(): Promise<void> {
+    // Signing out must always work on this phone. With no network, an expired
+    // session or the review account the server call fails; that used to skip the
+    // local clean-up and leave the user signed in.
     try {
       await account.deleteSession('current');
-      await deleteSession();
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      console.warn('[Auth] Server sign-out failed, clearing this phone:', error?.message);
     }
+    await deleteSession();
   },
 
   // Reset Password
@@ -937,6 +940,19 @@ export const authService = {
     } catch (error) {
       throw error;
     }
+  },
+
+  // Second step of a sign-in on an account with 2FA. verify2FA above only
+  // confirms a NEW authenticator during setup; the server refuses it here.
+  async completeMfaLogin(otp: string): Promise<void> {
+    const challenge = await account.createMfaChallenge({ factor: AuthenticationFactor.Totp });
+    await account.updateMfaChallenge({ challengeId: challenge.$id, otp });
+  },
+
+  // Email choices are kept on the account, next to any other preferences.
+  async savePrefs(changes: Record<string, unknown>): Promise<Models.User<Models.Preferences>> {
+    const prefs = await account.getPrefs();
+    return await account.updatePrefs({ prefs: { ...prefs, ...changes } });
   },
 
   async listMfaFactors(): Promise<any> {

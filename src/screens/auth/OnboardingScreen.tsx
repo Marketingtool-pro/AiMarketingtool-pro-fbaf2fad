@@ -13,7 +13,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { Colors, Gradients } from '../../constants/theme';
 import AnimatedBackground from '../../components/common/AnimatedBackground';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../../utils/haptics';
 
 const { width } = Dimensions.get('window');
 const CARD_SIZE = width * 0.52;

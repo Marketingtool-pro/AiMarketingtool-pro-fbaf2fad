@@ -12,7 +12,7 @@ import {
   Easing,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../../utils/haptics';
 // Skia removed - using cross-platform LinearGradient instead for iOS compatibility
 // react-native-reanimated removed: v4 is New-Architecture-only and threw a fatal JS
 // exception at startup on this brownfield (old-arch / Paper) build. The one decorative
@@ -436,7 +436,9 @@ const DashboardScreen = () => {
               key={index}
               stat={stat}
               index={index}
-              onPress={() => navigation.navigate('Main', { screen: stat.screen as any } as any)}
+              onPress={() => stat.screen === 'Subscription'
+                ? navigation.navigate('Subscription') // a full screen, not a tab
+                : navigation.navigate('Main', { screen: stat.screen as any } as any)}
             />
           ))}
         </View>
