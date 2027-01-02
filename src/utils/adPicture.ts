@@ -13,6 +13,9 @@ const MAX_HEADLINE = 60;
 /** The first price the text names, exactly as written. Never made up. */
 export const priceIn = (text: string): string => /(?:[$€£₹]\s?\d[\d,]*(?:\.\d{1,2})?|\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|EUR|GBP|INR|AED)\b)/.exec(text)?.[0].replace(/,$/, '') ?? '';
 
+/** "20% off" as the text says it, for an ad that names no price. */
+export const offerIn = (text: string): string => /\b\d{1,2}\s?% off\b/i.exec(text)?.[0].toUpperCase() ?? '';
+
 const clean = (s: string) => s.replace(/\*\*|[#*`"“”]/g, '').replace(/\s+/g, ' ').trim();
 
 /** Short enough for a picture: whole words, no cut sentence mark left behind. */
@@ -25,7 +28,7 @@ export function shortLine(text: string): string {
 export function wordsFor(text: string, ad: AdParts | null, post: PostParts | null): PictureWords {
   return {
     headline: shortLine(ad ? ad.headline || ad.primary : post ? post.caption : text),
-    price: priceIn(text),
+    price: priceIn(text) || offerIn(text),
     button: ad ? clean(ad.button).slice(0, 24) : '',
   };
 }

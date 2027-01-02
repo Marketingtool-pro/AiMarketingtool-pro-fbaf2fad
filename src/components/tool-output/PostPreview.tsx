@@ -4,6 +4,8 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import type { PostParts } from '../../utils/resultLayout';
 import { BorderRadius, Colors, Spacing } from '../../constants/theme';
+import { wordsFor } from '../../utils/adPicture';
+import AdDesign from './AdDesign';
 import { copyText } from './exportOutput';
 
 const INK = '#14161F';
@@ -32,7 +34,13 @@ const PostPreview = ({ post, business, picture, onCopied }: { post: PostParts; b
           </View>
           <Text style={styles.name}>{business || 'Your business'}</Text>
         </View>
-        {!!picture && <Image source={{ uri: picture }} style={styles.picture} contentFit="cover" accessibilityLabel="Post picture" />}
+        {picture ? (
+          <Image source={{ uri: picture }} style={styles.picture} contentFit="cover" accessibilityLabel="Post picture" />
+        ) : (
+          <View style={styles.picture}>
+            <AdDesign words={wordsFor(post.caption, null, post)} business={business} />
+          </View>
+        )}
         {!!post.caption && <Text style={styles.caption}>{post.caption.replace(/\*\*/g, '')}</Text>}
         <Text style={styles.tags}>{tags}</Text>
       </View>

@@ -9,6 +9,7 @@ import * as Sharing from 'expo-sharing';
 import ViewShot from 'react-native-view-shot';
 import type { PictureWords } from '../../utils/adPicture';
 import { BorderRadius, Colors, Spacing } from '../../constants/theme';
+import AdDesign from './AdDesign';
 
 const INK = '#14161F';
 const LOOKS = ['Photo', 'Card', 'Frame'] as const;
@@ -34,6 +35,7 @@ const PictureMaker = ({ words, business, given, onPhoto, onMade }: Props) => {
   const shot = useRef<React.ComponentRef<typeof ViewShot>>(null);
   const [own, setOwn] = useState('');
   const photo = own || given || '';
+  const [design, setDesign] = useState(false);
   const [look, setLook] = useState<Look>('Photo');
   const [size, setSize] = useState<(typeof SIZES)[number]>(SIZES[0]);
   const [text, setText] = useState(words);
@@ -85,12 +87,18 @@ const PictureMaker = ({ words, business, given, onPhoto, onMade }: Props) => {
     }
   };
 
-  if (!photo) {
+  if (!photo && !design) {
     return (
-      <TouchableOpacity style={[styles.main, styles.start]} onPress={pick} disabled={busy} accessibilityRole="button">
+      <View style={styles.pair}>
+      <TouchableOpacity style={[styles.main, styles.start, styles.half]} onPress={pick} disabled={busy} accessibilityRole="button">
         {busy ? <ActivityIndicator color={Colors.white} /> : <Feather name="camera" size={18} color={Colors.white} />}
-        <Text style={styles.mainText}>Make a picture with my photo</Text>
+        <Text style={styles.mainText}>Use my photo</Text>
       </TouchableOpacity>
+      <TouchableOpacity style={[styles.main, styles.start, styles.half, styles.plain]} onPress={() => setDesign(true)} accessibilityRole="button">
+        <Feather name="download" size={18} color={Colors.white} />
+        <Text style={styles.mainText}>Save design</Text>
+      </TouchableOpacity>
+      </View>
     );
   }
 
@@ -102,7 +110,9 @@ const PictureMaker = ({ words, business, given, onPhoto, onMade }: Props) => {
   return (
     <View style={styles.box}>
       <ViewShot ref={shot} options={{ format: 'png', quality: 1, width: 1080, height: size.height }} style={[styles.canvas, { aspectRatio: size.ratio }]}>
-        {look === 'Photo' ? (
+        {!photo ? (
+          <AdDesign words={text} business={business} />
+        ) : look === 'Photo' ? (
           <>
             <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} resizeMode="cover" />
             {/* Above and below the words stay clear of a story's own buttons. */}
@@ -125,9 +135,11 @@ const PictureMaker = ({ words, business, given, onPhoto, onMade }: Props) => {
         )}
       </ViewShot>
 
-      <View style={styles.chips}>
-        {LOOKS.map((l) => <Chip key={l} label={l} on={l === look} onPress={() => setLook(l)} />)}
-      </View>
+      {!!photo && (
+        <View style={styles.chips}>
+          {LOOKS.map((l) => <Chip key={l} label={l} on={l === look} onPress={() => setLook(l)} />)}
+        </View>
+      )}
       <View style={styles.chips}>
         {SIZES.map((s) => <Chip key={s.name} label={s.name} on={s.name === size.name} onPress={() => setSize(s)} />)}
       </View>

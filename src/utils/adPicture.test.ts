@@ -23,3 +23,9 @@ test('words come from the ad or the caption', () => {
   const post = '5 am in our bakery.\nCome in.\n\n#Bread #Local';
   expect(wordsFor(post, null, postParts(post)).headline).toBe('5 am in our bakery');
 });
+
+test('an offer goes on the picture when there is no price', () => {
+  expect(wordsFor('Get 20% off your first facial', null, null).price).toBe('20% OFF');
+  expect(wordsFor('Get 20% off, now $39', null, null).price).toBe('$39');
+  expect(wordsFor('Comfortable shoes', null, null).price).toBe('');
+});
