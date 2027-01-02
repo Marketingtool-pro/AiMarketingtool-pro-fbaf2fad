@@ -47,7 +47,8 @@ git log --oneline HEAD..origin/Master   # empty = up to date. NOT empty = local 
 
 ## Owner rules for this repo
 - Never write passwords, tokens or keys into tracked files. Secrets live only in gitignored `.env`.
-- No EAS cloud build without the owner asking (paid). Local fastlane builds are free.
+- No agent starts a phone build, EAS or local, unless the owner asks for it (owner, 10 Dec 2026).
+  When the owner asks: EAS cloud builds are paid, local fastlane builds are free.
 - No demo or fake data, and never show a tool count.
 - This repo also contains many unrelated third-party folders (Android SDK copies, clones,
   CI runners). Do not touch or remove them without the owner's OK.
