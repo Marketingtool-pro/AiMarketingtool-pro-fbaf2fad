@@ -13,10 +13,13 @@ import {
   View,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../navigation/AppNavigator';
 import { importPage } from '../../services/pageImport';
 import { useAuthStore } from '../../store/authStore';
 import { BusinessProfile, MAX_FIELD_LENGTH, businessFrom } from '../../utils/businessProfile';
+import { adToolFor } from '../../utils/firstAd';
 import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 
 type TextField = Exclude<keyof BusinessProfile, 'enabled' | 'link'>;
@@ -29,7 +32,8 @@ const FIELDS: { key: TextField; label: string; placeholder: string; lines: numbe
 ];
 
 const BusinessProfileScreen = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const makeAd = !!useRoute<RouteProp<RootStackParamList, 'BusinessProfile'>>().params?.makeAd;
   const { user, savePrefs } = useAuthStore();
   const [form, setForm] = useState<BusinessProfile>(() => businessFrom(user?.prefs));
   const [reading, setReading] = useState(false);
@@ -57,7 +61,9 @@ const BusinessProfileScreen = () => {
     }
     try {
       await savePrefs({ business: form });
-      navigation.goBack();
+      const ready = makeAd ? adToolFor(form) : null;
+      if (ready) navigation.replace('ToolDetail', ready);
+      else navigation.goBack();
     } catch {
       Alert.alert('Could not save', 'Please try again.');
     }
@@ -118,10 +124,10 @@ const BusinessProfileScreen = () => {
               trackColor={{ true: Colors.secondary, false: Colors.textMuted }}
             />
           </View>
-          <Text style={styles.hint}>Saved on this phone. It is sent only when you run a tool.</Text>
+          <Text style={styles.hint}>Saved in your account. Tools use it when you run them.</Text>
 
           <TouchableOpacity style={styles.save} onPress={save}>
-            <Text style={styles.saveText}>Save</Text>
+            <Text style={styles.saveText}>{makeAd ? 'Save and make my ad' : 'Save'}</Text>
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>

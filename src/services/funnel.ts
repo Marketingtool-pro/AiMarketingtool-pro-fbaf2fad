@@ -5,6 +5,7 @@ import analytics from '@react-native-firebase/analytics';
 export type FunnelStep =
   | 'onboarding_done'
   | 'account_created'
+  | 'make_ad_opened'
   | 'tool_run'
   | 'tool_result'
   | 'tool_failed'
