@@ -1,4 +1,4 @@
-import { costAsPrice, inventedFacts, unbackedClaims } from './claimCheck';
+import { costAsPrice, inventedFacts, unbackedClaims, wrongFrame, adTalk } from './claimCheck';
 import { rowFacts } from './rowFacts';
 import { missingParts, tidyAnswer } from './answerParts';
 import { corrections, wrongSums } from './sumCheck';
@@ -83,10 +83,19 @@ function problems(text: string, given: Given): Problems {
     unused: given.isCopy ? [] : unusedFigures(text, given.text),
     sums: [...corrections(wrongSums(text)), ...text.split('\u0000').flatMap(wrongTotals)],
     claims: unbackedClaims(text, given.text, !given.isCopy),
-    facts: [...inventedFacts(text, given.text), ...(given.isCopy || HAS_AD.test(text) ? costAsPrice(text, given.text) : [])],
+    facts: [...inventedFacts(text, given.text), ...(given.isCopy || HAS_AD.test(text) ? costAsPrice(text, given.text) : []), ...wrongFrame(text, given.text), ...adTalk(text, given.text)],
     asksAgain: /\bto do this i need\b/i.test(text) && rowFacts(given.text).length > 0,
     missing: [...new Set(text.split('\u0000').flatMap((o) => missingParts(o, given.deliverable ?? '')))],
   };
+}
+
+/** A discount nobody gave, in text for buyers, becomes a blank to fill in. */
+function withoutMadeUpDiscounts(text: string, given: Given): string {
+  const p = problems(text, given);
+  if (!p.ad) return text;
+  return p.claims
+    .filter((c) => /%.*\b(?:off|discount|savings?)\b/i.test(c))
+    .reduce((t, c) => t.split(c).join(/^get /i.test(c) ? `${c.slice(0, 3)} [your offer]` : '[your offer]'), text);
 }
 
 // An offer in a plan is only an idea: it gets a note, not a second run. An ad
@@ -129,7 +138,8 @@ export async function checkedRun<T extends Answer>(run: (addition: string) => Pr
 
   return {
     ...better,
-    outputs: better.outputs.map((o) => {
+    outputs: better.outputs.map((answer) => {
+      const o = withoutMadeUpDiscounts(answer, given);
       const left = problems(o, given);
       return [
         o,

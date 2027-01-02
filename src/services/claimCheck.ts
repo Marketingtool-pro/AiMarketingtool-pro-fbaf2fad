@@ -40,13 +40,34 @@ export function costAsPrice(answer: string, given: string): string[] {
     .concat(amounts(/[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)\s?(?:a|per|\/)\s?day\b/gi, given));
   const all = amounts(/[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)/g, given);
   return [...new Set(
-    [...answer.replace(/\*\*/g, '').matchAll(/\b(?:starting (?:at|from)|from|just|only|priced at|now)(?: just| only)? ([$€£₹]\s?\d[\d,]*(?:\.\d+)?)(?!\s?(?:a|per|\/)\s?(?:day|sale|click|lead))/gi)]
+    [...answer.replace(/\*\*/g, '').matchAll(/\b(?:starting (?:at|from)|from|just|only|priced at|now)(?: just| only)? ([$€£₹]\s?\d[\d,]*(?:\.\d+)?)(?![\d,.]*\d|\s?(?:a|per|\/)\s?(?:day|sale|click|lead)|\s(?:\w+ ){0,2}(?:to|down|up)\b)/gi)]
       .filter(([, m]) => {
         const n = m.replace(/[^\d.]/g, '').replace(/\.$/, '');
         return costs.includes(n) && all.filter((x) => x === n).length === costs.filter((x) => x === n).length;
       })
       .map(([t]) => `"${t}" (${given.match(/\bcpa\b/i) ? 'an ad cost' : 'ad money'}, not a price)`),
   )];
+}
+
+/** An ad for shoppers that talks about the advertiser's own figures. */
+export function adTalk(answer: string, given: string): string[] {
+  if (/\b(?:agency|marketing|advertising|ppc|seo) (?:service|agency|course|tool|software)s?\b|\bagency\b/i.test(given)) return [];
+  const lines = answer.replace(/\*\*/g, '').split('\n').filter((l) => /^\W*(?:primary text|headline|description)\b[^:]{0,12}:/i.test(l));
+  return lines.filter((l) => /\b(?:roas|cpa|cpc|ctr|ad spend|campaigns?|conversion rate)\b/i.test(l)).map((l) => `"${l.trim().slice(0, 90)}" talks about ad results. Write to the shopper about [your product]`);
+}
+
+/** Another budget than the user's, and years gone by written as if they were now. */
+export function wrongFrame(answer: string, given: string, now = new Date()): string[] {
+  const plain = answer.replace(/\*\*/g, '');
+  const known = new Set((given.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, '')));
+  const budgets = known.size === 0 ? [] : [...plain.matchAll(/\byour (?:total )?[$€£₹]\s?(\d[\d,]*)(?:\.\d+)? (?:\w+ ){0,2}budget\b/gi)]
+    .filter(([, n]) => !known.has(n.replace(/,/g, '')))
+    .map(([t]) => `"${t}", the user gave another amount`);
+  const year = now.getFullYear();
+  const years = [...plain.matchAll(/\b(20[12]\d)\b/g)]
+    .filter(([, y]) => Number(y) < year - 1 && Number(y) >= year - 6 && !given.includes(y))
+    .map(([, y]) => `the year ${y}, it is ${year} now`);
+  return [...new Set([...budgets, ...years])];
 }
 
 /** What the answer states as fact about the world or the user and nobody gave. */

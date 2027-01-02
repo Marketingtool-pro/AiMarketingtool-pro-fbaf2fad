@@ -7,7 +7,7 @@ const MONEY = new RegExp(String.raw`([$€£₹])\s?${NUM}(k\b)?`, 'gi');
 const SPEND = new RegExp(String.raw`\b(?:spend|spent|cost)\b[^\d$€£₹]{0,6}([$€£₹])\s?${NUM}(k\b)?|([$€£₹])\s?${NUM}(k\b)?\s(?:spend|spent)\b`, 'i');
 const CLICKS = new RegExp(String.raw`\b${NUM}\s?(?:link )?clicks?\b`, 'i');
 const RESULTS = new RegExp(String.raw`\b${NUM}\s?(conversions?|sales?|purchases?|orders?|leads?|sign-?ups?|bookings?)\b`, 'i');
-const ABOUT_ADS = /\b(conversions?|display|google|facebook|meta|instagram|tiktok|campaign|ad ?sets?|ads?|keywords?|spend|spent|ctr|cpa|cpc|roas|frequency|clicks?)\b/i;
+const ABOUT_ADS = /\b(leads?|search|pmax|shopping|seo|conversions?|display|google|facebook|meta|instagram|tiktok|campaign|ad ?sets?|ads?|keywords?|spend|spent|ctr|cpa|cpc|roas|frequency|clicks?)\b/i;
 
 interface Row {
   name: string;
@@ -101,6 +101,9 @@ function rates(text: string): string[] {
   ];
 }
 
+/** A period is not something to stop: months are compared, not cut. */
+const isTime = (name: string) => /^(?:this|last|previous)\b|^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|^(?:week|month|q[1-4]|20\d\d)\b|^total$/i.test(name);
+
 /** "CPA $70, target $45" and "mobile CPA $60, desktop CPA $30". */
 function costTargets(text: string): string[] {
   const plain = text.replace(/["“][^"”]*["”]/g, ' ');
@@ -115,7 +118,19 @@ function costTargets(text: string): string[] {
       ? `Cost per result is ${money(cur, now)}, the target is ${money(cur, goal)}: it must fall by ${money(cur, now - goal)}, which is ${Math.round(((now - goal) / now) * 100)}%.`
       : `Cost per result is ${money(cur, now)}, already at or under the target of ${money(cur, goal)}: raise the budget step by step.`);
   }
-  if (cpas.length === 2 && cpas.every((m) => m[1])) {
+  // "A: $50 a day, ROAS 4. B: $50 a day, ROAS 1.2."
+  const marks = text.split(/\n|;|(?<=[a-z0-9%])[.,]\s+(?=[A-Z])(?!ROAS|CPA|CPC|CTR)/).flatMap((line) => {
+    const roas = /\broas (?:of |is )?(\d+(?:\.\d+)?)(?!\s?%)/i.exec(line);
+    const cpa = new RegExp(String.raw`\bcpa (?:of |is )?([$€£₹])\s?${NUM}`, 'i').exec(line);
+    const name = nameOf(line).replace(/\b(?:cpa|roas)\b.*/i, '').trim();
+    if (!name || name === 'Total' || /^(?:want|target|goal)/i.test(name)) return [];
+    if (roas) return [{ name, good: Number(roas[1]), say: `ROAS ${roas[1]}`, kind: 'roas' }];
+    return cpa ? [{ name, good: -value(cpa[2]), say: `${money(cpa[1], value(cpa[2]))} per result`, kind: 'cpa' }] : [];
+  });
+  if (marks.length > 1 && !marks.some((m) => isTime(m.name)) && marks.every((m) => m.kind === marks[0].kind) && new Set(marks.map((m) => m.good)).size > 1) {
+    const order = [...marks].sort((a, b) => b.good - a.good);
+    out.push(`DECISION: from best to worst: ${order.map((m) => `${m.name} (${m.say})`).join(', ')}. Money moves from ${order[order.length - 1].name} to ${order[0].name}. The total stays the same, and nothing else loses money.`);
+  } else if (cpas.length === 2 && cpas.every((m) => m[1])) {
     const [a, b] = [...cpas].sort((x, y) => value(x[3]) - value(y[3]));
     if (value(a[3]) < value(b[3])) out.push(`DECISION: ${a[1]} costs ${money(a[2], value(a[3]))} per result and gets more. ${b[1]} costs ${money(b[2], value(b[3]))}, ${(value(b[3]) / value(a[3])).toFixed(1)} times as much, and gets a lower bid.`);
   }
@@ -156,6 +171,16 @@ function planSums(text: string): string[] {
       out.push(`A sale is worth ${money(cur, worth)}, so each sale leaves ${profit < 0 ? '-' : ''}${money(cur, Math.abs(profit))} after ad costs.`);
     }
   }
+  const total = one(String.raw`^\D{0,20}${M}(?!\s?(?:a|per|\/)\s?day)`, text);
+  const order = one(String.raw`${M} (?:average )?(?:order|sale)\b`, text) ?? one(String.raw`average order (?:value )?${M}`, text);
+  if (!daily && total && cpc && rate && order) {
+    const clicks = total / cpc;
+    const line = (name: string, r: number) => {
+      const n = (clicks * r) / 100;
+      return `${name} at ${Number(r.toFixed(2))}%: ${n.toFixed(1)} orders, revenue ${money(cur, n * order)}, ROAS ${((n * order) / total).toFixed(2)}`;
+    };
+    out.push(`${money(cur, total)} / ${money(cur, cpc)} = ${Math.round(clicks)} clicks. ${line('Low', rate * 0.75)}. ${line('Expected', rate)}. ${line('High', rate * 1.25)}.`);
+  }
   return out;
 }
 
@@ -181,9 +206,7 @@ export function rowFacts(text: string): string[] {
   }
   const wasted = rows.filter((r) => r.results === 0);
   if (wasted.length) lines.push(`Spent without any ${wasted[0].unit}: ${money(wasted[0].cur, wasted.reduce((n, r) => n + r.spend, 0))} (${wasted.map((r) => r.name).join(', ')}).`);
-  // A period is not something to stop: months are compared, not cut.
-  const isTime = (r: Row) => /^(?:this|last|previous)\b|^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|^(?:week|month|q[1-4]|20\d\d)\b|^total$/i.test(r.name);
-  if (rows.length > 1 && paid.length && !rows.some(isTime)) {
+  if (rows.length > 1 && paid.length && !rows.some((r) => isTime(r.name))) {
     const cost = (r: Row) => r.spend / (r.results as number);
     const worst = wasted.length ? wasted.map((r) => r.name).join(' and ') : paid.length > 1 && cost(paid[paid.length - 1]) >= 1.5 * cost(paid[0]) ? paid[paid.length - 1].name : '';
     lines.push(`DECISION: keep ${paid[0].name} and give it more budget.${worst ? ` Stop or rewrite ${worst} first.` : ''}`);

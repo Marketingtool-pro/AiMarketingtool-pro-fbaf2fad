@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { costAsPrice, inventedFacts, unbackedClaims } from './claimCheck';
+import { costAsPrice, inventedFacts, unbackedClaims, wrongFrame, adTalk } from './claimCheck';
 
 test('finds offers and proof the user never gave, from real answers', () => {
   expect(unbackedClaims('Up to 50% OFF on all gym wear!', 'Flash sale on gym wear, 24 hours')).toEqual(['Up to 50% OFF']);
@@ -44,5 +44,19 @@ test('an ad cost must not turn into a price, from a real answer', () => {
   const given = '"Shoes on sale. Buy now." CTR 0.9%, CPA $93.';
   expect(costAsPrice('Stylish shoes, starting at just $93!', given)).toHaveLength(1);
   expect(costAsPrice('Bring the CPA down from $93 to $75.', 'Shoes, $93. CPA $93.')).toEqual([]);
+  expect(costAsPrice('Lower it from $93 to $75.', 'CPA $93')).toEqual([]);
   expect(costAsPrice('Shoes from just $79.', 'Shoes $79, CPA $20')).toEqual([]);
+});
+
+test('another budget and a past year are found, from real answers', () => {
+  const now = new Date('2027-01-02');
+  expect(wrongFrame('To allocate your $20,000 marketing budget in 2027', '$5,000 a month', now)).toEqual(['"your $20,000 marketing budget", the user gave another amount']);
+  expect(wrongFrame('digital marketing trends 2023', 'digital marketing', now)).toEqual(['the year 2023, it is 2027 now']);
+  expect(wrongFrame('Your $5,000 budget. Since 2022.', 'since 2022, $5,000', now)).toEqual([]);
+});
+
+test('an ad must not show the shopper campaign figures', () => {
+  expect(adTalk('**Primary text:** Increase your profits with the best ROAS at 4.\n**Headline:** Warm socks', 'Set 1: ROAS 4')).toHaveLength(1);
+  expect(adTalk('| Campaign | ROAS |\nRaise the campaign budget.', 'Set 1: ROAS 4')).toEqual([]);
+  expect(adTalk('**Headline:** Lower your CPA', 'We are a PPC agency')).toEqual([]);
 });
