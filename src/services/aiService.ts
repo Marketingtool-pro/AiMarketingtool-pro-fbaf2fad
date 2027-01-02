@@ -5,6 +5,7 @@
 import { functions, account } from './appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
 import { checkedRun } from './answerCheck';
+import { resultsTable, rowFacts } from './rowFacts';
 import { guideFor } from '../data/toolGuides';
 import { buildToolPrompt, type PromptField } from './toolPrompt';
 import { extractToolOutputs, withTimeout, TimeoutError } from './aiResponse';
@@ -180,8 +181,14 @@ async function runTool(request: AIGenerationRequest, addition = ''): Promise<AIG
 
 /** One tool run, with the answer checked before anyone sees it. */
 export async function generateAIContent(request: AIGenerationRequest): Promise<AIGenerationResponse> {
-  const text = [request.business ?? '', ...Object.values(request.inputs ?? {}).map(String)].join('\n');
-  return checkedRun((addition) => runTool(request, addition), { text, isCopy: (request.outputCount ?? 1) > 1 || !!request.isCopy, deliverable: request.deliverable });
+  const typed = Object.values(request.inputs ?? {}).map(String);
+  const text = [request.business ?? '', ...typed, ...typed.flatMap(rowFacts)].join('\n');
+  const isCopy = (request.outputCount ?? 1) > 1 || !!request.isCopy;
+  const answer = await checkedRun((addition) => runTool(request, addition), { text, isCopy, deliverable: request.deliverable });
+  const table = isCopy ? '' : typed.map(resultsTable).filter(Boolean).join('\n\n');
+  return answer.success && table && answer.outputs.length
+    ? { ...answer, outputs: [`${table}\n\n${answer.outputs[0]}`, ...answer.outputs.slice(1)] }
+    : answer;
 }
 
 // Check if AI service is available

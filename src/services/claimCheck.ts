@@ -33,6 +33,22 @@ const FAKES: RegExp[] = [
   /["“][^"”\n]{25,}["”][ \t]*(?:-|–|—)[ \t]*(?!\[)(?:A |An )?[A-Z][a-z]+(?: [A-Z][a-z]+)?/g,
 ];
 
+/** "CPA $93" is what a sale cost in ads. "Shoes from just $93" turns it into a price. */
+export function costAsPrice(answer: string, given: string): string[] {
+  const amounts = (re: RegExp, s: string) => [...s.matchAll(re)].map((m) => m[1].replace(/,/g, ''));
+  const costs = amounts(/\b(?:cpa|cpc|cpm|spend|spent|budget)\b[^\d\n]{0,8}[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)/gi, given)
+    .concat(amounts(/[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)\s?(?:a|per|\/)\s?day\b/gi, given));
+  const all = amounts(/[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)/g, given);
+  return [...new Set(
+    [...answer.replace(/\*\*/g, '').matchAll(/\b(?:starting (?:at|from)|from|just|only|priced at|now)(?: just| only)? ([$€£₹]\s?\d[\d,]*(?:\.\d+)?)(?!\s?(?:a|per|\/)\s?(?:day|sale|click|lead))/gi)]
+      .filter(([, m]) => {
+        const n = m.replace(/[^\d.]/g, '').replace(/\.$/, '');
+        return costs.includes(n) && all.filter((x) => x === n).length === costs.filter((x) => x === n).length;
+      })
+      .map(([t]) => `"${t}" (${given.match(/\bcpa\b/i) ? 'an ad cost' : 'ad money'}, not a price)`),
+  )];
+}
+
 /** What the answer states as fact about the world or the user and nobody gave. */
 export function inventedFacts(answer: string, given: string): string[] {
   const source = given.toLowerCase().replace(/\s+/g, ' ');

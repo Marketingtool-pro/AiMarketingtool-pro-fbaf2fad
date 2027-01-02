@@ -27,6 +27,7 @@ import MarkdownText from '../../components/MarkdownText';
 import { useAuthStore } from '../../store/authStore';
 import { businessFrom } from '../../utils/businessProfile';
 import { businessText } from '../../utils/businessText';
+import { chatsFrom, withChat, type SavedChat } from '../../utils/chatHistory';
 import { ExecutionMethod } from 'react-native-appwrite';
 import { getToolIcon } from '../../constants/toolIcons';
 import { useToolsStore } from '../../store/toolsStore';
@@ -178,6 +179,8 @@ const ChatScreen = () => {
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [activeTab, setActiveTab] = useState<ChatTab>('chat');
+  const savedChats = chatsFrom(useAuthStore(s => s.user?.prefs));
+  const chatId = useRef<string | null>(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [typingAnim] = useState(() => new Animated.Value(0));
   const [pulseAnim] = useState(() => new Animated.Value(1));
@@ -330,6 +333,7 @@ const ChatScreen = () => {
 
       const assistantMessage = createMessage('assistant', response);
       setMessages(prev => [...prev, assistantMessage]);
+      keepChat([...history, userMessage, assistantMessage]);
       setConsecutiveErrors(0);
       lastFailedMessage.current = null;
     } catch (error) {
@@ -400,8 +404,34 @@ const ChatScreen = () => {
     handleSend(prompt);
   };
 
+  // A chat that could not be saved must not disturb the chat itself.
+  const saveChats = (change: (chats: SavedChat[]) => SavedChat[]) => {
+    const { user, savePrefs } = useAuthStore.getState();
+    if (!user) return;
+    savePrefs({ chats: change(chatsFrom(user.prefs)) }).catch((e: unknown) => {
+      if (__DEV__) console.log('[Chat] history not saved:', (e as Error)?.message);
+    });
+  };
+
+  const keepChat = (all: Message[]) => {
+    chatId.current ??= all[0].id;
+    const id = chatId.current;
+    saveChats(chats => withChat(chats, id, all.filter(m => !m.isError)));
+  };
+
+  const openChat = (chat: SavedChat) => {
+    chatId.current = chat.id;
+    setMessages(chat.messages.map(m => createMessage(m.role, m.content, { timestamp: new Date(chat.at) })));
+    setActiveTab('chat');
+    scrollToBottom();
+  };
+
+  // The bin deletes this chat, from the history too.
   const clearChat = () => {
+    const id = chatId.current;
+    chatId.current = null;
     setMessages([]);
+    if (id) saveChats(chats => chats.filter(c => c.id !== id));
   };
 
   const renderMessage = (message: Message) => {
@@ -634,14 +664,28 @@ const ChatScreen = () => {
 
               {activeTab === 'history' && (
                 <View style={styles.historyTabContent}>
-                  {messages.length === 0 ? (
+                  {savedChats.length === 0 ? (
                     <View style={styles.emptyHistory}>
                       <Feather name="clock" size={48} color={Colors.textTertiary} />
                       <Text style={styles.emptyHistoryText}>No chat history yet</Text>
                       <Text style={styles.emptyHistorySubtext}>Start a conversation to see your history here</Text>
                     </View>
                   ) : (
-                    <Text style={styles.emptyHistorySubtext}>Previous conversations will appear here</Text>
+                    savedChats.map(chat => (
+                      <TouchableOpacity
+                        key={chat.id}
+                        style={styles.toolListCard}
+                        onPress={() => openChat(chat)}
+                        activeOpacity={0.7}
+                        accessibilityRole="button"
+                      >
+                        <View style={styles.toolListInfo}>
+                          <Text style={styles.toolListName} numberOfLines={1}>{chat.title}</Text>
+                          <Text style={styles.toolListDesc} numberOfLines={1}>{new Date(chat.at).toLocaleString()}</Text>
+                        </View>
+                        <Feather name="chevron-right" size={18} color={Colors.textTertiary} />
+                      </TouchableOpacity>
+                    ))
                   )}
                 </View>
               )}
