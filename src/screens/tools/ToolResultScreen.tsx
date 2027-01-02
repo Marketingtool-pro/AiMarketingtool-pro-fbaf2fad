@@ -26,15 +26,17 @@ import { askForReview } from '../../services/askForReview';
 import { track } from '../../services/funnel';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
-// Rich rendering of AI output (headings/bold/lists/tables) instead of raw
-// markdown text — owner requirement: results must look like the web app.
-import MarkdownText from '../../components/MarkdownText';
 // Shared tool-output pieces from the tool-UI blueprint (same set as the web app).
 import OutputToolbar from '../../components/tool-output/OutputToolbar';
 import EmptyState from '../../components/tool-output/EmptyState';
 import ResultPicture from '../../components/tool-output/ResultPicture';
 import AdPreview from '../../components/tool-output/AdPreview';
+import PictureMaker from '../../components/tool-output/PictureMaker';
+import PostPreview from '../../components/tool-output/PostPreview';
+import ResultSections from '../../components/tool-output/ResultSections';
 import { adParts } from '../../utils/adParts';
+import { wordsFor } from '../../utils/adPicture';
+import { layoutFor, postParts } from '../../utils/resultLayout';
 import { businessFrom } from '../../utils/businessProfile';
 
 
@@ -237,7 +239,7 @@ const ToolResultScreen = () => {
                 resizeMode="contain"
               />
             </View>
-            <View>
+            <View style={{ flex: 1 }}>
               <Text style={styles.toolName}>{tool.name}</Text>
               <Text style={styles.outputCount}>{outputs.length === 1 ? 'Your result' : `${outputs.length} versions`}</Text>
             </View>
@@ -287,6 +289,7 @@ const ToolResultScreen = () => {
         )}
         {outputs.map((output) => {
           const ad = adParts(output.content);
+          const post = ad ? null : postParts(output.content);
           return (
           <View
             key={output.id}
@@ -299,6 +302,8 @@ const ToolResultScreen = () => {
                 Rendered as formatted rich text (MarkdownText), not raw markdown source. */}
             {ad ? (
               <AdPreview ad={ad} business={business.name} link={business.link} picture={pictures[output.id]} onCopied={resultKept} />
+            ) : post ? (
+              <PostPreview post={post} business={business.name} picture={pictures[output.id]} onCopied={resultKept} />
             ) : isLargeOutput && !showFullContent ? (
               <>
                 {/* MOBILE_TOOLS_POLICY.md: "Clearly state when a preview is
@@ -313,7 +318,7 @@ const ToolResultScreen = () => {
                     Tool completed. Showing a preview for readability — tap below for the full result.
                   </Text>
                 </View>
-                <MarkdownText content={output.content} maxChars={1200} />
+                <ResultSections text={output.content} layout={layoutFor(tool?.category, output.content)} maxChars={1200} onCopied={resultKept} />
                 <TouchableOpacity
                   style={styles.showMoreBtn}
                   onPress={() => setShowFullContent(true)}
@@ -323,14 +328,24 @@ const ToolResultScreen = () => {
                 </TouchableOpacity>
               </>
             ) : (
-              <MarkdownText content={output.content} />
+              <ResultSections text={output.content} layout={layoutFor(tool?.category, output.content)} onCopied={resultKept} />
+            )}
+
+            {(ad || post || tool?.picture || layoutFor(tool?.category, output.content) === 'shop') && (
+              <PictureMaker
+                words={wordsFor(output.content, ad, post)}
+                business={business.name}
+                given={pictures[output.id]}
+                onPhoto={(uri) => setPictures((p) => ({ ...p, [output.id]: uri }))}
+                onMade={resultKept}
+              />
             )}
 
             {tool?.picture && !fromHistory && (
               <ResultPicture
                 toolSlug={tool.slug}
                 text={output.content}
-                onPicture={ad ? (image) => setPictures((p) => ({ ...p, [output.id]: image })) : undefined}
+                onPicture={(image) => setPictures((p) => ({ ...p, [output.id]: image }))}
               />
             )}
 

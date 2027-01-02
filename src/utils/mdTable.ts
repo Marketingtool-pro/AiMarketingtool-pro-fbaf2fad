@@ -9,6 +9,11 @@ export interface MdTable {
 
 const ROW = /^\s*\|.*\|?\s*$/;
 const RULE = /^\s*\|?[\s:|-]*-{2,}[\s:|-]*\|?\s*$/;
+/** The rule line of a table written without outer bars: "--|--|--". */
+const BARE_RULE = /^\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+$/;
+
+/** True for a line that shows the text has a table in it. */
+export const isTableLine = (line: string) => /^\s*\|.*\|/.test(line) || BARE_RULE.test(line);
 
 const cells = (line: string) =>
   line.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, '|').replace(/<br\s*\/?>/gi, '\n').trim());
@@ -27,8 +32,10 @@ export function looseRow(line: string): string | null {
  * of two or more | lines is a table, and the |--|--| lines are dropped.
  */
 export function readTable(lines: string[], start: number): MdTable | null {
+  // "Area | Grade" over "--|--" is a table too, without the outer bars.
+  const bare = /[^|]\|/.test(lines[start]) && BARE_RULE.test(lines[start + 1] ?? '');
   let end = start;
-  while (end < lines.length && ROW.test(lines[end])) end++;
+  while (end < lines.length && (bare ? lines[end].includes('|') : ROW.test(lines[end]))) end++;
   const block = lines.slice(start, end);
   const [first, ...rest] = block.filter((l) => !RULE.test(l) && cells(l).some(Boolean));
   if (!first || block.length < 2) return null;
