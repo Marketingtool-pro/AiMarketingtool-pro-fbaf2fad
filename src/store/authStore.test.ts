@@ -22,11 +22,15 @@ class Client {
 class Account {
   get = async () => { if (offline) throw new Error('Network request failed'); if (!currentUser) throw Object.assign(new Error('guest'), { code: 401 }); return currentUser; };
   deleteSession = call('deleteSession');
+  getPrefs = async () => currentUser.prefs;
+  updatePrefs = async ({ prefs }: any) => { currentUser = { ...currentUser, prefs }; return currentUser; };
   createMfaChallenge = call('createMfaChallenge', { $id: 'c1' });
   updateMfaChallenge = call('updateMfaChallenge');
   updateMfaAuthenticator = call('updateMfaAuthenticator');
 }
 class Databases {
+  updateDocument = async (_d: string, _c: string, _i: string, data: any) => ({ $id: 'd', userId: currentUser?.$id, subscription: 'free', ...data });
+
   listDocuments = async () => ({ total: 1, documents: [{ $id: 'd', userId: currentUser?.$id, subscription: 'free', generationsUsed: 0, generationsLimit: 3 }] });
 }
 const noop = new Proxy(function () {}, { get: () => () => noop, apply: () => noop }) as any;
@@ -94,5 +98,17 @@ describe('auth store', () => {
     expect(state().isLoading).toBe(true);
     expect(state().hasCheckedAuth).toBe(true);
     await pending;
+  });
+
+  test('a run is counted in Appwrite with its free day, and bought credits stay', async () => {
+    await signInAs('a');
+    await state().grantCredits(100);
+    await state().incrementGenerationsUsed();
+    expect(state().profile?.generationsUsed).toBe(1);
+    expect(state().profile?.credits).toBe(100);
+    expect(currentUser.prefs.usage.period).toBe('free-1');
+    await state().savePrefs({ business: { name: 'Shop' } });
+    expect(currentUser.prefs.usage.period).toBe('free-1');
+    expect((state().user?.prefs as any).business.name).toBe('Shop');
   });
 });

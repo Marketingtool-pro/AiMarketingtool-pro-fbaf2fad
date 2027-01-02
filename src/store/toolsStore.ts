@@ -5,7 +5,7 @@ import { generateAIContent } from '../services/aiService';
 import { ToolIconImagesKeys, setToolIconOverride, getToolIcon as _getToolIcon } from '../constants/toolIcons';
 import { useAuthStore } from './authStore';
 import { effectiveTier } from '../services/billingService';
-import { loadBusiness } from '../utils/businessProfile';
+import { businessFrom } from '../utils/businessProfile';
 import { businessText } from '../utils/businessText';
 
 export interface Tool {
@@ -429,7 +429,7 @@ export const useToolsStore = create<ToolsState>((set, get) => ({
         toolCategory: tool.category,
         deliverable: tool.deliverable,
         fields: tool.inputs,
-        business: businessText(await loadBusiness(useAuthStore.getState().user?.$id)),
+        business: businessText(businessFrom(useAuthStore.getState().user?.prefs)),
         inputs,
         tone: inputs.tone,
         language: inputs.language,

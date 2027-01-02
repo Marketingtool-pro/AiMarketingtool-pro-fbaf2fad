@@ -21,6 +21,7 @@ import { yearlySavingPercent, type StorePrice } from '../../services/storePrices
 import { functions } from '../../services/appwrite';
 import { openWebPage } from '../../utils/openWebPage';
 import { ExecutionMethod } from 'react-native-appwrite';
+import { track } from '../../services/funnel';
 
 interface Plan {
   id: string;
@@ -53,8 +54,10 @@ const SubscriptionScreen = () => {
     billingService.getStorePrices()
       .then(prices => { if (active) setStorePrices(prices); })
       .catch(err => console.warn('[Billing] Store prices unavailable:', err));
+    track('plans_opened');
     billingService.startListeners({
       onSuccess: async (productId: string, entitlement?: Entitlement | null) => {
+        track('purchase_done', { product: productId });
         setIsLoading(false);
         const kind = pendingKindRef.current;
         pendingKindRef.current = null;
@@ -88,6 +91,7 @@ const SubscriptionScreen = () => {
       onError: (message: string) => {
         setIsLoading(false);
         pendingKindRef.current = null;
+        track('purchase_failed', { cancelled: message === PURCHASE_CANCELLED ? 1 : 0 });
         if (message === PURCHASE_CANCELLED) return; // user cancelled — no alert
         Alert.alert('Purchase Failed', message || 'Could not complete the purchase. Please try again.');
       },
@@ -99,60 +103,55 @@ const SubscriptionScreen = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Plans match marketingtool.pro/pricing/ exactly
+  // List only what this app does today. Prices match marketingtool.pro/pricing/.
   const plans: Plan[] = [
     {
       id: 'free',
-      name: 'Free Trial',
+      name: 'Free',
       monthlyPrice: 0, yearlyPrice: 0, yearlyTotal: 0,
-      description: '7-day trial, 3 generations/day',
+      description: 'Free for 7 days, 3 generations a day',
       features: [
-        { text: '7-day full access trial', included: true },
-        { text: '3 generations per day', included: true },
-        { text: 'Explore all 7 platforms', included: true },
-        { text: 'Simulation mode enabled', included: true },
-        { text: 'Priority support', included: false },
-        { text: 'Real account connect', included: false },
+        { text: 'Every tool is open', included: true },
+        { text: '3 generations a day for 7 days', included: true },
+        { text: 'Your week starts with your first result', included: true },
+        { text: 'No card needed', included: true },
       ],
     },
     {
       id: 'starter',
       name: 'Starter',
       monthlyPrice: 29, yearlyPrice: 17, yearlyTotal: 199,
-      description: 'For solo marketers getting started',
+      description: 'For one business',
       features: [
-        { text: '200 generations/month', included: true },
-        { text: 'Manual execution', included: true },
-        { text: 'Standard reports', included: true },
-        { text: 'Real account connect', included: true },
-        { text: 'All 7 platforms included', included: true },
+        { text: '200 generations every month', included: true },
+        { text: 'Every tool is open', included: true },
+        { text: 'Pictures for your ads and posts', included: true },
+        { text: 'Results fit your business details', included: true },
       ],
     },
     {
       id: 'pro',
       name: 'Pro',
       monthlyPrice: 59, yearlyPrice: 42, yearlyTotal: 499,
-      description: 'Connect Real Google & Meta Ads Data',
+      description: 'For weekly campaigns',
       popular: true,
       features: [
-        { text: '500 generations/month', included: true },
-        { text: 'Real Google/Meta Connection', included: true },
-        { text: 'Performance Forecasting', included: true },
-        { text: 'Advanced Automation', included: true },
-        { text: 'Priority support', included: true },
+        { text: '500 generations every month', included: true },
+        { text: 'Every tool is open', included: true },
+        { text: 'Pictures for your ads and posts', included: true },
+        { text: 'Results fit your business details', included: true },
       ],
     },
     {
       id: 'growth',
       name: 'Growth',
       monthlyPrice: 99, yearlyPrice: 83, yearlyTotal: 999,
-      description: 'For agencies & large advertisers',
+      description: 'For agencies and large advertisers',
       features: [
-        { text: '1,500+ generations/month', included: true },
-        { text: 'Auto-apply rules (full automation)', included: true },
-        { text: 'Predictive scaling AI', included: true },
-        { text: 'Executive dashboards', included: true },
-        { text: '24/7 Priority Support', included: true },
+        { text: '1,500 generations every month', included: true },
+        { text: 'Every tool is open', included: true },
+        { text: 'Pictures for your ads and posts', included: true },
+        { text: 'Results fit your business details', included: true },
       ],
     },
     {
@@ -219,6 +218,7 @@ const SubscriptionScreen = () => {
 
     setIsLoading(true);
     pendingKindRef.current = 'consumable';
+    track('purchase_started', { product: sku });
     try {
       const result = await billingService.requestPurchase(sku, userId!);
       if (result.pending) return; // outcome arrives via listener (onSuccess/onError)
@@ -241,7 +241,7 @@ const SubscriptionScreen = () => {
     }
 
     if (selectedPlan === 'free') {
-      Alert.alert('Free Trial Active', 'You have 7 days, 3 generations/day in simulation mode.');
+      Alert.alert('Free plan', 'You get 3 generations a day for 7 days, starting with your first result.');
       navigation.goBack();
       return;
     }
@@ -261,6 +261,7 @@ const SubscriptionScreen = () => {
         }
         const sku = billingPeriod === 'monthly' ? skuInfo.monthly : skuInfo.yearly;
         pendingKindRef.current = 'subscription';
+        track('purchase_started', { product: sku });
         const result = await billingService.requestPurchase(sku, userId!);
         if (result.pending) return; // outcome arrives via listener (onSuccess/onError)
         pendingKindRef.current = null;
@@ -360,7 +361,7 @@ const SubscriptionScreen = () => {
               <View style={styles.heroLeft}>
                 <View style={styles.trialBadge}>
                   <Feather name="zap" size={12} color="#F59E0B" />
-                  <Text style={styles.trialBadgeText}>7-Day Free Trial Available</Text>
+                  <Text style={styles.trialBadgeText}>Free for 7 days</Text>
                 </View>
                 <Text style={styles.heroTitle}>Scale Your Marketing with AI</Text>
                 <Text style={styles.heroSub}>Generate ad copy, SEO content, emails & campaigns on demand.</Text>
@@ -379,13 +380,13 @@ const SubscriptionScreen = () => {
         {/* Trust Stats Bar — only verifiable facts */}
         <View style={styles.trustStatsBar}>
           <View style={styles.trustStat}>
-            <Text style={styles.trustStatValue}>130+</Text>
-            <Text style={styles.trustStatLabel}>AI Tools</Text>
+            <Text style={styles.trustStatValue}>All tools</Text>
+            <Text style={styles.trustStatLabel}>On every plan</Text>
           </View>
           <View style={styles.trustDivider} />
           <View style={styles.trustStat}>
-            <Text style={styles.trustStatValue}>7-Day</Text>
-            <Text style={styles.trustStatLabel}>Free Trial</Text>
+            <Text style={styles.trustStatValue}>7 days</Text>
+            <Text style={styles.trustStatLabel}>Free</Text>
           </View>
           <View style={styles.trustDivider} />
           <View style={styles.trustStat}>

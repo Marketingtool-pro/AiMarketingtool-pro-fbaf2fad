@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -16,7 +16,7 @@ import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { importPage } from '../../services/pageImport';
 import { useAuthStore } from '../../store/authStore';
-import { BusinessProfile, EMPTY_BUSINESS, loadBusiness, saveBusiness } from '../../utils/businessProfile';
+import { BusinessProfile, MAX_FIELD_LENGTH, businessFrom } from '../../utils/businessProfile';
 import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 
 type TextField = Exclude<keyof BusinessProfile, 'enabled' | 'link'>;
@@ -30,15 +30,9 @@ const FIELDS: { key: TextField; label: string; placeholder: string; lines: numbe
 
 const BusinessProfileScreen = () => {
   const navigation = useNavigation();
-  const { user } = useAuthStore();
-  const [form, setForm] = useState<BusinessProfile>(EMPTY_BUSINESS);
+  const { user, savePrefs } = useAuthStore();
+  const [form, setForm] = useState<BusinessProfile>(() => businessFrom(user?.prefs));
   const [reading, setReading] = useState(false);
-
-  useEffect(() => {
-    let open = true;
-    loadBusiness(user?.$id).then((b) => { if (open) setForm(b); });
-    return () => { open = false; };
-  }, [user?.$id]);
 
   const set = (change: Partial<BusinessProfile>) => setForm((f) => ({ ...f, ...change }));
 
@@ -47,7 +41,7 @@ const BusinessProfileScreen = () => {
     try {
       const page = await importPage(form.link);
       const sells = [page.about, page.price && `Price: ${page.price}`].filter(Boolean).join('\n');
-      setForm((f) => ({ ...f, name: page.name || f.name, sells: sells || f.sells }));
+      setForm((f) => ({ ...f, name: page.name || f.name, sells: sells.slice(0, MAX_FIELD_LENGTH) || f.sells }));
     } catch (e: any) {
       Alert.alert('Could not read the page', e?.message || 'You can type the details instead.');
     } finally {
@@ -62,7 +56,7 @@ const BusinessProfileScreen = () => {
       return;
     }
     try {
-      await saveBusiness(user.$id, form);
+      await savePrefs({ business: form });
       navigation.goBack();
     } catch {
       Alert.alert('Could not save', 'Please try again.');
@@ -108,6 +102,7 @@ const BusinessProfileScreen = () => {
                 style={[styles.input, f.lines > 1 && { minHeight: 28 * f.lines + 20, textAlignVertical: 'top' }]}
                 value={form[f.key]}
                 onChangeText={(text) => set({ [f.key]: text })}
+                maxLength={MAX_FIELD_LENGTH}
                 placeholder={f.placeholder}
                 placeholderTextColor={Colors.textTertiary}
                 multiline={f.lines > 1}

@@ -19,6 +19,7 @@ import { AuthStackParamList } from '../../navigation/AppNavigator';
 import { useAuthStore } from '../../store/authStore';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import AnimatedBackground from '../../components/common/AnimatedBackground';
+import { track } from '../../services/funnel';
 
 type NavigationProp = NativeStackNavigationProp<AuthStackParamList>;
 
@@ -64,6 +65,7 @@ const RegisterScreen = () => {
 
     try {
       await register(email, password, name);
+      track('account_created');
     } catch (err: any) {
       Alert.alert('Registration Failed', err.message || 'Please try again');
     }
@@ -88,7 +90,7 @@ const RegisterScreen = () => {
           {/* Header */}
           <View style={styles.header}>
             <Text style={styles.title}>Create Account</Text>
-            <Text style={styles.subtitle}>Start your 7-day free trial</Text>
+            <Text style={styles.subtitle}>Every tool free for 7 days</Text>
           </View>
 
           {/* Form */}
@@ -186,7 +188,7 @@ const RegisterScreen = () => {
               </View>
               <View style={styles.featureItem}>
                 <Feather name="check-circle" size={16} color={Colors.success} />
-                <Text style={styles.featureText}>7-Day Free Trial</Text>
+                <Text style={styles.featureText}>Free for 7 days</Text>
               </View>
               <View style={styles.featureItem}>
                 <Feather name="check-circle" size={16} color={Colors.success} />

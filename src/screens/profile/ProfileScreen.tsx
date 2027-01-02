@@ -24,7 +24,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useAuthStore } from '../../store/authStore';
 import { openWebPage } from '../../utils/openWebPage';
-import { generationsLimitForTier } from '../../services/billingService';
+import { useUsage } from '../../store/useUsage';
+import { leftLabel } from '../../utils/usage';
 import { Colors, Spacing, BorderRadius } from '../../constants/theme';
 import { APP_VERSION } from '../../constants/version';
 
@@ -63,6 +64,7 @@ const StatItem = ({ label, value, iconName }: { label: string; value: string | n
 const ProfileScreen = () => {
   const navigation = useNavigation<NavigationProp>();
   const { user, profile, logout, localSubscriptionOverride } = useAuthStore();
+  const usage = useUsage();
   // Display name source-of-truth is the profile document (user.name isn't
   // updated for phone-OTP sessions). Ignore phone-number-looking values.
   const rawName = (profile?.name || user?.name || '').trim();
@@ -233,16 +235,7 @@ const ProfileScreen = () => {
 
             {/* Stats Section */}
             <View style={styles.statsRow}>
-              {(() => {
-                const lim = generationsLimitForTier(profile?.subscription, localSubscriptionOverride) + (profile?.credits ?? 0);
-                return (
-                  <StatItem
-                    label="Generations"
-                    value={`${profile?.generationsUsed || 0}/${lim >= 999999 ? '∞' : lim}`}
-                    iconName="zap"
-                  />
-                );
-              })()}
+              <StatItem label="Generations left" value={leftLabel(usage)} iconName="zap" />
               <StatItem label="Saved" value={profile?.savedCount || 0} iconName="bookmark" />
               <StatItem label="Tools Used" value={profile?.toolsUsed || 0} iconName="grid" />
             </View>

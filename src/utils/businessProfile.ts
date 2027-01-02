@@ -1,7 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-// "My business": filled in once, used by every tool. Kept on this phone, per
-// account, so a second person signing in on the same phone never sees it.
+// "My business": filled in once, used by every tool. Kept in the Appwrite
+// account preferences, so it follows the account to any phone.
 export interface BusinessProfile {
   name: string;
   sells: string;
@@ -12,30 +10,20 @@ export interface BusinessProfile {
   enabled: boolean;
 }
 
-export const EMPTY_BUSINESS: BusinessProfile = { name: '', sells: '', customers: '', offer: '', link: '', enabled: true };
+// Appwrite allows 64 KB of preferences per account.
+export const MAX_FIELD_LENGTH = 2000;
 
-const key = (userId: string) => `business_profile_v1:${userId}`;
-
-export async function loadBusiness(userId?: string): Promise<BusinessProfile> {
-  if (!userId) return EMPTY_BUSINESS;
-  try {
-    const saved = JSON.parse((await AsyncStorage.getItem(key(userId))) || '{}');
-    const text = (v: unknown) => (typeof v === 'string' ? v : '');
-    return {
-      name: text(saved.name),
-      sells: text(saved.sells),
-      customers: text(saved.customers),
-      offer: text(saved.offer),
-      link: text(saved.link),
-      enabled: saved.enabled !== false,
-    };
-  } catch {
-    return EMPTY_BUSINESS;
-  }
-}
-
-export async function saveBusiness(userId: string, profile: BusinessProfile): Promise<void> {
-  await AsyncStorage.setItem(key(userId), JSON.stringify(profile));
+export function businessFrom(prefs: unknown): BusinessProfile {
+  const saved = (prefs as { business?: Partial<BusinessProfile> } | null | undefined)?.business ?? {};
+  const text = (v: unknown) => (typeof v === 'string' ? v : '');
+  return {
+    name: text(saved.name),
+    sells: text(saved.sells),
+    customers: text(saved.customers),
+    offer: text(saved.offer),
+    link: text(saved.link),
+    enabled: saved.enabled !== false,
+  };
 }
 
 export const hasBusiness = (b: BusinessProfile): boolean => !!(b.name.trim() || b.sells.trim());

@@ -2,30 +2,30 @@ import React, { useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { generationsLimitForTier } from '../../services/billingService';
 import { GeneratedImage, imageService } from '../../services/imageService';
 import { picturePrompt } from '../../services/toolPrompt';
 import { useAuthStore } from '../../store/authStore';
+import { useUsage } from '../../store/useUsage';
 import { businessText } from '../../utils/businessText';
-import { loadBusiness } from '../../utils/businessProfile';
+import { businessFrom } from '../../utils/businessProfile';
 import { BorderRadius, Colors, Spacing } from '../../constants/theme';
 
 /** Makes a picture to go with an ad or post. One picture uses one generation. */
 const ResultPicture = ({ toolSlug, text }: { toolSlug: string; text: string }) => {
-  const { user, profile, localSubscriptionOverride, incrementGenerationsUsed } = useAuthStore();
+  const { user, incrementGenerationsUsed } = useAuthStore();
+  const usage = useUsage();
   const [picture, setPicture] = useState<GeneratedImage | null>(null);
   const [busy, setBusy] = useState(false);
 
   const create = async () => {
-    const limit = generationsLimitForTier(profile?.subscription, localSubscriptionOverride) + (profile?.credits ?? 0);
-    if (limit < 999999 && (profile?.generationsUsed ?? 0) >= limit) {
-      Alert.alert('Generation limit reached', 'You have used all generations on your plan.');
+    if (!usage.unlimited && usage.left === 0) {
+      Alert.alert('No generations left', 'Open My Plan to see when you get more, or to add some now.');
       return;
     }
     setBusy(true);
     try {
       const made = await imageService.generateImage({
-        prompt: picturePrompt(text, businessText(await loadBusiness(user?.$id))),
+        prompt: picturePrompt(text, businessText(businessFrom(user?.prefs))),
         toolSlug,
         platform: /story/.test(toolSlug) ? 'instagram-story' : 'instagram-post',
       });

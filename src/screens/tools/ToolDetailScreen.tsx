@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -16,13 +16,16 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { Feather } from '@expo/vector-icons';
-import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useToolsStore, Tool, ToolInput } from '../../store/toolsStore';
 import { useAuthStore } from '../../store/authStore';
-import { effectiveTier, generationsLimitForTier } from '../../services/billingService';
-import { EMPTY_BUSINESS, hasBusiness, loadBusiness } from '../../utils/businessProfile';
+import { effectiveTier } from '../../services/billingService';
+import { track } from '../../services/funnel';
+import { useUsage } from '../../store/useUsage';
+import { leftLabel, limitMessage } from '../../utils/usage';
+import { businessFrom, hasBusiness } from '../../utils/businessProfile';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
 
@@ -61,7 +64,8 @@ const ToolDetailScreen = () => {
   const [selectedLanguage, setSelectedLanguage] = useState('English');
   const [outputCount, setOutputCount] = useState(1);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [business, setBusiness] = useState(EMPTY_BUSINESS);
+  const business = businessFrom(user?.prefs);
+  const usage = useUsage();
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const tones = ['Professional', 'Casual', 'Friendly', 'Persuasive', 'Formal', 'Creative'];
@@ -95,15 +99,6 @@ const ToolDetailScreen = () => {
     }
   }, [toolSlug, tools, prefillInputs]);
 
-  // Read again on return from the My business screen.
-  useFocusEffect(
-    useCallback(() => {
-      let open = true;
-      loadBusiness(user?.$id).then((b) => { if (open) setBusiness(b); });
-      return () => { open = false; };
-    }, [user?.$id]),
-  );
-
   const handleInputChange = (name: string, value: string) => {
     setInputValues(prev => ({ ...prev, [name]: value }));
   };
@@ -126,21 +121,11 @@ const ToolDetailScreen = () => {
     // access — tiers only restrict generation CAPACITY, not which tools open.
     // So there is no per-tool Pro lock; the generation quota below is the gate.
 
-    // QUOTA: gate on real usage fields (generationsUsed/generationsLimit) that
-    // authStore actually populates. The old check used profile.credits, which is
-    // never set, so it evaluated to 0<=0 and blocked EVERY free generation.
-    // Plan-based credit gate: every plan opens every tool, but each plan has a
-    // monthly generation quota (Free trial, Starter 200, Pro 500, Growth 1,500).
-    // Enforce for every finite tier; a limit of 9999+ means unlimited
-    // (Agency / App Store reviewer account).
-    const genLimit = generationsLimitForTier(profile?.subscription, localSubscriptionOverride) + (profile?.credits ?? 0);
-    const genUsed = profile?.generationsUsed ?? 0;
-    if (genLimit < 999999 && genUsed >= genLimit) {
+    if (!usage.unlimited && usage.left === 0) {
+      track('limit_reached', { plan: tier, tool: tool.slug });
       Alert.alert(
-        'Generation Limit Reached',
-        tier === 'free'
-          ? 'Your free trial generations are used up. Upgrade to Starter (200/mo), Pro (500/mo) or Growth (1,500/mo) — or buy 100 more for $3.'
-          : `You've used all ${genLimit} generations on your ${tier} plan this cycle. Buy 100 more for $3, or upgrade your plan.`,
+        'No generations left',
+        limitMessage(usage, tier),
         [
           { text: 'Cancel', style: 'cancel' },
           { text: 'See Plans', onPress: () => navigation.navigate('Subscription') },
@@ -149,6 +134,7 @@ const ToolDetailScreen = () => {
       return;
     }
 
+    track('tool_run', { plan: tier, tool: tool.slug });
     // Start elapsed timer
     setElapsedSeconds(0);
     timerRef.current = setInterval(() => {
@@ -171,6 +157,7 @@ const ToolDetailScreen = () => {
         throw new Error('The tool returned an empty result. Please try again.');
       }
       await incrementGenerationsUsed();
+      track('tool_result', { plan: tier, tool: tool.slug });
 
       navigation.navigate('ToolResult', {
         toolSlug: tool.slug,
@@ -178,6 +165,7 @@ const ToolDetailScreen = () => {
         inputs: inputValues,
       });
     } catch (error: any) {
+      track('tool_failed', { plan: tier, tool: tool.slug });
       Alert.alert('Generation Failed', error.message || 'Please try again');
     } finally {
       if (timerRef.current) {
@@ -434,7 +422,7 @@ const ToolDetailScreen = () => {
             <View style={styles.creditsInfo}>
               <Feather name="zap" size={20} color={Colors.warning} />
               <Text style={styles.creditsText}>
-                {Math.max(0, generationsLimitForTier(profile?.subscription, localSubscriptionOverride) + (profile?.credits ?? 0) - (profile?.generationsUsed ?? 0))} generations remaining
+                {leftLabel(usage)} generations left{tier === 'free' && !usage.trialOver ? ' today' : ''}
               </Text>
               <TouchableOpacity onPress={() => navigation.navigate('Subscription')}>
                 <Text style={styles.upgradeLink}>{tier === 'free' ? 'Upgrade' : 'Get more'}</Text>

@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Colors, Gradients } from '../../constants/theme';
 import AnimatedBackground from '../../components/common/AnimatedBackground';
 import * as Haptics from '../../utils/haptics';
+import { track } from '../../services/funnel';
 
 const { width } = Dimensions.get('window');
 const CARD_SIZE = width * 0.52;
@@ -29,27 +30,21 @@ interface OnboardingItem {
 const ONBOARDING_DATA: OnboardingItem[] = [
   {
     id: '1',
-    title: 'AI Marketing Tools',
-    description: 'Access the most comprehensive suite of AI-powered marketing tools. From ad copy to blog posts, we\'ve got you covered.',
-    icon: require('../../../assets/images/tool-icons-v2/bot.png'),
-  },
-  {
-    id: '2',
-    title: 'Create Content Instantly',
-    description: 'Generate high-converting ads, engaging social posts, and SEO-optimized content in seconds with MarketBot AI.',
+    title: 'Ads and posts, ready to use',
+    description: 'Say what you sell. Get ads, captions, emails and product texts you can copy and post today.',
     icon: require('../../../assets/images/tool-icons-v2/copywriting.png'),
   },
   {
-    id: '3',
-    title: 'Boost Your ROI',
-    description: 'Our AI analyzes top-performing content to help you create marketing materials that convert.',
-    icon: require('../../../assets/images/tool-icons-v2/growth-chart.png'),
+    id: '2',
+    title: 'Made for your business',
+    description: 'Add your shop link or details once. Every tool uses them, so results talk about your products.',
+    icon: require('../../../assets/images/tool-icons-v2/marketing-target.png'),
   },
   {
-    id: '4',
-    title: '7-Day Free Trial',
-    description: 'Start creating amazing marketing content today. No credit card required to get started.',
-    icon: require('../../../assets/images/tool-icons-v2/marketing-target.png'),
+    id: '3',
+    title: 'Free for 7 days',
+    description: 'Every tool is open, with 3 generations a day. No card needed.',
+    icon: require('../../../assets/images/tool-icons-v2/bot.png'),
   },
 ];
 
@@ -64,6 +59,7 @@ const OnboardingScreen = () => {
       flatListRef.current?.scrollToIndex({ index: currentIndex + 1 });
       setCurrentIndex(currentIndex + 1);
     } else {
+      track('onboarding_done');
       navigation.navigate('Auth');
     }
   };

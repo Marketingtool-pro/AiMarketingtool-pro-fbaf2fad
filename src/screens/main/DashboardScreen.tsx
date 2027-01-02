@@ -22,7 +22,8 @@ import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
-import { generationsLimitForTier } from '../../services/billingService';
+import { useUsage } from '../../store/useUsage';
+import { leftLabel } from '../../utils/usage';
 import { useAuthStore } from '../../store/authStore';
 import { useToolsStore, TOOL_CATEGORIES } from '../../store/toolsStore';
 import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
@@ -190,6 +191,7 @@ const DashboardScreen = () => {
   const [refreshing, setRefreshing] = React.useState(false);
   // and must win even when the server write failed (e.g. Apple's sandbox).
   const { user, profile, localSubscriptionOverride } = useAuthStore();
+  const usage = useUsage();
   const isFreeUser =
     (!profile?.subscription || profile.subscription === 'free') &&
     localSubscriptionOverride === 'free';
@@ -223,13 +225,7 @@ const DashboardScreen = () => {
   // Before that, profile?.subscription is undefined and the tier helper falls back
   // to free's 10 — a fabricated "demo" credit we must not show. Render '—' until real.
   const hasLoadedPlan = !!(profile?.subscription || localSubscriptionOverride);
-  const genLimit = generationsLimitForTier(profile?.subscription, localSubscriptionOverride);
-  const genUsed = profile?.generationsUsed ?? 0;
-  const creditsLeft = !hasLoadedPlan
-    ? '—'
-    : genLimit >= 999999
-      ? '∞'
-      : String(Math.max(0, genLimit + (profile?.credits ?? 0) - genUsed));
+  const creditsLeft = hasLoadedPlan ? leftLabel(usage) : '—';
 
   const stats = [
     { label: 'Credits Left', value: creditsLeft, icon: 'zap', img: require('../../../assets/images/tool-icons-v2/ai-3d.png'), color: Colors.secondary, badge: 'Upgrade', screen: 'Subscription' },
