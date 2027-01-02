@@ -35,6 +35,7 @@ import PictureMaker from '../../components/tool-output/PictureMaker';
 import PostPreview from '../../components/tool-output/PostPreview';
 import ResultSections from '../../components/tool-output/ResultSections';
 import { adParts } from '../../utils/adParts';
+import { adsIn } from '../../utils/adsIn';
 import { wordsFor } from '../../utils/adPicture';
 import { layoutFor, postParts } from '../../utils/resultLayout';
 import { businessFrom } from '../../utils/businessProfile';
@@ -241,7 +242,7 @@ const ToolResultScreen = () => {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.toolName}>{tool.name}</Text>
-              <Text style={styles.outputCount}>{outputs.length === 1 ? 'Your result' : `${outputs.length} versions`}</Text>
+              <Text style={styles.outputCount}>{outputs.length === 1 ? '1 output generated' : `${outputs.length} outputs generated`}</Text>
             </View>
           </View>
         )}
@@ -262,7 +263,7 @@ const ToolResultScreen = () => {
             onPress={() => setSelectedOutput(output.id)}
           >
             <Text style={[styles.tabText, selectedOutput === output.id && styles.tabTextActive]}>
-              Version {index + 1}
+              Option {index + 1}
             </Text>
             {output.liked && (
               <Feather name="heart" size={14} color={Colors.error} />
@@ -290,11 +291,15 @@ const ToolResultScreen = () => {
         {outputs.map((output) => {
           const ad = adParts(output.content);
           const post = ad ? null : postParts(output.content);
+          // A plan or report with finished ads in it: each one is shown as an ad.
+          const chunks = ad || post ? [] : adsIn(output.content);
+          const mixed = chunks.some((c) => c.kind === 'ad');
           return (
           <View
             key={output.id}
             style={[
               styles.outputCard,
+              selectedOutput === output.id && styles.outputCardSelected,
               selectedOutput !== output.id && styles.outputCardHidden,
             ]}
           >
@@ -304,6 +309,23 @@ const ToolResultScreen = () => {
               <AdPreview ad={ad} business={business.name} link={business.link} picture={pictures[output.id]} onCopied={resultKept} />
             ) : post ? (
               <PostPreview post={post} business={business.name} picture={pictures[output.id]} onCopied={resultKept} />
+            ) : mixed ? (
+              chunks.map((c, i) => {
+                const key = `${output.id}-${i}`;
+                return c.kind === 'text' ? (
+                  <ResultSections key={key} text={c.text} layout={layoutFor(tool?.category, c.text)} onCopied={resultKept} />
+                ) : (
+                  <View key={key} style={{ marginBottom: Spacing.lg }}>
+                    <AdPreview ad={c.ad} business={business.name} link={business.link} picture={pictures[key]} onCopied={resultKept} />
+                    <PictureMaker
+                      words={wordsFor(`${c.ad.headline}\n${c.ad.primary}\n${c.ad.description}`, c.ad, null)}
+                      business={business.name}
+                      onPhoto={(uri) => setPictures((p) => ({ ...p, [key]: uri }))}
+                      onMade={resultKept}
+                    />
+                  </View>
+                );
+              })
             ) : isLargeOutput && !showFullContent ? (
               <>
                 {/* MOBILE_TOOLS_POLICY.md: "Clearly state when a preview is
@@ -331,7 +353,7 @@ const ToolResultScreen = () => {
               <ResultSections text={output.content} layout={layoutFor(tool?.category, output.content)} onCopied={resultKept} />
             )}
 
-            {(ad || post || tool?.picture || layoutFor(tool?.category, output.content) === 'shop') && (
+            {!mixed && (ad || post || tool?.picture || layoutFor(tool?.category, output.content) === 'shop') && (
               <PictureMaker
                 words={wordsFor(output.content, ad, post)}
                 business={business.name}
@@ -417,9 +439,35 @@ const ToolResultScreen = () => {
           );
         })}
 
+        {/* Word Count */}
+        <View style={styles.statsCard}>
+          <View style={styles.statRow}>
+            <Text style={styles.statLabel}>Words</Text>
+            <Text style={styles.statValue}>
+              {outputs.find(o => o.id === selectedOutput)?.content.split(/\s+/).filter(Boolean).length || 0}
+            </Text>
+          </View>
+          <View style={styles.statRow}>
+            <Text style={styles.statLabel}>Characters</Text>
+            <Text style={styles.statValue}>
+              {outputs.find(o => o.id === selectedOutput)?.content.length || 0}
+            </Text>
+          </View>
+          <View style={styles.statRow}>
+            <Text style={styles.statLabel}>Reading Time</Text>
+            <Text style={styles.statValue}>
+              {Math.ceil((outputs.find(o => o.id === selectedOutput)?.content.split(/\s+/).filter(Boolean).length || 0) / 200)} min
+            </Text>
+          </View>
+        </View>
+
+        {/* Improvement Tips */}
         <View style={styles.tipsCard}>
-          <Text style={styles.tipsTitle}>Check before you use it</Text>
-          <Text style={styles.tipText}>Read the facts, prices and promises. If a line starts with “Assumed:”, add the real detail and run it again.</Text>
+          <Text style={styles.tipsTitle}>💡 Tips for Better Results</Text>
+          <Text style={styles.tipText}>• Be specific with your input details</Text>
+          <Text style={styles.tipText}>• Try different tones for variety</Text>
+          <Text style={styles.tipText}>• Use keywords relevant to your audience</Text>
+          <Text style={styles.tipText}>• Check facts, prices and promises before you post</Text>
         </View>
 
         <View style={{ height: 120 }} />
@@ -439,7 +487,7 @@ const ToolResultScreen = () => {
           style={styles.primaryButton}
           onPress={() => navigation.navigate('Main')}
         >
-          <LinearGradient colors={Gradients.button} style={styles.primaryButtonGradient}>
+          <LinearGradient colors={Gradients.primary} style={styles.primaryButtonGradient}>
             <Feather name="plus" size={20} color={Colors.white} />
             <Text style={styles.primaryButtonText}>New Generation</Text>
           </LinearGradient>
@@ -545,7 +593,14 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
   },
   outputCard: {
+    backgroundColor: Colors.card,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.lg,
     marginBottom: Spacing.md,
+  },
+  outputCardSelected: {
+    borderWidth: 2,
+    borderColor: Colors.secondary,
   },
   outputCardHidden: {
     display: 'none',
@@ -639,6 +694,28 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: Colors.secondary,
+  },
+  statsCard: {
+    backgroundColor: Colors.card,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.lg,
+    marginBottom: Spacing.md,
+  },
+  statRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  statLabel: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  statValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.white,
   },
   tipsCard: {
     backgroundColor: Colors.secondary + '15',

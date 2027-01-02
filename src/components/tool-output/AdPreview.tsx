@@ -4,6 +4,8 @@ import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import type { AdParts } from '../../utils/adParts';
 import { BorderRadius, Colors, Spacing } from '../../constants/theme';
+import { wordsFor } from '../../utils/adPicture';
+import AdDesign from './AdDesign';
 import { copyText } from './exportOutput';
 
 const INK = '#14161F';
@@ -41,14 +43,13 @@ const AdPreview = ({ ad, business, link, picture, onCopied }: { ad: AdParts; bus
         {picture ? (
           <Image source={{ uri: picture }} style={styles.picture} contentFit="cover" accessibilityLabel="Ad picture" />
         ) : (
-          <View style={[styles.picture, styles.noPicture]}>
-            <Feather name="image" size={26} color={GREY} />
-            <Text style={styles.idea}>{ad.picture ? `Picture idea: ${ad.picture}` : 'Add your picture here'}</Text>
+          <View style={styles.picture}>
+            <AdDesign words={wordsFor(`${ad.headline}\n${ad.primary}\n${ad.description}`, ad, null)} business={business} />
           </View>
         )}
         <View style={styles.bar}>
           <View style={styles.barText}>
-            {!!site && <Text style={styles.site}>{site.toUpperCase()}</Text>}
+            {!!site && <Text style={styles.site} numberOfLines={1}>{site.toUpperCase()}</Text>}
             <Text style={styles.headline}>{ad.headline}</Text>
             {!!ad.description && <Text style={styles.description}>{ad.description}</Text>}
           </View>
@@ -69,6 +70,7 @@ const AdPreview = ({ ad, business, link, picture, onCopied }: { ad: AdParts; bus
           <Feather name={copied === label ? 'check' : 'copy'} size={18} color={copied === label ? Colors.success : Colors.accentLight} />
         </TouchableOpacity>
       ))}
+      {!!ad.picture && !picture && <Text style={styles.rest}>{`Photo idea: ${ad.picture}`}</Text>}
       {!!ad.rest && <Text style={styles.rest}>{ad.rest}</Text>}
     </View>
   );
@@ -84,8 +86,6 @@ const styles = StyleSheet.create({
   sponsored: { color: GREY, fontSize: 12 },
   primary: { color: INK, fontSize: 15, lineHeight: 21, paddingHorizontal: 12, paddingBottom: 12 },
   picture: { width: '100%', aspectRatio: 1.2 },
-  noPicture: { backgroundColor: '#EEF0F5', alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8 },
-  idea: { color: GREY, fontSize: 13, lineHeight: 18, textAlign: 'center', maxWidth: 320 },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: '#F7F8FA' },
   barText: { flex: 1 },
   site: { color: GREY, fontSize: 11 },
