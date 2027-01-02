@@ -437,6 +437,7 @@ export const useToolsStore = create<ToolsState>((set, get) => ({
         userId: profile?.userId || profile?.$id,
         tier,
         simulation: false, // mobile policy: real backend for ALL tiers (no demo/sample)
+        isCopy: tool.picture || tool.variations > 1,
       });
 
       if (!result.success || result.outputs.length === 0) {

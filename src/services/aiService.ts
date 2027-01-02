@@ -4,6 +4,7 @@
 
 import { functions, account } from './appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
+import { checkedRun } from './answerCheck';
 import { buildToolPrompt, type PromptField } from './toolPrompt';
 import { extractToolOutputs, withTimeout, TimeoutError } from './aiResponse';
 
@@ -37,6 +38,8 @@ export interface AIGenerationRequest {
   // (matches marketingtool.pro/pricing: "we limit usage, not access").
   tier?: string;
   simulation?: boolean;
+  /** The answer is text for buyers (ad, post, mail), not a report. */
+  isCopy?: boolean;
 }
 
 export interface AIGenerationResponse {
@@ -50,12 +53,13 @@ export interface AIGenerationResponse {
 // Main AI Generation — Appwrite tool-executor ONLY.
 // Phone app and web app are not mixed: the phone reaches Windmill through the
 // Appwrite function, the web app calls Windmill directly. No HTTP fallback.
-export async function generateAIContent(request: AIGenerationRequest): Promise<AIGenerationResponse> {
+async function runTool(request: AIGenerationRequest, addition = ''): Promise<AIGenerationResponse> {
   const {
     toolSlug, toolName, toolDescription, toolCategory, deliverable, fields, business,
     inputs, tone, language, outputCount = 1, userId, tier, simulation,
   } = request;
   const prompt = buildToolPrompt({ toolName, toolDescription, deliverable, fields, inputs, business, tone, language, outputCount });
+  if (addition) prompt.user += `\n\n${addition}`;
 
   // ONLY path: the Appwrite function tool-executor, authenticated with the
   // user's Appwrite JWT. The phone used to call Windmill f/tools/ai-generate
@@ -171,6 +175,12 @@ export async function generateAIContent(request: AIGenerationRequest): Promise<A
     success: false,
     error: 'Unable to generate content. Please check your connection and try again.',
   };
+}
+
+/** One tool run, with the answer checked before anyone sees it. */
+export async function generateAIContent(request: AIGenerationRequest): Promise<AIGenerationResponse> {
+  const text = [request.business ?? '', ...Object.values(request.inputs ?? {}).map(String)].join('\n');
+  return checkedRun((addition) => runTool(request, addition), { text, isCopy: (request.outputCount ?? 1) > 1 || !!request.isCopy });
 }
 
 // Check if AI service is available

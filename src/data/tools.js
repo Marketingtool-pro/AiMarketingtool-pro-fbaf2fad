@@ -4201,7 +4201,7 @@ module.exports = [
         "name": "mainInput",
         "label": "What to compare and for whom",
         "type": "textarea",
-        "placeholder": "e.g. Our plan against two rivals. Paste features and prices for each.",
+        "placeholder": "Paste prices and features for your plan and each rival.",
         "required": true
       }
     ],

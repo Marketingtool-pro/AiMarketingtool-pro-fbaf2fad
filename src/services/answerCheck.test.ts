@@ -1,0 +1,52 @@
+import { expect, test } from 'bun:test';
+import { checkedRun, endsInCutTable } from './answerCheck';
+
+const ok = (text: string) => ({ success: true, outputs: [text] });
+const given = { text: 'Gym wear flash sale', isCopy: true };
+
+test('a clean answer runs once', async () => {
+  let runs = 0;
+  const a = await checkedRun(async () => { runs++; return ok('Gym wear sale, today only.'); }, given);
+  expect([runs, a.outputs]).toEqual([1, ['Gym wear sale, today only.']]);
+});
+test('a made-up offer runs once more, naming the offer', async () => {
+  const asked: string[] = [];
+  const a = await checkedRun(async (add) => { asked.push(add); return ok(add ? 'Gym wear sale.' : 'Up to 50% off gym wear.'); }, given);
+  expect(asked[1]).toContain('Up to 50% off');
+  expect(a.outputs).toEqual(['Gym wear sale.']);
+});
+test('what stays wrong is shown to the user', async () => {
+  const a = await checkedRun(async () => ok('Up to 50% off. 2 x 3 = 9'), given);
+  expect(a.outputs[0]).toContain('**Not in your details, check before you use it:** Up to 50% off');
+  expect(a.outputs[0]).toContain('2 x 3 comes to 6');
+});
+test('a failed second run keeps the first answer', async () => {
+  let n = 0;
+  const a = await checkedRun(async () => (n++ ? { success: false, outputs: [] } : ok('Up to 50% off.')), given);
+  expect(a.success).toBe(true);
+});
+test('reports may talk about percentages', async () => {
+  let runs = 0;
+  await checkedRun(async () => { runs++; return ok('Aim for a 20% lift.'); }, { ...given, isCopy: false });
+  expect(runs).toBe(1);
+});
+
+test('sees tables the server cut, from real answers', () => {
+  expect(endsInCutTable('| Date | Channel |\n|')).toBe(true);
+  expect(endsInCutTable('| A | B | C |\n|--|--|--|\n| ')).toBe(true);
+  expect(endsInCutTable('| A | B | C |\n|--|--|--|\n| 2027-01-09 |')).toBe(true);
+  expect(endsInCutTable('| A | B |\n|--|--|\n| 1 | 2 |')).toBe(false);
+  expect(endsInCutTable('| A | B |\n|--|--|\n| 1 | 2 |\n\nDone.')).toBe(false);
+  expect(endsInCutTable('| A | B | C |\n| 1 | 2 | 3 |\n|--|--|')).toBe(false);
+});
+test('an answer that stays cut is an error, not a result', async () => {
+  const a = await checkedRun(async () => ok('| Date | Channel |\n|'), given);
+  expect(a).toMatchObject({ success: false, outputs: [] });
+});
+
+test('an offer in a plan gets a note without a second run', async () => {
+  let runs = 0;
+  const a = await checkedRun(async () => { runs++; return ok('Week 1: 20% off for new buyers.'); }, { ...given, isCopy: false });
+  expect(runs).toBe(1);
+  expect(a.outputs[0]).toContain('check before you use it:** 20% off');
+});

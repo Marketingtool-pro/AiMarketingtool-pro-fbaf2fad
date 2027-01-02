@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TextStyle } from 'react-native';
 import { Colors, Spacing } from '../constants/theme';
+import { looseRow, readTable } from '../utils/mdTable';
 
 /**
  * MarkdownText — renders AI tool output as formatted rich text instead of raw
@@ -54,8 +55,10 @@ const MarkdownText: React.FC<Props> = ({ content, maxChars, textStyle }) => {
   const blocks: React.ReactNode[] = [];
   let inCodeBlock = false;
   let codeLines: string[] = [];
+  let tableEnd = 0;
 
   lines.forEach((raw, idx) => {
+    if (idx < tableEnd) return; // already shown as part of a table
     const key = `md-${idx}`;
     const line = raw.replace(/\s+$/, '');
 
@@ -87,18 +90,44 @@ const MarkdownText: React.FC<Props> = ({ content, maxChars, textStyle }) => {
       blocks.push(<Text key={key} style={[style, textStyle]}>{renderInline(h[2], key)}</Text>);
       return;
     }
-    // table row — render as aligned monospace-ish row (skip separator rows)
-    if (/^\s*\|.*\|\s*$/.test(line)) {
-      if (/^\s*\|[\s\-:|]+\|\s*$/.test(line)) return; // |---|---| separator
-      const cells = line.trim().slice(1, -1).split('|').map(c => c.trim().replace(/<br\s*\/?>/gi, '\n'));
-      const isHeader = /^\s*\|[\s\-:|]+\|\s*$/.test(lines[idx + 1] || '');
+    const table = readTable(lines, idx);
+    const loose = table ? null : looseRow(line);
+    if (loose !== null) {
+      if (loose) blocks.push(<Text key={key} style={[styles.body, textStyle]}>{renderInline(loose, key)}</Text>);
+      return;
+    }
+    if (table) {
+      tableEnd = table.end;
       blocks.push(
-        <View key={key} style={styles.tableRow}>
-          {cells.map((c, ci) => (
-            <Text key={`${key}-c${ci}`} style={[styles.tableCell, isHeader && styles.bold, textStyle]}>
-              {renderInline(c, `${key}-c${ci}`)}
-            </Text>
-          ))}
+        <View key={key} style={styles.table}>
+          {!table.wide && (
+            <View style={styles.tableRow}>
+              {table.head.map((c, ci) => (
+                <Text key={ci} style={[styles.tableCell, styles.tableHead]}>{renderInline(c, `${key}-h${ci}`)}</Text>
+              ))}
+            </View>
+          )}
+          {table.rows.map((row, ri) =>
+            table.wide ? (
+              <View key={ri} style={styles.card}>
+                <Text style={styles.cardTitle}>{renderInline(row[0] || table.head[0], `${key}-${ri}`)}</Text>
+                {row.slice(1).map((c, ci) =>
+                  c ? (
+                    <View key={ci} style={styles.cardLine}>
+                      <Text style={styles.cardLabel}>{table.head[ci + 1].replace(/\*/g, '')}</Text>
+                      <Text style={styles.cardValue}>{renderInline(c, `${key}-${ri}-${ci}`)}</Text>
+                    </View>
+                  ) : null,
+                )}
+              </View>
+            ) : (
+              <View key={ri} style={styles.tableRow}>
+                {row.map((c, ci) => (
+                  <Text key={ci} style={[styles.tableCell, textStyle]}>{renderInline(c, `${key}-${ri}-${ci}`)}</Text>
+                ))}
+              </View>
+            ),
+          )}
         </View>
       );
       return;
@@ -150,7 +179,7 @@ const styles = StyleSheet.create({
   h1: { fontSize: 22, fontWeight: '700', color: Colors.white, marginTop: Spacing.md, marginBottom: Spacing.sm, lineHeight: 30 },
   h2: { fontSize: 19, fontWeight: '700', color: Colors.white, marginTop: Spacing.md, marginBottom: Spacing.xs, lineHeight: 26 },
   h3: { fontSize: 16, fontWeight: '600', color: Colors.white, marginTop: Spacing.sm, marginBottom: Spacing.xs, lineHeight: 22 },
-  body: { fontSize: 14, color: Colors.textSecondary, lineHeight: 22 },
+  body: { fontSize: 15, color: Colors.text, lineHeight: 23 },
   bold: { fontWeight: '700', color: Colors.white },
   italic: { fontStyle: 'italic' },
   inlineCode: { fontFamily: 'Menlo', fontSize: 13, color: Colors.secondary, backgroundColor: 'rgba(255,255,255,0.08)' },
@@ -161,6 +190,13 @@ const styles = StyleSheet.create({
   bulletDot: { color: Colors.secondary, fontSize: 14, lineHeight: 22, marginRight: 8, minWidth: 16 },
   listText: { flex: 1 },
   gap: { height: 8 },
+  table: { marginVertical: Spacing.sm },
+  tableHead: { color: Colors.white, fontWeight: '700' },
+  card: { backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 12, padding: 14, marginBottom: 10 },
+  cardTitle: { color: Colors.white, fontSize: 15, fontWeight: '700', lineHeight: 21, marginBottom: 6 },
+  cardLine: { marginTop: 6 },
+  cardLabel: { color: Colors.textTertiary, fontSize: 12 },
+  cardValue: { color: Colors.text, fontSize: 14, lineHeight: 20 },
   tableRow: { flexDirection: 'row', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(255,255,255,0.15)', paddingVertical: 6 },
   tableCell: { flex: 1, fontSize: 13, color: Colors.textSecondary, paddingRight: 8 },
 });

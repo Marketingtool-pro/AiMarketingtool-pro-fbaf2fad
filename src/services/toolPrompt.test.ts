@@ -30,6 +30,9 @@ describe('what the AI is asked', () => {
     const table = '## Verdict\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n### Next\nDo this today.';
     expect(splitOutputs(`${table}\n${END_MARKER}`, 1)).toEqual([table]);
   });
+  it('tells the AI the date, so plans are not made for a past year', () => {
+    expect(buildToolPrompt({ toolName: 'X', inputs: {}, today: new Date('2027-01-02T12:00:00Z') }).user).toContain('Today is 2027-01-02');
+  });
   it('keeps both answers when two fields share a label', () => {
     expect(labelAnswers({ a: '1', b: '2' }, [{ name: 'a', label: 'Goal' }, { name: 'b', label: 'Goal' }])).toEqual({ Goal: '1', 'Goal (2)': '2' });
   });
