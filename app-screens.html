@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     // is sandboxed, which would misgate every opaque chain.
     const OWN_TARGET = /^https?:[/][/]/.test(window.origin || '')
       ? window.origin
-      : '*';
+      : window.location.origin;
     function trustedOrigin(e) {
       if (e.origin === window.origin) return true; // https chains; opaque==opaque
       // file:// trees: Chrome serializes the file document's origin as
