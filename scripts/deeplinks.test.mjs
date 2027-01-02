@@ -168,6 +168,9 @@ test('site pages with no native screen open that page in WebPage', () => {
     'https://marketingtool.pro/solutions/summary-generator/': 'solutions',
     'https://marketingtool.pro/audit-report/': 'audit-report',
     'https://marketingtool.pro/release-notes/': 'release-notes',
+    'https://marketingtool.pro/guide/': 'guide',
+    'https://marketingtool.pro/help/': 'help',
+    'https://marketingtool.pro/delete-account/': 'delete-account',
   };
   for (const [url, section] of Object.entries(pages)) {
     assert.equal(screenFor(url), 'WebPage', `${url} must open WebPage`);

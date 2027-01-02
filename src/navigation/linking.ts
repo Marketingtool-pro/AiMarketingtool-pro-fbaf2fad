@@ -10,6 +10,9 @@ export const WEB_SECTIONS = [
   'solutions',
   'release-notes',
   'audit-report',
+  'guide',
+  'help',
+  'delete-account',
 ] as const;
 
 // Which marketingtool.pro URLs open a screen in this app.
