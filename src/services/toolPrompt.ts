@@ -55,6 +55,8 @@ const RULES = [
   'If something important is missing, make the most sensible assumption, go on, and list it in one last line that starts with "Assumed:". Do not ask questions.',
   'Show the sum for every number you work out, and check that totals add up.',
   'Give finished text the user can copy and use now. Be specific to this user; no general advice that fits everyone.',
+  'Promise no guarantee, award, result or deadline that the user did not give.',
+  'Name a real detail from the user in the first line. Write as a person who knows the product talks to one buyer. Avoid worn phrases such as: elevate, unlock, unleash, transform, discover, indulge, delight, perfect for, look no further, game-changer, take it to the next level.',
   'Follow the character limits. Plain words, short sentences.',
   'It is read on a phone: Markdown with short headings, tables of at most 4 columns with short cells, otherwise lists.',
   'Start with the result. No greeting, no introduction, no closing offer.',

@@ -722,7 +722,7 @@ module.exports = [
   },
   {
     "slug": "ai-ad-management-tools",
-    "name": "Ai Ad Management Tools",
+    "name": "AI Ad Management Tools",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Turns your ad account notes into a weekly management plan.",
@@ -777,7 +777,7 @@ module.exports = [
   },
   {
     "slug": "ai-ads-generator",
-    "name": "Ai Ads Generator",
+    "name": "AI Ads Generator",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Writes ready-to-run ads for your product.",
@@ -833,7 +833,7 @@ module.exports = [
   },
   {
     "slug": "ai-advertising-suite",
-    "name": "Ai Advertising Suite",
+    "name": "AI Advertising Suite",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Builds a small campaign across channels from one brief.",
@@ -888,7 +888,7 @@ module.exports = [
   },
   {
     "slug": "ai-campaign-manager",
-    "name": "Ai Campaign Manager",
+    "name": "AI Campaign Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
     "description": "Plans bids, budget and ads for a Google campaign from your goal and results.",
@@ -970,7 +970,7 @@ module.exports = [
   },
   {
     "slug": "ai-creative-director",
-    "name": "Ai Creative Director",
+    "name": "AI Creative Director",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
     "description": "Writes a creative brief your designer can work from today.",
@@ -1051,7 +1051,7 @@ module.exports = [
   },
   {
     "slug": "ai-media-buyer",
-    "name": "Ai Media Buyer",
+    "name": "AI Media Buyer",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Plans where to put your ad money and when to move it.",
@@ -1106,7 +1106,7 @@ module.exports = [
   },
   {
     "slug": "ai-paid-social-manager",
-    "name": "Ai Paid Social Manager",
+    "name": "AI Paid Social Manager",
     "badge": "Social Media",
     "badgeColor": "#e53e8c",
     "description": "Plans paid social across platforms with ads for each one.",
@@ -1179,7 +1179,7 @@ module.exports = [
   },
   {
     "slug": "ai-performance-marketer",
-    "name": "Ai Performance Marketer",
+    "name": "AI Performance Marketer",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Finds the weakest step in your funnel and tells you what to do.",
@@ -1234,7 +1234,7 @@ module.exports = [
   },
   {
     "slug": "ai-task-prioritizer",
-    "name": "Ai Task Prioritizer",
+    "name": "AI Task Prioritizer",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Sorts your to-do list by impact and effort.",
@@ -1289,7 +1289,7 @@ module.exports = [
   },
   {
     "slug": "api-documentation-generator",
-    "name": "Api Documentation Generator",
+    "name": "API Documentation Generator",
     "badge": "Developer",
     "badgeColor": "#a0aec0",
     "description": "Turns an endpoint or code into clear API docs.",
@@ -2779,7 +2779,7 @@ module.exports = [
   },
   {
     "slug": "campaign-ab-test-manager",
-    "name": "Campaign Ab Test Manager",
+    "name": "Campaign A/B Test Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
     "description": "Designs a fair campaign test from start to decision.",
@@ -4210,7 +4210,7 @@ module.exports = [
   },
   {
     "slug": "competitive-benchmarking-ai",
-    "name": "Competitive Benchmarking Ai",
+    "name": "Competitive Benchmarking AI",
     "badge": "Analytics",
     "badgeColor": "#805ad5",
     "description": "Shows where you stand next to competitors, from facts you paste.",
@@ -4728,7 +4728,7 @@ module.exports = [
   },
   {
     "slug": "creative-optimization-ai",
-    "name": "Creative Optimization Ai",
+    "name": "Creative Optimization AI",
     "badge": "Creative",
     "badgeColor": "#9f7aea",
     "description": "Improves one ad and plans which part to test first.",
@@ -5109,7 +5109,7 @@ module.exports = [
   },
   {
     "slug": "ctr-predictor",
-    "name": "Ctr Predictor",
+    "name": "CTR Predictor",
     "badge": "PPC Optimization",
     "badgeColor": "#FBBC05",
     "description": "Judges how clickable your Google ad is before it goes live.",
@@ -6116,7 +6116,7 @@ module.exports = [
   },
   {
     "slug": "faq-generator",
-    "name": "Faq Generator",
+    "name": "FAQ Generator",
     "badge": "Content Writing",
     "badgeColor": "#01b574",
     "description": "Writes the questions customers ask, with clear answers.",
@@ -6191,7 +6191,7 @@ module.exports = [
   },
   {
     "slug": "faq-schema-writer",
-    "name": "Faq Schema Writer",
+    "name": "FAQ Schema Writer",
     "badge": "Schema",
     "badgeColor": "#4299e1",
     "description": "Turns your questions and answers into FAQ schema code.",
@@ -6812,7 +6812,7 @@ module.exports = [
   },
   {
     "slug": "instagram-ai-automation",
-    "name": "Instagram Ai Automation",
+    "name": "Instagram AI Automation",
     "badge": "Instagram",
     "badgeColor": "#E4405F",
     "description": "Plans your Instagram replies and routines so you save time.",
@@ -8227,7 +8227,7 @@ module.exports = [
   },
   {
     "slug": "linkedin-ad-copy-generator",
-    "name": "Linkedin Ad Copy Generator",
+    "name": "LinkedIn Ad Copy Generator",
     "badge": "LinkedIn",
     "badgeColor": "#0077B5",
     "description": "Writes LinkedIn ads for business buyers.",
@@ -8417,7 +8417,7 @@ module.exports = [
   },
   {
     "slug": "marketing-ai-agents-hub",
-    "name": "Marketing Ai Agents Hub",
+    "name": "Marketing AI Agents Hub",
     "badge": "AI Agent",
     "badgeColor": "#0075ff",
     "description": "Helps you choose which marketing jobs to hand to AI.",
@@ -9016,7 +9016,7 @@ module.exports = [
   },
   {
     "slug": "meta-ai-comment-responder",
-    "name": "Meta Ai Comment Responder",
+    "name": "Meta AI Comment Responder",
     "badge": "Facebook/Meta",
     "badgeColor": "#1877F2",
     "description": "Writes replies to the comments on your ads.",
@@ -10038,7 +10038,7 @@ module.exports = [
   },
   {
     "slug": "on-page-seo-checker",
-    "name": "On Page Seo Checker",
+    "name": "On Page SEO Checker",
     "badge": "Audit",
     "badgeColor": "#38a169",
     "description": "Checks page titles, headings and text you paste.",
@@ -11672,7 +11672,7 @@ module.exports = [
   },
   {
     "slug": "roas-prediction-platform",
-    "name": "Roas Prediction Platform",
+    "name": "ROAS Prediction Platform",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
     "description": "Estimates ROAS with the maths shown.",
@@ -11727,7 +11727,7 @@ module.exports = [
   },
   {
     "slug": "roi-calculator",
-    "name": "Roi Calculator",
+    "name": "ROI Calculator",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
     "description": "Works out the return on your marketing.",
@@ -11782,7 +11782,7 @@ module.exports = [
   },
   {
     "slug": "roi-intelligence-platform",
-    "name": "Roi Intelligence Platform",
+    "name": "ROI Intelligence Platform",
     "badge": "ROI & Attribution",
     "badgeColor": "#805ad5",
     "description": "Shows which activity pays and which does not.",
@@ -12418,7 +12418,7 @@ module.exports = [
   },
   {
     "slug": "seo-audit-tool",
-    "name": "Seo Audit Tool",
+    "name": "SEO Audit Tool",
     "badge": "Audit",
     "badgeColor": "#38a169",
     "description": "Reviews SEO from what you paste and gives a checklist for the rest.",
@@ -12493,7 +12493,7 @@ module.exports = [
   },
   {
     "slug": "seo-title-generator",
-    "name": "Seo Title Generator",
+    "name": "SEO Title Generator",
     "badge": "SEO",
     "badgeColor": "#4299e1",
     "description": "Writes search titles people click.",
@@ -13315,7 +13315,7 @@ module.exports = [
   },
   {
     "slug": "tiktok-ad-creator",
-    "name": "Tiktok Ad Creator",
+    "name": "TikTok Ad Creator",
     "badge": "TikTok",
     "badgeColor": "#00f2ea",
     "description": "Writes TikTok ad scripts that look native.",
@@ -13839,7 +13839,7 @@ module.exports = [
   },
   {
     "slug": "youtube-ad-script-writer",
-    "name": "Youtube Ad Script Writer",
+    "name": "YouTube Ad Script Writer",
     "badge": "YouTube",
     "badgeColor": "#FF0000",
     "description": "Writes YouTube ads that hold viewers past the skip button.",
@@ -13913,7 +13913,7 @@ module.exports = [
   },
   {
     "slug": "youtube-description-generator",
-    "name": "Youtube Description Generator",
+    "name": "YouTube Description Generator",
     "badge": "YouTube",
     "badgeColor": "#FF0000",
     "description": "Writes a YouTube description that helps viewers and search.",
@@ -13987,7 +13987,7 @@ module.exports = [
   },
   {
     "slug": "youtube-title-generator",
-    "name": "Youtube Title Generator",
+    "name": "YouTube Title Generator",
     "badge": "YouTube",
     "badgeColor": "#FF0000",
     "description": "Writes YouTube titles worth clicking.",
