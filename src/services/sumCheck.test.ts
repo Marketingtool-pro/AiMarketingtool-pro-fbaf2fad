@@ -27,3 +27,10 @@ test('accepts right sums, rounding, units and percentages', () => {
 test('ignores dates, ranges and plain text', () => {
   expect(wrongSums('2027-01-03 = 91 days. Open 9-6. Women 25-40. Week 1 = 3 posts. 24/7 support = yes. A/B test')).toEqual([]);
 });
+
+test('a percent added to an amount is a share of that amount', () => {
+  expect(wrongSums('$30 + 20% = $36')).toEqual([]);
+  expect(wrongSums('$50 - 10% = $45')).toEqual([]);
+  expect(wrongSums('5% + 10% = 15%')).toEqual([]);
+  expect(corrections(wrongSums('$30 + 20% = $40'))).toEqual(['$30 + 20% comes to 36']);
+});

@@ -91,3 +91,22 @@ test('a discount that stays made up becomes a blank in an ad, and stays an idea 
   expect(await run('**Headline:** Get 20% off shoes', false)).toBe('**Headline:** Get [your offer] shoes');
   expect(await run('Week 2: try 15% off for members.', false)).toContain('try 15% off');
 });
+
+test('quote marks around a whole ad line are dropped', async () => {
+  const a = await checkedRun(async () => ok('**Headline:** "Order two, keep one"\n**Button:** "Shop now"\nShe said "yes" twice.'), given);
+  expect(a.outputs[0]).toBe('**Headline:** Order two, keep one\n**Button:** Shop now\nShe said "yes" twice.');
+});
+
+test('the best ad stays on even when the AI keeps saying rest', async () => {
+  const g = { text: 'Ad 1 - spend $320, 410 clicks, 14 sales\nAd 3 - spend $150, 205 clicks, 11 sales', isCopy: false };
+  const asked: string[] = [];
+  const a = await checkedRun(async (add) => { asked.push(add); return ok('| Ad | Decision | Cost |\n|--|--|--|\n| Ad 1 | Keep | $22.86 |\n| Ad 3 | Rest | $13.64 |\n\n**Headline:** Save 20% this week'); }, g);
+  expect(asked[1]).toContain('Ad 3 has the best result');
+  expect(a.outputs[0]).toMatch(/Corrected by the app:[^]*Ad 3 has the best result: keep it and give it more budget/);
+  expect(a.outputs[0]).toContain('**Headline:** [your offer] this week');
+});
+
+test('a made-up price in an ad inside a report becomes a blank, the same amount in the plan stays', async () => {
+  const a = await checkedRun(async () => ok('Move $39 to Ad 3.\n**Headline:** Shoes as low as $39 today.'), { text: 'Shoes ad, CTR 0.9%', isCopy: false });
+  expect(a.outputs[0]).toBe('Move $39 to Ad 3.\n**Headline:** Shoes as low as [your price] today.');
+});

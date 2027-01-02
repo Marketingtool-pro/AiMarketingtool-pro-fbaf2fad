@@ -48,11 +48,14 @@ function recount(text: string): string {
     .join('\n');
 }
 
+/** **Headline:** "Fits you" becomes **Headline:** Fits you. The user copies the line, not the quotes. */
+const unquote = (line: string) => line.replace(/^(\W*(?:primary text|headline|description|button|subject(?: line)?|caption|body|image idea)\b[^:\n]{0,12}:(?:\*\*)?\s*)["“]([^"“”]+)["”](\s*)$/i, '$1$2$3');
+
 export function tidyAnswer(text: string): string {
   const kept = text.split('\n').filter((l) => {
     const m = /^\W*assumed\W+(.*)$/i.exec(l.trim());
     return !m || !(EMPTY_ASSUMPTION.test(m[1]) && !/[$€£]\s?\d|\d+\s?%/.test(m[1]));
   });
   // "DECISION:" is a label for the AI (rowFacts.ts), not for the user.
-  return recount(kept.join('\n').replace(/(?:\*\*)?\bDECISION:(?:\*\*)?[ \t]*/g, '')).trim();
+  return recount(kept.map(unquote).join('\n').replace(/(?:\*\*)?\bDECISION:(?:\*\*)?[ \t]*/g, '')).trim();
 }

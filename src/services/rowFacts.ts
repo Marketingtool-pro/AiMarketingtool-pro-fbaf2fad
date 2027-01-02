@@ -184,10 +184,33 @@ function planSums(text: string): string[] {
   return out;
 }
 
+/** "Last week: CTR 4%, CPA $30. This week: CTR 2.5%, CPA $48." */
+function periods(text: string): string[] {
+  const part = (when: string) => new RegExp(String.raw`\b${when} (week|month|quarter|year)\b([\s\S]*?)(?=\b(?:this|last|previous) (?:week|month|quarter|year)\b|$)`, 'i').exec(text);
+  const before = part('(?:last|previous)');
+  const now = part('this');
+  if (!before || !now || before[1].toLowerCase() !== now[1].toLowerCase()) return [];
+  const read = (s: string) => new Map([...s.matchAll(/\b(ctr|cpa|cpc|cpm|roas|frequency|impression share|conversion rate|open rate|click rate)(?: is| was| of|:)? ([$€£₹]?)\s?(\d[\d,]*(?:\.\d+)?)(\s?%)?/gi)]
+    .map(([, name, cur, n, pct]) => [name.toLowerCase(), { cur, n: value(n), pct: Boolean(pct) }] as const));
+  const [old, fresh] = [read(before[2]), read(now[2])];
+  if (![...fresh.keys()].some((k) => old.has(k))) return [];
+  const show = (v: { cur: string; n: number; pct: boolean }) => (v.cur ? money(v.cur, v.n) : `${v.n}${v.pct ? '%' : ''}`);
+  const label = (k: string) => (k.length < 5 ? k.toUpperCase() : k.charAt(0).toUpperCase() + k.slice(1));
+  const unit = now[1].toLowerCase();
+  return [...new Set([...old.keys(), ...fresh.keys()])].map((k) => {
+    const [a, b] = [old.get(k), fresh.get(k)];
+    if (!b) return `${label(k)}: last ${unit} ${a ? show(a) : ''}, this ${unit} not given`;
+    if (!a) return `${label(k)}: last ${unit} not given, this ${unit} ${show(b)}`;
+    const gap = a.n ? ((b.n - a.n) / a.n) * 100 : 0;
+    const change = Math.sign(gap) * Math.round(Math.abs(gap));
+    return `${label(k)}: last ${unit} ${show(a)}, this ${unit} ${show(b)}, ${change ? `${change > 0 ? 'up' : 'down'} ${Math.abs(change)}%` : 'no change'}`;
+  });
+}
+
 /** One line for each ad, campaign or keyword, then the best and the worst. Empty when unsure. */
 export function rowFacts(text: string): string[] {
   const rows = rowsOf(text);
-  if (!rows.length) return [...rates(text), ...costTargets(text), ...planSums(text)];
+  if (!rows.length) return [...periods(text), ...rates(text), ...costTargets(text), ...planSums(text)];
 
   const lines = rows.map((r) => {
     const parts: string[] = [];

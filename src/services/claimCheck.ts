@@ -40,7 +40,9 @@ export function costAsPrice(answer: string, given: string): string[] {
     .concat(amounts(/[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)\s?(?:a|per|\/)\s?day\b/gi, given));
   const all = amounts(/[$€£₹]\s?(\d[\d,]*(?:\.\d+)?)/g, given);
   return [...new Set(
-    [...answer.replace(/\*\*/g, '').matchAll(/\b(?:starting (?:at|from)|from|just|only|priced at|now)(?: just| only)? ([$€£₹]\s?\d[\d,]*(?:\.\d+)?)(?![\d,.]*\d|\s?(?:a|per|\/)\s?(?:day|sale|click|lead)|\s(?:\w+ ){0,2}(?:to|down|up)\b)/gi)]
+    [...answer.replace(/\*\*/g, '').matchAll(/\b(?:starting (?:at|from)|from|just|only|priced at|now)(?: just| only)? ([$€£₹]\s?\d[\d,]*(?:\.\d+)?)(?![\d,.]*\d|\s?(?:a|per|\/)\s?(?:day|sale|click|lead)|\s(?:\w+ ){0,2}(?:to|towards?|down|up)\b)/gi)]
+      // "A 20% increase from $30" compares two figures.
+      .filter((m) => !/\b(?:increased?|decreased?|drop(?:s|ped)?|r[io]se[sn]?|fell|falls?|up|down|went|moved?|lower(?:ed)?|reduced?|cpa|cpc|cpm|cost)\b[^.\n]{0,20}$/i.test((m.input ?? '').slice(0, m.index)))
       .filter(([, m]) => {
         const n = m.replace(/[^\d.]/g, '').replace(/\.$/, '');
         return costs.includes(n) && all.filter((x) => x === n).length === costs.filter((x) => x === n).length;
@@ -53,7 +55,38 @@ export function costAsPrice(answer: string, given: string): string[] {
 export function adTalk(answer: string, given: string): string[] {
   if (/\b(?:agency|marketing|advertising|ppc|seo) (?:service|agency|course|tool|software)s?\b|\bagency\b/i.test(given)) return [];
   const lines = answer.replace(/\*\*/g, '').split('\n').filter((l) => /^\W*(?:primary text|headline|description)\b[^:]{0,12}:/i.test(l));
-  return lines.filter((l) => /\b(?:roas|cpa|cpc|ctr|ad spend|campaigns?|conversion rate)\b/i.test(l)).map((l) => `"${l.trim().slice(0, 90)}" talks about ad results. Write to the shopper about [your product]`);
+  return lines.filter((l) => /\b(?:roas|cpa|cpc|ctr|ad spend|campaigns?|conversion rate|return on (?:your )?(?:ad )?(?:investment|spend)|\d+(?:\.\d+)?x (?:returns?|roi|your (?:money|investment))|(?:maximi[sz]e|boost|grow|increase) your (?:returns|roi))\b/i.test(l)).map((l) => `"${l.trim().slice(0, 90)}" talks about ad results. Write to the shopper about [your product]`);
+}
+
+/** The lines a buyer reads: all of an ad or mail, or the ad and mail parts of a report. */
+export function buyerText(answer: string, isCopy: boolean): string {
+  if (isCopy) return answer;
+  let inside = false;
+  return answer.replace(/\*\*/g, '').split('\n').filter((l) => {
+    if (/^\s*#/.test(l) || /^\s*-{3,}\s*$/.test(l) || /^[^|]{2,40}:\s*$/.test(l)) inside = /\b(?:ads?(?: copy| text)?|e-?mail(?: \d+)?|sms)\W*$/i.test(l);
+    return inside || /^\W*(?:primary text|headline|description|subject(?: line)?|body|caption|button)\b[^:]{0,12}:/i.test(l);
+  }).join('\n');
+}
+
+/** Hurry that is not true: nobody said that stock or time is short. */
+const SCARCE = /\b(?:limited (?:stock|supply|spots|availability|quantit(?:y|ies)|time)|limited-time|before (?:they(?:'|’)re|it(?:'|’)s) gone|only a few left|(?:selling(?: out)?|going) fast|while (?:supplies|stocks?) lasts?|(?:this week|today) only|only (?:for )?(?:this week|today)|almost gone)\b/gi;
+export function falseHurry(buyers: string, given: string): string[] {
+  if (/\b(?:limited|left|stock|until|ends?|ending|expires?|deadline|last day|spots|seats|places|launch price|flash)\b/i.test(given)) return [];
+  return [...new Set((buyers.match(SCARCE) ?? []).map((m) => `"${m}", nobody said stock or time is short`))];
+}
+
+/** "Huge discounts this week" when the user never spoke of a lower price. */
+const LOWER_PRICE = /\b(?:huge|big|great|exclusive|special|amazing|best|unbeatable) (?:discounts?|deals?|savings|offers?|sale)\b/gi;
+export function falseDeals(buyers: string, given: string): string[] {
+  if (/%|\b(?:sale|discounts?|deals?|offers?|off|save|savings|free|coupon|promo\w*|code|bundle|was|half price|cheap\w*)\b/i.test(given)) return [];
+  return [...new Set((buyers.match(LOWER_PRICE) ?? []).map((m) => `"${m}", the user gave no lower price`))];
+}
+
+/** Praise for a page that was only named by its address: the app never read it. */
+const PRAISE = /\b(?:great|fantastic|excellent|valuable|insightful|wonderful|impressive|amazing) (?:\w+ ){0,2}(?:insights?|resource|page|guide|tips|article|post|content)\b/gi;
+export function unreadPraise(answer: string, given: string): string[] {
+  if (!/https?:\/\//i.test(given)) return [];
+  return [...new Set((answer.match(PRAISE) ?? []).map((m) => `"${m}": the page was not read, so do not praise it`))];
 }
 
 /** Another budget than the user's, and years gone by written as if they were now. */

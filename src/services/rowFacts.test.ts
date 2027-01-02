@@ -77,3 +77,11 @@ test('ROAS and cost rows give an order, and a forecast gives three cases', () =>
 test('two weeks or months are no place to move money between', () => {
   expect(rowFacts('Last week: CTR 4%, CPA $30. This week: CTR 2.5%, CPA $48.').join()).not.toContain('DECISION');
 });
+
+test('two periods are compared, and a figure given once stays in its own period', () => {
+  expect(rowFacts('Last week: CTR 4%, CPA $30. This week: CTR 2.5%, CPA $48, impression share 40%.')).toEqual([
+    'CTR: last week 4%, this week 2.5%, down 38%',
+    'CPA: last week $30, this week $48, up 60%',
+    'Impression share: last week not given, this week 40%',
+  ]);
+});
