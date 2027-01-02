@@ -47,6 +47,7 @@ exclude:
   - app.json
   - eas.json
   - CLAUDE.md
+  - AGENTS.md
   - agent.md
   - gemini.md
   - build-logs.md
