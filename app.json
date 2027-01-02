@@ -80,7 +80,10 @@
             { "scheme": "https", "pathPrefix": "/resources" },
             { "scheme": "https", "pathPrefix": "/solutions" },
             { "scheme": "https", "pathPrefix": "/release-notes" },
-            { "scheme": "https", "pathPrefix": "/audit-report" }
+            { "scheme": "https", "pathPrefix": "/audit-report" },
+            { "scheme": "https", "pathPrefix": "/guide" },
+            { "scheme": "https", "pathPrefix": "/help" },
+            { "scheme": "https", "pathPrefix": "/delete-account" }
           ],
           "category": ["BROWSABLE", "DEFAULT"]
         },
