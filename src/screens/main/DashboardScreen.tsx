@@ -24,6 +24,9 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useUsage } from '../../store/useUsage';
 import { leftLabel } from '../../utils/usage';
+import { businessFrom } from '../../utils/businessProfile';
+import { adToolFor } from '../../utils/firstAd';
+import { track } from '../../services/funnel';
 import { useAuthStore } from '../../store/authStore';
 import { useToolsStore, TOOL_CATEGORIES } from '../../store/toolsStore';
 import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
@@ -210,6 +213,13 @@ const DashboardScreen = () => {
     }
   }, [user?.$id, fetchTools, fetchGenerations]);
 
+  const makeAd = () => {
+    const ready = adToolFor(businessFrom(user?.prefs));
+    track('make_ad_opened');
+    if (ready) navigation.navigate('ToolDetail', ready);
+    else navigation.navigate('BusinessProfile', { makeAd: true });
+  };
+
   const onRefresh = async () => {
     setRefreshing(true);
     await fetchTools();
@@ -318,7 +328,7 @@ const DashboardScreen = () => {
         {/* AI Hero Banner with Animation */}
         <TouchableOpacity
           style={styles.heroBanner}
-          onPress={() => navigation.navigate('Main', { screen: 'Chat' } as any)}
+          onPress={makeAd}
           activeOpacity={0.9}
         >
           <Image
@@ -342,14 +352,10 @@ const DashboardScreen = () => {
             <View style={styles.heroContent}>
               <Glass3DLogo type="ai" size={80} />
               <View style={styles.heroTitleRow}>
-                <Text style={styles.heroTitle}>Marketing AI Assistant</Text>
-                <View style={styles.liveBadge}>
-                  <View style={styles.liveDot} />
-                  <Text style={styles.liveText}>LIVE</Text>
-                </View>
+                <Text style={styles.heroTitle}>{generationsCount > 0 ? 'Make an ad' : 'Make your first ad'}</Text>
               </View>
               <Text style={styles.heroSubtitle}>
-                Create ads, blogs, emails & more with AI tools
+                Paste your shop link or say what you sell. Get ads you can post.
               </Text>
               <View style={styles.heroButton}>
                 <LottieView
@@ -358,7 +364,7 @@ const DashboardScreen = () => {
                   loop
                   style={styles.buttonGlow}
                 />
-                <Text style={styles.heroButtonText}>Start Creating</Text>
+                <Text style={styles.heroButtonText}>Start</Text>
                 <Feather name="arrow-right" size={16} color={Colors.white} />
               </View>
             </View>
@@ -725,27 +731,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: 'bold',
     color: Colors.white,
-  },
-  liveBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(34, 197, 94, 0.2)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 12,
-    marginLeft: 10,
-  },
-  liveDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#22C55E',
-    marginRight: 4,
-  },
-  liveText: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: '#22C55E',
   },
   buttonGlow: {
     position: 'absolute',
