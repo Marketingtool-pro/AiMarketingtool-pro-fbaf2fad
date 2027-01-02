@@ -232,6 +232,7 @@ const HistoryScreen = () => {
                 result: { outputs: item.output.split('\n\n---\n\n') },
                 toolSlug,
                 inputs: item.input,
+                fromHistory: true,
               } as any);
             }}
           >

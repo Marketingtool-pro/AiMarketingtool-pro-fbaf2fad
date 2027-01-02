@@ -17,7 +17,7 @@ import { useToolsStore, TOOL_CATEGORIES } from '../../store/toolsStore';
 import { useAuthStore } from '../../store/authStore';
 import { Colors } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '../../utils/haptics';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 48 - 16) / 3;

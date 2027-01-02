@@ -536,14 +536,14 @@ const LoginScreen = () => {
           )}
 
           <View style={styles.orContainer}>
-            <Text style={styles.orText}>OR CONTINUE WITH</Text>
+            {isLoading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.orText}>OR CONTINUE WITH</Text>}
           </View>
 
           <View style={styles.socialRow}>
-             <TouchableOpacity activeOpacity={0.7} onPress={loginWithGoogle}>
+             <TouchableOpacity activeOpacity={0.7} disabled={isLoading} onPress={loginWithGoogle}>
                 <Image source={require('../../../assets/images/platforms/google.png')} style={{ width: 56, height: 56 }} resizeMode="contain" />
              </TouchableOpacity>
-             <TouchableOpacity activeOpacity={0.7} onPress={loginWithFacebook}>
+             <TouchableOpacity activeOpacity={0.7} disabled={isLoading} onPress={loginWithFacebook}>
                 <Image source={require('../../../assets/images/platforms/facebook.png')} style={{ width: 56, height: 56 }} resizeMode="contain" />
              </TouchableOpacity>
              {Platform.OS === 'ios' ? (
@@ -559,6 +559,7 @@ const LoginScreen = () => {
                // 56x56 button (same row/position as iOS) that runs the same OAuth flow.
                <TouchableOpacity
                  activeOpacity={0.7}
+                 disabled={isLoading}
                  onPress={loginWithApple}
                  style={styles.appleButtonAndroid}
                  accessibilityLabel="Sign in with Apple"

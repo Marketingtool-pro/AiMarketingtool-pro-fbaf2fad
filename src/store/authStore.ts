@@ -5,6 +5,7 @@ import { authService, dbService, account, functions, COLLECTIONS, Query, isAwait
 import { biometricService } from '../services/biometric';
 import { isE164 } from '../utils/phone';
 import { isReviewerLogin, parseReviewerKeys } from '../utils/reviewerAuth';
+import { readPlanOverride, serializePlanOverride } from '../utils/planOverride';
 import { signOutFirebase } from '../services/firebaseAuth';
 
 // Appwrite Functions return responseBody as either an object (newer SDK)
@@ -62,6 +63,8 @@ interface AuthState {
   profile: UserProfile | null;
   localSubscriptionOverride: 'free' | 'starter' | 'pro' | 'growth' | 'enterprise';
   isLoading: boolean;
+  /** True once the first session check has finished. Only that check may cover the whole app. */
+  hasCheckedAuth: boolean;
   isAuthenticated: boolean;
   error: string | null;
   tempPhone: string | null;
@@ -108,6 +111,8 @@ function withoutServerOwnedFields(data: Partial<UserProfile>): Partial<UserProfi
   );
   return Object.fromEntries(allowed) as Partial<UserProfile>;
 }
+
+const PLAN_OVERRIDE_KEY = 'local_subscription_override';
 
 // The WhatsApp challenge must survive the app being closed. The user has to
 // leave the app to read the code in WhatsApp, and Android often kills a
@@ -164,6 +169,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   profile: null,
   localSubscriptionOverride: 'free',
   isLoading: true,
+  hasCheckedAuth: false,
   isAuthenticated: false,
   error: null,
   tempPhone: null,
@@ -254,6 +260,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
              // We could prompt here, but let's keep it simple
           }
         }
+      } else {
+        throw new Error('Signed in, but your account could not be loaded. Please try again.');
       }
     } catch (error: any) {
       if (error.type === 'user_mfa_required' || (error.code === 401 && error.message?.includes('MFA'))) {
@@ -268,12 +276,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   verifyTOTP: async (otp: string) => {
     set({ isLoading: true, error: null });
     try {
-      await authService.verify2FA(otp);
+      await authService.completeMfaLogin(otp);
       const user = await authService.getCurrentUser();
-      if (user) {
-        const profile = await get().fetchOrCreateProfile(user);
-        set({ user, profile, isAuthenticated: true, isLoading: false, mfaPending: false });
-      }
+      if (!user) throw new Error('Signed in, but your account could not be loaded. Please try again.');
+      const profile = await get().fetchOrCreateProfile(user);
+      set({ user, profile, isAuthenticated: true, isLoading: false, mfaPending: false });
     } catch (error: any) {
       set({ error: error.message || 'Invalid 2FA code', isLoading: false });
       throw error;
@@ -316,10 +323,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       await authService.createAccount(email, password, name);
       const user = await authService.getCurrentUser();
-      if (user) {
-        const profile = await get().fetchOrCreateProfile(user);
-        set({ user, profile, isAuthenticated: true, isLoading: false });
-      }
+      if (!user) throw new Error('Account created, but it could not be loaded. Please sign in.');
+      const profile = await get().fetchOrCreateProfile(user);
+      set({ user, profile, isAuthenticated: true, isLoading: false });
     } catch (error: any) {
       set({ error: error.message || 'Registration failed', isLoading: false });
       throw error;
@@ -616,6 +622,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         isAuthenticated: false,
         isLoading: false,
         biometricPending: false,
+        mfaPending: false,
+        // The stored purchase stays for the account that made it (see planOverride.ts).
+        localSubscriptionOverride: 'free',
       });
     } catch (error: any) {
       set({ error: error.message, isLoading: false });
@@ -625,16 +634,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   checkAuth: async () => {
     set({ isLoading: true });
     try {
-      // Load local subscription override
-      try {
-        const override = await SecureStore.getItemAsync('local_subscription_override');
-        if (override) {
-          set({ localSubscriptionOverride: override as any });
-        }
-      } catch (e: any) {
-        console.warn('[AuthStore] Load local subscription override failed:', e);
-      }
-
       // Check if biometric is enabled
       const bioEnabled = await biometricService.isBiometricEnabled();
       if (bioEnabled) {
@@ -666,6 +665,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     } catch {
       // On error or timeout, proceed as not authenticated
       set({ user: null, profile: null, isAuthenticated: false, isLoading: false });
+    } finally {
+      set({ hasCheckedAuth: true });
     }
   },
 
@@ -704,12 +705,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   // purchase. The app never writes plan tier or limits to the profile.
   grantEntitlement: async (tier, generationsLimit) => {
     set({ localSubscriptionOverride: tier });
-    try {
-      await SecureStore.setItemAsync('local_subscription_override', tier);
-    } catch (e: any) {
-      console.warn('[AuthStore] Save local subscription override failed:', e);
+    const { profile, user } = get();
+    if (user) {
+      try {
+        await SecureStore.setItemAsync(PLAN_OVERRIDE_KEY, serializePlanOverride(user.$id, tier));
+      } catch (e: any) {
+        console.warn('[AuthStore] Save local subscription override failed:', e);
+      }
     }
-    const { profile } = get();
     if (!profile) return;
     set({ profile: { ...profile, subscription: tier, generationsLimit } });
   },
@@ -791,6 +794,19 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       generationsLimit: 3,
       createdAt: new Date().toISOString(),
     };
+
+    // Every sign-in path comes through here, so this is where the phone's stored
+    // purchase is matched to the account.
+    try {
+      const raw = await SecureStore.getItemAsync(PLAN_OVERRIDE_KEY);
+      if (raw) {
+        const { tier, legacy } = readPlanOverride(raw, user.$id);
+        if (legacy) await SecureStore.setItemAsync(PLAN_OVERRIDE_KEY, serializePlanOverride(user.$id, tier));
+        set({ localSubscriptionOverride: tier });
+      }
+    } catch (e: any) {
+      console.warn('[AuthStore] Load local subscription override failed:', e);
+    }
 
     try {
       const profileTimeout = new Promise<never>((_, reject) =>

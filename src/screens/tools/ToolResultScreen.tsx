@@ -20,6 +20,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as WebBrowser from 'expo-web-browser';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useToolsStore } from '../../store/toolsStore';
+import { getAppSettings } from '../../utils/appSettings';
 import { useAuthStore } from '../../store/authStore';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
@@ -48,7 +49,7 @@ interface GeneratedOutput {
 const ToolResultScreen = () => {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<RouteType>();
-  const { toolSlug, result, inputs: savedInputs } = route.params;
+  const { toolSlug, result, inputs: savedInputs, fromHistory } = route.params;
   const { tools, addGeneration } = useToolsStore();
   const { user } = useAuthStore();
 
@@ -66,12 +67,12 @@ const ToolResultScreen = () => {
   const [selectedOutput, setSelectedOutput] = useState<string | null>(outputs[0]?.id);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showFullContent, setShowFullContent] = useState(false);
-  const [isSaved, setIsSaved] = useState(false);
+  const [isSaved, setIsSaved] = useState(!!fromHistory); // opened from History: already saved
 
   // Auto-save to history on mount
   useEffect(() => {
     const autoSave = async () => {
-      if (result?.outputs?.length && user && tool && !isSaved) {
+      if (result?.outputs?.length && user && tool && !isSaved && getAppSettings().autoSave) {
         try {
           await addGeneration({
             userId: user.$id,
