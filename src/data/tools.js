@@ -12274,7 +12274,7 @@ module.exports = [
     "name": "Shopify Campaign Manager",
     "badge": "Campaign",
     "badgeColor": "#dd6b20",
-    "description": "AI-powered shopify campaign manager",
+    "description": "Plans a campaign for your Shopify store from the goal, budget and audience you describe.",
     "heroVideo": "/media/videos/new_media_0652.mp4",
     "tabs": [
       {
@@ -12317,7 +12317,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Describe what you need",
         "type": "textarea",
-        "placeholder": "Describe your shopify campaign manager requirements...",
+        "placeholder": "Describe your campaign: goal, budget and audience",
         "required": true
       }
     ]
@@ -12327,7 +12327,7 @@ module.exports = [
     "name": "Shopify Marketing Tools",
     "badge": "E-commerce",
     "badgeColor": "#f6ad55",
-    "description": "AI-powered shopify marketing tools",
+    "description": "Suggests how to price and promote your Shopify products from the details you enter.",
     "heroVideo": "/media/videos/new_media_0653.mp4",
     "tabs": [
       {
@@ -12370,7 +12370,7 @@ module.exports = [
         "name": "mainInput",
         "label": "Describe what you need",
         "type": "textarea",
-        "placeholder": "Describe your shopify marketing tools requirements...",
+        "placeholder": "Describe what you sell and what you want to improve",
         "required": true
       },
       {
@@ -20064,7 +20064,7 @@ module.exports = [
     "name": "Shopify Store Audit",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "AI-powered audit of your Shopify store covering UX, page speed, mobile optimization, trust signals, and conversion bottlenecks.",
+    "description": "Gives you a store review checklist for UX, speed, mobile and trust, based on what you describe. It does not open your store.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20091,7 +20091,7 @@ module.exports = [
     "tips": [
       {
         "title": "Store URL",
-        "desc": "Share your Shopify store URL for the AI to audit."
+        "desc": "Add your store address and describe what shoppers see."
       },
       {
         "title": "Pain Points",
@@ -20131,7 +20131,7 @@ module.exports = [
     "name": "Shopify SEO Optimizer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Generates optimized meta titles, descriptions, alt tags, and structured data for every product and collection page on your Shopify store.",
+    "description": "Writes meta titles, descriptions, alt text and structured data for the Shopify pages you describe.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20198,7 +20198,7 @@ module.exports = [
     "name": "Shopify Email Flow Builder",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Creates complete Klaviyo/Omnisend email automation flows \u2014 abandoned cart, welcome, win-back \u2014 tailored to your Shopify store data.",
+    "description": "Writes welcome, abandoned cart and win-back emails for your Shopify store from the details you enter.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20265,7 +20265,7 @@ module.exports = [
     "name": "Shopify Theme Conversion Optimizer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Analyzes your Shopify theme for conversion killers and generates specific CSS/Liquid code fixes to boost checkout completion.",
+    "description": "Suggests layout changes and CSS or Liquid code for the Shopify theme and problem you describe.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20466,7 +20466,7 @@ module.exports = [
     "name": "Shopify Trust Badge Optimizer",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Recommends and generates trust badges, secure payment icons, and social proof elements optimized for your store's niche.",
+    "description": "Suggests trust badges, payment icons and social proof that suit your store's niche, and where to place them.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -20533,7 +20533,7 @@ module.exports = [
     "name": "Shopify App Stack Advisor",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "Recommends the optimal marketing app stack \u2014 email, SMS, analytics, reviews \u2014 for your Shopify store based on revenue tier and goals.",
+    "description": "Suggests email, SMS, analytics and review apps for your Shopify store based on your revenue and goals.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
