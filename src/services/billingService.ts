@@ -3,6 +3,7 @@ import * as IAP from 'react-native-iap';
 import { functions } from './appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
 import { parseAppwriteResponse } from '../store/authStore';
+import { TIER_RANK, effectiveTier } from '../utils/tiers';
 import type { Tier } from '../utils/tiers';
 import { extractStorePrices, type StorePrice } from './storePrices';
 
@@ -78,40 +79,12 @@ export const entitlementForProduct = (productId: string): Entitlement | null =>
 // Gates must be tier-aware, not binary: Starter buys the standard platform and
 // 200 generations/month, but PRO-badged tools require the Pro tier or higher.
 export type { Tier };
-export const TIER_RANK: Record<Tier, number> = { free: 0, starter: 1, pro: 2, growth: 3, enterprise: 4 };
+export { TIER_RANK, effectiveTier };
 // The token pack adds 100 generations, "added instantly to your account".
 export const CREDITS_PER_TOKEN_PACK = 100;
 
-// Resolve the user's effective tier from the server profile and the local
-// purchase override (set by a finished StoreKit transaction; must win even
-// when the server write failed, e.g. in Apple's sandbox). Highest tier wins.
-export const effectiveTier = (
-  profileTier?: string | null,
-  override?: string | null
-): Tier => {
-  const p = (profileTier && profileTier in TIER_RANK ? profileTier : 'free') as Tier;
-  const o = (override && override in TIER_RANK ? override : 'free') as Tier;
-  return TIER_RANK[p] >= TIER_RANK[o] ? p : o;
-};
-
 export const hasProAccess = (profileTier?: string | null, override?: string | null): boolean =>
   TIER_RANK[effectiveTier(profileTier, override)] >= TIER_RANK.pro;
-
-// Monthly generation allowance per tier (matches marketingtool.pro/pricing).
-// The displayed/enforced limit MUST come from the user's plan, not the stale
-// profile.generationsLimit (which defaults to 10) — otherwise a Growth member
-// wrongly sees "0/10". Enterprise/Agency = effectively unlimited.
-export const TIER_GENERATIONS: Record<Tier, number> = {
-  free: 3,
-  starter: 200,
-  pro: 500,
-  growth: 1500,
-  enterprise: 999999,
-};
-export const generationsLimitForTier = (
-  profileTier?: string | null,
-  override?: string | null
-): number => TIER_GENERATIONS[effectiveTier(profileTier, override)];
 
 // ── Google Play subscription model ───────────────────────────────────────────
 // iOS = 6 flat App Store product ids (PLAN_TO_SKU above). Google Play = 3

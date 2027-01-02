@@ -21,12 +21,12 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { Colors, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
-import { useAuthStore } from '../../store/authStore';
 import { functions, account } from '../../services/appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
 import { getToolIcon } from '../../constants/toolIcons';
 import { useToolsStore } from '../../store/toolsStore';
-import { generationsLimitForTier } from '../../services/billingService';
+import { useUsage } from '../../store/useUsage';
+import { leftLabel } from '../../utils/usage';
 import {
   buildConversationHistory,
   extractChatReply,
@@ -166,7 +166,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const ChatScreen = () => {
   const navigation = useNavigation<NavigationProp>();
-  const { profile, localSubscriptionOverride } = useAuthStore();
+  const usage = useUsage();
   const { tools, categories } = useToolsStore();
   const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -503,7 +503,7 @@ Be helpful, specific, and provide actionable advice. Use formatting with bullet 
           )}
           <View style={styles.creditsContainer}>
             <Feather name="zap" size={14} color={Colors.gold} />
-            <Text style={styles.creditsText}>{Math.max(0, generationsLimitForTier(profile?.subscription, localSubscriptionOverride) + (profile?.credits ?? 0) - (profile?.generationsUsed ?? 0))}</Text>
+            <Text style={styles.creditsText}>{leftLabel(usage)}</Text>
           </View>
         </View>
       </View>

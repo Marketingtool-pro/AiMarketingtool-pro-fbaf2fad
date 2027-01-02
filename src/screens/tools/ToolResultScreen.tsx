@@ -22,6 +22,8 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useToolsStore } from '../../store/toolsStore';
 import { getAppSettings } from '../../utils/appSettings';
 import { useAuthStore } from '../../store/authStore';
+import { askForReview } from '../../services/askForReview';
+import { track } from '../../services/funnel';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
 // Rich rendering of AI output (headings/bold/lists/tables) instead of raw
@@ -101,8 +103,14 @@ const ToolResultScreen = () => {
     [outputs]
   );
 
+  const resultKept = () => {
+    track('result_copied', { tool: toolSlug });
+    void askForReview();
+  };
+
   const handleCopy = async (content: string, id: string) => {
     await Clipboard.setStringAsync(content);
+    resultKept();
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
@@ -193,6 +201,7 @@ const ToolResultScreen = () => {
     const allContent = outputs.map(o => o.content).join('\n\n---\n\n');
     await Clipboard.setStringAsync(allContent);
     Alert.alert('Copied', 'All outputs copied to clipboard');
+    track('result_copied', { tool: toolSlug });
   };
 
   const handleShareAll = async () => {

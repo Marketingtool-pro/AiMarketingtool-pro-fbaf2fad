@@ -6,6 +6,7 @@ import { biometricService } from '../services/biometric';
 import { isE164 } from '../utils/phone';
 import { isReviewerLogin, parseReviewerKeys } from '../utils/reviewerAuth';
 import { readPlanOverride, serializePlanOverride } from '../utils/planOverride';
+import { usageNow } from '../utils/usage';
 import { signOutFirebase } from '../services/firebaseAuth';
 
 // Appwrite Functions return responseBody as either an object (newer SDK)
@@ -95,6 +96,7 @@ interface AuthState {
   grantEntitlement: (tier: UserProfile['subscription'], generationsLimit: number) => Promise<void>;
   grantCredits: (amount: number) => Promise<void>;
   incrementGenerationsUsed: (by?: number) => Promise<void>;
+  savePrefs: (changes: Record<string, unknown>) => Promise<void>;
   refreshProfile: () => Promise<void>;
   applyLocalEntitlement: (entitlement: LocalEntitlement) => void;
   clearError: () => void;
@@ -200,7 +202,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         passwordUpdate: new Date().toISOString(),
         emailVerification: true,
         phoneVerification: true,
-        prefs: {},
+        // The free week is over, so the reviewer meets the plans screen.
+        prefs: { usage: { period: 'free-over', limit: 0, creditsUsed: 0, trialStart: '2026-01-01T00:00:00.000Z' } },
       };
       // Still try to fetch/create a real profile in Appwrite so the app
       // behaves normally, but ignore errors so the reviewer isn't blocked.
@@ -733,20 +736,35 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   // persist to the same field so refreshProfile() reads back a consistent
   // value. A failed write must not lose the count or block the user.
   incrementGenerationsUsed: async (by = 1) => {
-    const { profile } = get();
+    const { profile, user, localSubscriptionOverride } = get();
     if (!profile) return;
-    const generationsUsed = (profile.generationsUsed ?? 0) + by;
-    set({ profile: { ...profile, generationsUsed } });
+    const now = usageNow(profile, user?.prefs, localSubscriptionOverride);
+    const generationsUsed = now.used + by;
+    const newPeriod = JSON.stringify((user?.prefs as { usage?: unknown } | undefined)?.usage) !== JSON.stringify(now.record);
+    set({
+      profile: { ...profile, generationsUsed },
+      ...(user && newPeriod ? { user: { ...user, prefs: { ...user.prefs, usage: now.record } } } : {}),
+    });
     try {
       const updated = await dbService.updateDocument<UserProfile & Models.Document>(
         COLLECTIONS.USERS,
         profile.$id,
         { generationsUsed }
       );
-      set({ profile: updated as UserProfile });
+      // A pack bought a moment ago may not be on the server record yet.
+      set({ profile: { ...updated, credits: Math.max(updated.credits ?? 0, profile.credits ?? 0) } as UserProfile });
+      // After the count: if this fails, the next run starts the period again
+      // instead of charging the old count to the new one.
+      if (newPeriod) await get().savePrefs({ usage: now.record });
     } catch (error: any) {
       console.warn('[AuthStore] incrementGenerationsUsed persist failed (local count kept):', error);
     }
+  },
+
+  // Saved in Appwrite with the account, next to any other preferences.
+  savePrefs: async (changes) => {
+    const user = await authService.savePrefs(changes);
+    set({ user });
   },
 
   refreshProfile: async () => {
