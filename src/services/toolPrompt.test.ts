@@ -19,7 +19,7 @@ describe('what the AI is asked', () => {
   });
   it('carries the sections, the business and the language', () => {
     const p = buildToolPrompt({ toolName: 'X', deliverable: 'Title; table', inputs: { mainInput: 'a' }, business: 'Business: Willow', language: 'Hindi' });
-    expect(p.user).toContain('Title; table');
+    expect(p.user).toContain('leave none out:\n1. Title\n2. Table');
     expect(p.user).toContain('Business: Willow');
     expect(p.user).toContain('Write everything in Hindi.');
   });
@@ -31,7 +31,8 @@ describe('what the AI is asked', () => {
     expect(splitOutputs(`${table}\n${END_MARKER}`, 1)).toEqual([table]);
   });
   it('tells the AI the date, so plans are not made for a past year', () => {
-    expect(buildToolPrompt({ toolName: 'X', inputs: {}, today: new Date('2027-01-02T12:00:00Z') }).user).toContain('Today is 2027-01-02');
+    expect(buildToolPrompt({ toolName: 'X', deliverable: 'A calendar table', inputs: {}, today: new Date('2027-01-02T12:00:00Z') }).user).toMatch(/Today is 2027-01-02[^]*Mother's Day: 2027-05-09/);
+    expect(buildToolPrompt({ toolName: 'X', deliverable: 'The short text', inputs: {} }).user).toContain('Do not mention today');
   });
   it('keeps both answers when two fields share a label', () => {
     expect(labelAnswers({ a: '1', b: '2' }, [{ name: 'a', label: 'Goal' }, { name: 'b', label: 'Goal' }])).toEqual({ Goal: '1', 'Goal (2)': '2' });
