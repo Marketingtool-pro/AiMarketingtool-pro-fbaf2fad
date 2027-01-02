@@ -12,7 +12,7 @@ test('accepts what the user said, in their own or similar words', () => {
   expect(unbackedClaims('Save 20% today. $24 each. Free shipping over $50. Organic wick. Loved by 1200 customers.', given)).toEqual([]);
 });
 test('plain writing has no claims', () => {
-  expect(unbackedClaims('Your feet stay dry. Sizes 5 to 13. Shop now.', 'Shoes')).toEqual([]);
+  expect(unbackedClaims('Your feet stay dry. Shop now.', 'Shoes')).toEqual([]);
 });
 
 test('finds invented proof and contact details, from real answers', () => {
@@ -26,4 +26,16 @@ test('finds invented proof and contact details, from real answers', () => {
 test('keeps proof the user gave, blanks and plain text', () => {
   expect(inventedFacts('Call (020) 555-1234. Rated 4.6 stars.', 'Phone (020) 555-1234, 4.6 stars')).toEqual([]);
   expect(inventedFacts('"[add customer quote here, one or two sentences]" - [name]. Studies to look for: remote work.', 'x')).toEqual([]);
+});
+
+test('finds a changed size range and made-up terms, from real answers', () => {
+  const given = 'Wide-fit trainers, $79, sizes 5 to 13, free returns for 60 days';
+  expect(unbackedClaims('Sizes 5 to 12. Free returns for 60 days.', given)).toEqual(['Sizes 5 to 12']);
+  expect(unbackedClaims('Sizes 5 to 13. Size 5-13.', given)).toEqual([]);
+  expect(unbackedClaims('Just send it back, no questions asked.', given, true)).toEqual(['no questions asked']);
+});
+test('finds reviews and crowds nobody mentioned, but not the advice to add one', () => {
+  expect(inventedFacts('60-day free returns and real customer reviews praising comfort.', 'Running shoes')).toEqual(['real customer reviews']);
+  expect(inventedFacts('Countless users are smashing their goals.', 'Fitness app')).toEqual(['Countless users']);
+  expect(inventedFacts('Proof: 1. Add a customer review or a test result.', 'Running shoes')).toEqual([]);
 });

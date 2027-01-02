@@ -11,7 +11,11 @@ const CLAIMS: RegExp[] = [
   /\b(?:eco-friendly|sustainabl[ey]|organic|vegan|cruelty-free|non-toxic|all-natural|certified|locally sourced|hypoallergenic)\b/gi,
   /\b\d[\d,]*\+? (?:happy |satisfied )?(?:customers|clients|families|reviews|users)\b/gi,
   /\b(?:\d+|two|three|four|five|six|eight|ten|twelve)[- ]?(?:days?|weeks?|months?|years?)(?= (?:course|program|return|warranty|trial|of experience|guarantee))/gi,
+  /\bno questions asked\b/gi,
 ];
+
+/** "Sizes 5 to 13" must not come back as "Sizes 5 to 12": every number counts. */
+const SIZES = /\bsizes? \d+(?:\.\d+)?\s?(?:to|-|–)\s?\d+(?:\.\d+)?/gi;
 
 /** Invented proof and contact details. Wrong in every tool, plans and reports too. */
 const FAKES: RegExp[] = [
@@ -24,6 +28,8 @@ const FAKES: RegExp[] = [
   /\b(?:hundreds|thousands|millions) of (?:\w+ )?(?:customers|clients|people|users|students|readers|families|buyers)\b|\b(?:trusted|loved) by (?:hundreds|thousands|millions)\b/gi,
   /\bover \d[\d,]* (?:\w+ )?(?:customers|clients|users|students|yogis|families|members)\b/gi,
   /\blifetime access\b/gi,
+  /\bcountless (?:\w+ )?(?:customers|clients|users|people|families|buyers|members)\b/gi,
+  /\b(?:real|verified|glowing|rave) (?:customer |buyer |user )?reviews\b/gi,
   /["“][^"”\n]{25,}["”][ \t]*(?:-|–|—)[ \t]*(?!\[)(?:A |An )?[A-Z][a-z]+(?: [A-Z][a-z]+)?/g,
 ];
 
@@ -36,7 +42,7 @@ export function inventedFacts(answer: string, given: string): string[] {
 }
 
 /** Only what a buyer could hold the user to: offers, guarantees, proof. */
-const OFFERS = [CLAIMS[0], CLAIMS[4], CLAIMS[5], CLAIMS[8]];
+const OFFERS = [CLAIMS[0], CLAIMS[4], CLAIMS[5], CLAIMS[8], CLAIMS[10]];
 
 const norm = (s: string) => s.toLowerCase().replace(/[,\s-]+/g, '').replace(/ly$|ed$|s$/, '');
 const digits = (s: string) => /\d[\d,.]*/.exec(s)?.[0].replace(/[,.]+$/, '').replace(/,/g, '');
@@ -57,6 +63,9 @@ export function unbackedClaims(answer: string, given: string, offersOnly = false
       const key = n ?? norm(claim);
       if (!out.has(key) || (out.get(key) as string).length < claim.length) out.set(key, claim);
     }
+  }
+  for (const [raw] of answer.replace(/\*\*/g, '').matchAll(SIZES)) {
+    if ((raw.match(/\d+(?:\.\d+)?/g) ?? []).some((n) => !numbers.has(n))) out.set(norm(raw), raw);
   }
   return [...out.values()];
 }
