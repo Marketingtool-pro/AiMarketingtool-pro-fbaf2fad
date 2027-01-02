@@ -14723,7 +14723,7 @@ module.exports = [
         "required": false
       }
     ],
-    "output": "A table or CSV in a code block with the columns Google Ads Editor needs; the steps to import; a check before posting; how to undo.",
+    "output": "The steps in Google Ads Editor for exactly this change, numbered; a table only for rows the user pasted; a check before posting; how to undo.",
     "variations": 1
   },
   {

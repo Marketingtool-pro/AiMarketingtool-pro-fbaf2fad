@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { unbackedClaims } from './claimCheck';
+import { inventedFacts, unbackedClaims } from './claimCheck';
 
 test('finds offers and proof the user never gave, from real answers', () => {
   expect(unbackedClaims('Up to 50% OFF on all gym wear!', 'Flash sale on gym wear, 24 hours')).toEqual(['Up to 50% OFF']);
@@ -13,4 +13,17 @@ test('accepts what the user said, in their own or similar words', () => {
 });
 test('plain writing has no claims', () => {
   expect(unbackedClaims('Your feet stay dry. Sizes 5 to 13. Shop now.', 'Shoes')).toEqual([]);
+});
+
+test('finds invented proof and contact details, from real answers', () => {
+  const f = (t: string) => inventedFacts(t, 'Home bakery in Leeds, 20 orders a month');
+  expect(f("'The best brownies!' ⭐️⭐️⭐️⭐️⭐️").length).toBe(1);
+  expect(f('Call us at (123) 456-7890!')).toEqual(['(123) 456-7890']);
+  expect(f('Research shows that over 60% of consumers decide on value.')).toEqual(['Research shows']);
+  expect(f('"I never thought I could take such photos!" - A Satisfied Student').length).toBe(1);
+  expect(f('Join thousands of satisfied customers!')).toEqual(['thousands of satisfied customers']);
+});
+test('keeps proof the user gave, blanks and plain text', () => {
+  expect(inventedFacts('Call (020) 555-1234. Rated 4.6 stars.', 'Phone (020) 555-1234, 4.6 stars')).toEqual([]);
+  expect(inventedFacts('"[add customer quote here, one or two sentences]" - [name]. Studies to look for: remote work.', 'x')).toEqual([]);
 });

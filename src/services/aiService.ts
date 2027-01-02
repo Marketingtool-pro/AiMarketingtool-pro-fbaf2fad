@@ -5,6 +5,7 @@
 import { functions, account } from './appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
 import { checkedRun } from './answerCheck';
+import { guideFor } from '../data/toolGuides';
 import { buildToolPrompt, type PromptField } from './toolPrompt';
 import { extractToolOutputs, withTimeout, TimeoutError } from './aiResponse';
 
@@ -58,7 +59,7 @@ async function runTool(request: AIGenerationRequest, addition = ''): Promise<AIG
     toolSlug, toolName, toolDescription, toolCategory, deliverable, fields, business,
     inputs, tone, language, outputCount = 1, userId, tier, simulation,
   } = request;
-  const prompt = buildToolPrompt({ toolName, toolDescription, deliverable, fields, inputs, business, tone, language, outputCount });
+  const prompt = buildToolPrompt({ toolName, toolDescription, deliverable, fields, inputs, business, tone, language, outputCount, guide: guideFor(toolSlug) });
   if (addition) prompt.user += `\n\n${addition}`;
 
   // ONLY path: the Appwrite function tool-executor, authenticated with the
@@ -180,7 +181,7 @@ async function runTool(request: AIGenerationRequest, addition = ''): Promise<AIG
 /** One tool run, with the answer checked before anyone sees it. */
 export async function generateAIContent(request: AIGenerationRequest): Promise<AIGenerationResponse> {
   const text = [request.business ?? '', ...Object.values(request.inputs ?? {}).map(String)].join('\n');
-  return checkedRun((addition) => runTool(request, addition), { text, isCopy: (request.outputCount ?? 1) > 1 || !!request.isCopy });
+  return checkedRun((addition) => runTool(request, addition), { text, isCopy: (request.outputCount ?? 1) > 1 || !!request.isCopy, deliverable: request.deliverable });
 }
 
 // Check if AI service is available

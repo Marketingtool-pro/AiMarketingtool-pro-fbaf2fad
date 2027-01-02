@@ -13,6 +13,28 @@ const CLAIMS: RegExp[] = [
   /\b(?:\d+|two|three|four|five|six|eight|ten|twelve)[- ]?(?:days?|weeks?|months?|years?)(?= (?:course|program|return|warranty|trial|of experience|guarantee))/gi,
 ];
 
+/** Invented proof and contact details. Wrong in every tool, plans and reports too. */
+const FAKES: RegExp[] = [
+  /(?:\+?\d{1,3}[ .-]?)?\(\d{3}\) ?\d{3}[ .-]\d{4}\b|\b\d{3}[.-]\d{3}[.-]\d{4}\b/g,
+  /\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/gi,
+  /\b\d{1,4} [A-Z][a-z]+ (?:St|Street|Ave|Avenue|Road|Rd|Lane|Ln)\b/g,
+  /(?:⭐️?\s?){3,}|\b[1-5](?:\.\d)? (?:out of 5|stars?)\b/g,
+  /\b(?:recent |several |many )?(?:studies|surveys|research(?:ers)?|experts)(?: \w+){0,4} (?:shows?|indicates?|suggests?|finds?|found|says?|reports?|reveals?)\b/gi,
+  /\baccording to (?:recent |several )?(?:studies|surveys|research|experts)\b/gi,
+  /\b(?:hundreds|thousands|millions) of (?:\w+ )?(?:customers|clients|people|users|students|readers|families|buyers)\b|\b(?:trusted|loved) by (?:hundreds|thousands|millions)\b/gi,
+  /\bover \d[\d,]* (?:\w+ )?(?:customers|clients|users|students|yogis|families|members)\b/gi,
+  /\blifetime access\b/gi,
+  /["“][^"”\n]{25,}["”][ \t]*(?:-|–|—)[ \t]*(?!\[)(?:A |An )?[A-Z][a-z]+(?: [A-Z][a-z]+)?/g,
+];
+
+/** What the answer states as fact about the world or the user and nobody gave. */
+export function inventedFacts(answer: string, given: string): string[] {
+  const source = given.toLowerCase().replace(/\s+/g, ' ');
+  const text = answer.replace(/\*\*/g, '');
+  const found = FAKES.flatMap((re) => [...text.matchAll(re)].map((m) => m[0].trim()));
+  return [...new Set(found)].filter((f) => !source.includes(f.toLowerCase().replace(/\s+/g, ' ')) && !source.includes(f.toLowerCase().replace(/^["“]|["”].*$/g, '')));
+}
+
 /** Only what a buyer could hold the user to: offers, guarantees, proof. */
 const OFFERS = [CLAIMS[0], CLAIMS[4], CLAIMS[5], CLAIMS[8]];
 
@@ -22,6 +44,7 @@ const digits = (s: string) => /\d[\d,.]*/.exec(s)?.[0].replace(/[,.]+$/, '').rep
 export function unbackedClaims(answer: string, given: string, offersOnly = false): string[] {
   const source = norm(given);
   const numbers = new Set((given.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, '').replace(/,/g, '')));
+  for (const [, n] of given.matchAll(/(\d+(?:\.\d+)?)k\b/gi)) numbers.add(String(Number(n) * 1000)); // "40k" is 40,000
   const out = new Map<string, string>();
   for (const re of offersOnly ? OFFERS : CLAIMS) {
     for (const [raw] of answer.replace(/\*\*/g, '').matchAll(re)) {

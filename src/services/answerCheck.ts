@@ -1,5 +1,7 @@
-import { unbackedClaims } from './claimCheck';
+import { inventedFacts, unbackedClaims } from './claimCheck';
+import { missingParts, tidyAnswer } from './answerParts';
 import { corrections, wrongSums } from './sumCheck';
+import { wrongTotals } from './totalCheck';
 import { looseRow, readTable } from '../utils/mdTable';
 
 interface Answer {
@@ -13,12 +15,16 @@ interface Given {
   text: string;
   /** Ads, posts and mails: a made-up offer there is a promise to a buyer. */
   isCopy: boolean;
+  /** What the tool was asked to return. */
+  deliverable?: string;
 }
 
 interface Problems {
   cut: boolean;
   sums: string[];
   claims: string[];
+  facts: string[];
+  missing: string[];
 }
 
 function tableStart(lines: string[]): number {
@@ -47,13 +53,15 @@ export function endsInCutTable(text: string): boolean {
 function problems(text: string, given: Given): Problems {
   return {
     cut: text.split('\u0000').some(endsInCutTable),
-    sums: corrections(wrongSums(text)),
+    sums: [...corrections(wrongSums(text)), ...text.split('\u0000').flatMap(wrongTotals)],
     claims: unbackedClaims(text, given.text, !given.isCopy),
+    facts: inventedFacts(text, given.text),
+    missing: [...new Set(text.split('\u0000').flatMap((o) => missingParts(o, given.deliverable ?? '')))],
   };
 }
 
 // An offer in a plan is only an idea: it gets a note, not a second run.
-const count = (p: Problems, given: Given) => (p.cut ? 100 : 0) + p.sums.length + (given.isCopy ? p.claims.length : 0);
+const count = (p: Problems, given: Given) => (p.cut ? 100 : 0) + p.sums.length + p.facts.length + p.missing.length + (given.isCopy ? p.claims.length : 0);
 const list = (lines: string[]) => lines.map((l) => `- ${l}`).join('\n');
 
 /**
@@ -62,19 +70,22 @@ const list = (lines: string[]) => lines.map((l) => `- ${l}`).join('\n');
  * is written under the answer, so nobody posts it without knowing.
  */
 export async function checkedRun<T extends Answer>(run: (addition: string) => Promise<T>, given: Given): Promise<T> {
-  const first = await run('');
+  const tidy = (a: T): T => ({ ...a, outputs: a.outputs.map(tidyAnswer) });
+  const first = tidy(await run(''));
   const found = problems(first.outputs.join('\u0000'), given);
   if (!first.success || found.claims.length + count(found, given) === 0) return first;
 
-  const again = count(found, given) === 0 ? first : await run(
+  const again = count(found, given) === 0 ? first : tidy(await run(
     [
       found.cut ? 'Your last answer was cut off. Write every table in full, and keep cells short.' : '',
       found.sums.length ? `Use these results, worked out by a calculator, and everything that follows from them:\n${list(found.sums)}` : '',
+      found.missing.length ? `These parts were missing. Write them too, each under its own label:\n${list(found.missing)}` : '',
+      found.facts.length ? `You made these up. Leave them out or write a blank in [brackets]:\n${list(found.facts)}` : '',
       found.claims.length ? `The user never said these things, so do not write them or anything like them:\n${list(found.claims)}` : '',
     ]
       .filter(Boolean)
       .join('\n\n'),
-  );
+  ));
   const better = again.success && count(problems(again.outputs.join('\u0000'), given), given) < count(found, given) ? again : first;
 
   if (problems(better.outputs.join('\u0000'), given).cut) {
@@ -88,7 +99,7 @@ export async function checkedRun<T extends Answer>(run: (addition: string) => Pr
       return [
         o,
         left.sums.length ? `**Corrected by the app:**\n${list(left.sums)}` : '',
-        left.claims.length ? `**Not in your details, check before you use it:** ${left.claims.join(', ')}` : '',
+        left.claims.length + left.facts.length ? `**Not in your details, check before you use it:** ${[...left.facts, ...left.claims].join(', ')}` : '',
       ]
         .filter(Boolean)
         .join('\n\n');
