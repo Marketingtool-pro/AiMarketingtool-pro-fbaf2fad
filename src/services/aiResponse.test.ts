@@ -3,6 +3,7 @@ import {
   assertToolSuccess,
   splitOutputs,
   extractToolOutputs,
+  missingInput,
   extractChatReply,
   parseFunctionJson,
   isNetworkError,
@@ -187,5 +188,17 @@ describe('chat history', () => {
 
   test('removeFailedTurn with an unknown id changes nothing', () => {
     expect(removeFailedTurn(msgs, 'x').map((m) => m.id)).toEqual(['1', '2', '3', '4']);
+  });
+});
+
+describe('too little input', () => {
+  const body = (text: string) => JSON.stringify({ success: true, outputs: [text] });
+  test('a real answer that asked for data and then made it up is stopped', () => {
+    const real = 'To do this I need:  \n- Your ad results in the correct format, e.g., "Ad Name | Clicks"\n\n**Assumed:** I will assume results.\n\n| Ad Name | Decision |\n|---|---|\n| Spring Sale | Keep |';
+    expect(() => extractToolOutputs(body(real), 1)).toThrow('To do this I need');
+    expect(missingInput(real)).not.toMatch(/Spring Sale|Assumed/);
+  });
+  test('a normal answer passes', () => {
+    expect(extractToolOutputs(body('**Verdict:** tired. To do this, change the photo.'), 1).outputs).toHaveLength(1);
   });
 });

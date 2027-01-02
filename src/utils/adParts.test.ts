@@ -33,3 +33,22 @@ describe('ad parts', () => {
     expect(adParts('Headline: Only this')).toBeNull();
   });
 });
+
+describe('shapes the AI really wrote', () => {
+  const ad = (t: string) => adParts(t);
+  it('takes the text above the headline as the ad text when it has no label', () => {
+    expect(ad('You left a $120 backpack in your cart. Our free 30-day returns mean you can exchange it.\n\n**Headline:** Size worries?\n**Button:** Shop Now')).toMatchObject({
+      title: '', primary: 'You left a $120 backpack in your cart. Our free 30-day returns mean you can exchange it.', headline: 'Size worries?', button: 'Shop Now',
+    });
+  });
+  it('keeps an introduction out of the ad, but does not drop it', () => {
+    expect(ad('Soy candles, $24 each.\n\n### Variation 1: Gifting Made Simple\n**Primary Text:** Looking for a gift?\n**Headline:** A candle they will use')).toMatchObject({
+      title: 'Gifting Made Simple', primary: 'Looking for a gift?', rest: 'Soy candles, $24 each.',
+    });
+  });
+  it('keeps labels the ad has no place for', () => {
+    expect(ad('### Ad Variation 2\n**What to keep:** Free returns\n**Hook:** No hassle\n**Primary text:** Shoes that fit.\n**Headline:** Fit or free return\n**Visual idea:** A runner')).toMatchObject({
+      title: '', primary: 'Shoes that fit.', picture: 'A runner', rest: 'What to keep: Free returns\nHook: No hassle',
+    });
+  });
+});

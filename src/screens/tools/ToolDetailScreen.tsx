@@ -25,6 +25,7 @@ import { effectiveTier } from '../../services/billingService';
 import { track } from '../../services/funnel';
 import { useUsage } from '../../store/useUsage';
 import { leftLabel, limitMessage } from '../../utils/usage';
+import { missingData } from '../../utils/inputCheck';
 import { businessFrom, hasBusiness } from '../../utils/businessProfile';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
@@ -63,6 +64,7 @@ const ToolDetailScreen = () => {
   const [selectedTone, setSelectedTone] = useState('professional');
   const [selectedLanguage, setSelectedLanguage] = useState('English');
   const [outputCount, setOutputCount] = useState(1);
+  const [showOptions, setShowOptions] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const business = businessFrom(user?.prefs);
   const usage = useUsage();
@@ -110,6 +112,12 @@ const ToolDetailScreen = () => {
         Alert.alert('Required Field', `Please fill in ${input.label}`);
         return false;
       }
+    }
+    const main = tool.inputs[0];
+    const missing = main && missingData(main.placeholder, inputValues[main.name] ?? '');
+    if (missing) {
+      Alert.alert('Add your data first', `This tool reads only what you put in the box.\n\n${missing}`);
+      return false;
     }
     return true;
   };
@@ -293,13 +301,6 @@ const ToolDetailScreen = () => {
               <Text style={styles.toolDescription}>{tool.shortDescription}</Text>
             </View>
           </View>
-
-          <View style={styles.toolStats}>
-            <View style={styles.statItem}>
-              <Feather name="clock" size={16} color={Colors.textSecondary} />
-              <Text style={styles.statText}>~10 sec</Text>
-            </View>
-          </View>
         </LinearGradient>
 
         <ScrollView
@@ -329,6 +330,15 @@ const ToolDetailScreen = () => {
           {/* Dynamic Inputs */}
           {tool.inputs.map(renderInput)}
 
+          <TouchableOpacity style={styles.optionsRow} onPress={() => setShowOptions((v) => !v)} accessibilityLabel="Tone, language and number of versions">
+            <Feather name="sliders" size={18} color={Colors.accentLight} />
+            <Text style={styles.optionsText}>
+              {[schemaToneField ? '' : selectedTone.charAt(0).toUpperCase() + selectedTone.slice(1), selectedLanguage, outputCount === 1 ? '1 version' : `${outputCount} versions`].filter(Boolean).join(' · ')}
+            </Text>
+            <Feather name={showOptions ? 'chevron-up' : 'chevron-down'} size={18} color={Colors.textSecondary} />
+          </TouchableOpacity>
+          {showOptions && (
+          <>
           {/* Tone Selection — hidden when the tool's own schema already has a
               tone field (prevents the duplicate double-tone picker) */}
           {!schemaToneField && (
@@ -390,7 +400,7 @@ const ToolDetailScreen = () => {
 
           {/* Output Count */}
           <View style={styles.inputGroup}>
-            <Text style={styles.inputLabel}>Number of Outputs</Text>
+            <Text style={styles.inputLabel}>Versions</Text>
             <View style={styles.outputCountContainer}>
               {[1, 3, 5].map((count) => (
                 <TouchableOpacity
@@ -413,6 +423,8 @@ const ToolDetailScreen = () => {
               ))}
             </View>
           </View>
+          </>
+          )}
 
           {/* Credits Info — visible for every tier: paid users and token
               buyers must see their remaining generations too. Only render the
@@ -456,7 +468,7 @@ const ToolDetailScreen = () => {
                 style={styles.generateButton}
               >
                 <LinearGradient
-                  colors={isLockedForUser ? ['#F59E0B', '#D97706'] : Gradients.primary}
+                  colors={isLockedForUser ? ['#F59E0B', '#D97706'] : Gradients.button}
                   style={styles.generateGradient}
                 >
                   {isGenerating ? (
@@ -470,7 +482,7 @@ const ToolDetailScreen = () => {
                     <View style={styles.generateContent}>
                       <Feather name={isLockedForUser ? 'lock' : 'zap'} size={24} color={Colors.white} />
                       <Text style={styles.generateText}>
-                        {isLockedForUser ? 'Upgrade to Pro' : 'Generate Content'}
+                        {isLockedForUser ? 'Upgrade to Pro' : 'Create'}
                       </Text>
                     </View>
                   )}
@@ -485,6 +497,16 @@ const ToolDetailScreen = () => {
 };
 
 const styles = StyleSheet.create({
+  optionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: Colors.surfaceLight,
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.md,
+    marginBottom: Spacing.lg,
+  },
+  optionsText: { flex: 1, color: Colors.text, fontSize: 14 },
   businessCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -601,19 +623,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textSecondary,
     lineHeight: 20,
-  },
-  toolStats: {
-    flexDirection: 'row',
-    gap: Spacing.lg,
-  },
-  statItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  statText: {
-    fontSize: 14,
-    color: Colors.textSecondary,
   },
   content: {
     flex: 1,

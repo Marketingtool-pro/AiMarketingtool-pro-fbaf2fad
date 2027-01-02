@@ -8,6 +8,8 @@ export interface PromptField {
 }
 
 export interface ToolPromptRequest {
+  /** For tests. */
+  today?: Date;
   toolName: string;
   toolDescription?: string;
   /** The exact sections this tool must return (`output` in src/data/tools.js). */
@@ -52,13 +54,14 @@ export function labelAnswers(inputs: Record<string, unknown>, fields: PromptFiel
 const RULES = [
   'Use only facts and numbers from the user. Never invent statistics, results, prices, reviews, quotes, names, search volumes, trends or competitor data.',
   'You cannot open links, accounts or live data. Never say or suggest that you did.',
+  'To judge, compare or summarise something, use only what the user pasted. If they did not paste it, do not make up ads, rivals, rows, clicks or scores. Write only: "To do this I need:" and a short list of what to paste, with one example line in the right format.',
   'If something important is missing, make the most sensible assumption, go on, and list it in one last line that starts with "Assumed:". Do not ask questions.',
   'Show the sum for every number you work out, and check that totals add up.',
   'Give finished text the user can copy and use now. Be specific to this user; no general advice that fits everyone.',
   'Promise no guarantee, award, result or deadline that the user did not give.',
   'Name a real detail from the user in the first line. Write as a person who knows the product talks to one buyer. Avoid worn phrases such as: elevate, unlock, unleash, transform, discover, indulge, delight, perfect for, look no further, game-changer, take it to the next level.',
   'Follow the character limits. Plain words, short sentences.',
-  'It is read on a phone: Markdown with short headings, tables of at most 4 columns with short cells, otherwise lists.',
+  'It is read on a phone: Markdown with short headings, tables of at most 4 columns with short cells, otherwise lists. No LaTeX: write sums as plain text. A table is its header line, then one line |--|--|, then its rows. Never write three dashes, three stars or three # signs in a row.',
   'Start with the result. No greeting, no introduction, no closing offer.',
 ];
 
@@ -85,6 +88,7 @@ export function buildToolPrompt(req: ToolPromptRequest): ToolPrompt {
     '--- USER INPUT ---',
     ...Object.entries(labelled).map(([label, value]) => `${label}: ${value}`),
     '',
+    `Today is ${(req.today ?? new Date()).toISOString().slice(0, 10)}. Use this year and later dates only.`,
     `Tone: ${req.tone || 'professional'}`,
     count === 1
       ? `Give one complete answer. After its last line write a line with exactly ${END_MARKER}`

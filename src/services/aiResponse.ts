@@ -116,6 +116,17 @@ export function splitOutputs(content: string, count: number): string[] {
   return parts.slice(0, Math.max(1, count));
 }
 
+/**
+ * "To do this I need: ..." means the input was too thin. The AI often goes on
+ * and makes up the data anyway, so only the list of what is missing is kept,
+ * and the run is not shown as a result or counted.
+ */
+export function missingInput(content: string): string | null {
+  const text = content.replace(/\*\*/g, '').trim();
+  if (!/^#*\s*to do this,? i need:/i.test(text)) return null;
+  return text.replace(/^#*\s*/, '').split(/\n\s*(?:-{3,}|\||#{1,6}\s|Assumed:)/i)[0].trim();
+}
+
 /** Parse, validate and split a tool-executor response body into outputs. */
 export function extractToolOutputs(
   responseBody: unknown,
@@ -126,6 +137,8 @@ export function extractToolOutputs(
     return { outputs: ok.outputs.slice(0, Math.max(1, count)), tokensUsed: ok.tokensUsed };
   }
   const single = ok.outputs?.[0] ?? ok.text ?? '';
+  const needs = missingInput(single);
+  if (needs) throw new AIResponseError(needs);
   return { outputs: splitOutputs(single, count), tokensUsed: ok.tokensUsed };
 }
 
