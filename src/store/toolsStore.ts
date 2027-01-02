@@ -5,6 +5,8 @@ import { generateAIContent } from '../services/aiService';
 import { ToolIconImagesKeys, setToolIconOverride, getToolIcon as _getToolIcon } from '../constants/toolIcons';
 import { useAuthStore } from './authStore';
 import { effectiveTier } from '../services/billingService';
+import { loadBusiness } from '../utils/businessProfile';
+import { businessText } from '../utils/businessText';
 
 export interface Tool {
   $id: string;
@@ -20,10 +22,12 @@ export interface Tool {
   outputType: 'text' | 'image' | 'code' | 'html';
   exampleOutput?: string;
   tags: string[];
-  // Honest-deliverable note shown on the tool screen for tools whose name
-  // implies media rendering / scheduling / live data: every tool produces an
-  // AI TEXT deliverable (scripts, plans, analyses) — never a fake render.
+  /** The exact sections the AI must return for this tool. */
   deliverable?: string;
+  /** How many versions to offer first: several for copy, one for an analysis. */
+  variations: number;
+  /** The result screen offers to make a picture for it. */
+  picture: boolean;
 }
 
 interface RawTool {
@@ -33,6 +37,9 @@ interface RawTool {
   badge?: string;
   isPro?: boolean;
   formFields?: ToolInput[];
+  output?: string;
+  variations?: number;
+  picture?: boolean;
 }
 
 export interface ToolInput {
@@ -215,27 +222,11 @@ function badgeToCategory(badge: string, name: string): string {
 // Canonical source of truth: tools.json (mirrors the web app's 314-tool catalog).
 // No hardcoded sample arrays, no fake usage/rating/trending metadata.
 
-// Tools whose names imply non-text outcomes get an explicit expectation note
-// (MOBILE_TOOLS_POLICY: no misleading claims, no hidden limitations).
-function deriveDeliverable(slug: string, name: string): string | undefined {
-  const s = `${slug} ${name}`.toLowerCase();
-  if (/image|video|reel|photo|thumbnail|logo|banner|visual|carousel|design/.test(s)) {
-    return 'Delivers scripts, captions & creative direction as text — render the visuals in your design or editing app.';
-  }
-  if (/schedul|auto-post|posting|publisher|automation/.test(s)) {
-    return 'Delivers your posting plan & schedule as text — live scheduling runs on the web platform.';
-  }
-  if (/analyz|tracker|monitor|audit|finder/.test(s)) {
-    return 'Delivers an expert AI analysis & recommendations based on the details you provide.';
-  }
-  return undefined;
-}
-
 const ALL_TOOLS: Tool[] = allToolsRaw.map((t, i) => ({
   $id: `t${i}`,
   name: t.name || 'Tool',
   slug: t.slug || `tool-${i}`,
-  shortDescription: t.description?.slice(0, 80) || '',
+  shortDescription: t.description || '',
   description: t.description || '',
   icon: 'zap',
   category: badgeToCategory(t.badge || '', t.name || ''),
@@ -243,7 +234,9 @@ const ALL_TOOLS: Tool[] = allToolsRaw.map((t, i) => ({
   isPro: t.isPro === false ? false : deriveIsPro(t.slug || ''),
   inputs: t.formFields || [{ name: 'mainInput', label: 'Input', type: 'textarea', required: true }],
   outputType: 'text',
-  deliverable: deriveDeliverable(t.slug || '', t.name || ''),
+  deliverable: t.output,
+  variations: t.variations || 1,
+  picture: !!t.picture,
   tags: [t.badge].filter(Boolean),
 })) as Tool[];
 
@@ -418,7 +411,7 @@ export const useToolsStore = create<ToolsState>((set, get) => ({
         throw new Error('Tool not found');
       }
 
-      const outputCount = inputs.outputCount || 3;
+      const outputCount = inputs.outputCount || tool.variations;
 
       // Plan enforcement: tell the server which tier is generating. Per the mobile
       // policy, ALL tiers run REAL execution — free is limited by QUOTA, not by demo.
@@ -435,6 +428,8 @@ export const useToolsStore = create<ToolsState>((set, get) => ({
         toolDescription: tool.description,
         toolCategory: tool.category,
         deliverable: tool.deliverable,
+        fields: tool.inputs,
+        business: businessText(await loadBusiness(useAuthStore.getState().user?.$id)),
         inputs,
         tone: inputs.tone,
         language: inputs.language,

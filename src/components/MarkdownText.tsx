@@ -90,11 +90,12 @@ const MarkdownText: React.FC<Props> = ({ content, maxChars, textStyle }) => {
     // table row — render as aligned monospace-ish row (skip separator rows)
     if (/^\s*\|.*\|\s*$/.test(line)) {
       if (/^\s*\|[\s\-:|]+\|\s*$/.test(line)) return; // |---|---| separator
-      const cells = line.trim().slice(1, -1).split('|').map(c => c.trim());
+      const cells = line.trim().slice(1, -1).split('|').map(c => c.trim().replace(/<br\s*\/?>/gi, '\n'));
+      const isHeader = /^\s*\|[\s\-:|]+\|\s*$/.test(lines[idx + 1] || '');
       blocks.push(
         <View key={key} style={styles.tableRow}>
           {cells.map((c, ci) => (
-            <Text key={`${key}-c${ci}`} style={[styles.tableCell, textStyle]}>
+            <Text key={`${key}-c${ci}`} style={[styles.tableCell, isHeader && styles.bold, textStyle]}>
               {renderInline(c, `${key}-c${ci}`)}
             </Text>
           ))}

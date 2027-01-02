@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -16,17 +16,13 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { Feather } from '@expo/vector-icons';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import { useToolsStore, Tool, ToolInput } from '../../store/toolsStore';
 import { useAuthStore } from '../../store/authStore';
 import { effectiveTier, generationsLimitForTier } from '../../services/billingService';
-// Generated images are remote URLs. expo-image (Glide-backed on Android)
-// downsamples + caches them; plain RN <Image> network loads are what Play
-// Console flags under "bitmap image optimization".
-import { Image as ExpoImage } from 'expo-image';
-import { imageService, GeneratedImage } from '../../services/imageService';
+import { EMPTY_BUSINESS, hasBusiness, loadBusiness } from '../../utils/businessProfile';
 import { Colors, Gradients, Spacing, BorderRadius, HEADER_TOP_PADDING } from '../../constants/theme';
 import { getToolIcon } from '../../constants/toolIcons';
 
@@ -54,7 +50,7 @@ const ToolDetailScreen = () => {
   const route = useRoute<RouteType>();
   const { toolSlug, prefillInputs } = route.params;
   const { tools, generateContent, isGenerating } = useToolsStore();
-  const { profile, localSubscriptionOverride, incrementGenerationsUsed } = useAuthStore();
+  const { user, profile, localSubscriptionOverride, incrementGenerationsUsed } = useAuthStore();
   // Tier-aware gating: Starter unlocks the standard platform, PRO-badged tools
   // need Pro or higher (matches marketingtool.pro/pricing).
   const tier = effectiveTier(profile?.subscription, localSubscriptionOverride);
@@ -63,10 +59,9 @@ const ToolDetailScreen = () => {
   const [inputValues, setInputValues] = useState<Record<string, string>>({});
   const [selectedTone, setSelectedTone] = useState('professional');
   const [selectedLanguage, setSelectedLanguage] = useState('English');
-  const [outputCount, setOutputCount] = useState(3);
+  const [outputCount, setOutputCount] = useState(1);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  // Real media output for image-type tools (rendered inline, sharable to IG)
-  const [generatedImage, setGeneratedImage] = useState<GeneratedImage | null>(null);
+  const [business, setBusiness] = useState(EMPTY_BUSINESS);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const tones = ['Professional', 'Casual', 'Friendly', 'Persuasive', 'Formal', 'Creative'];
@@ -89,6 +84,7 @@ const ToolDetailScreen = () => {
     if (foundTool) {
       setTimeout(() => {
         setTool(foundTool);
+        setOutputCount(foundTool.variations);
         // Initialize input values (prefill if coming from regenerate)
         const initialValues: Record<string, string> = {};
         foundTool.inputs.forEach(input => {
@@ -98,6 +94,15 @@ const ToolDetailScreen = () => {
       }, 0);
     }
   }, [toolSlug, tools, prefillInputs]);
+
+  // Read again on return from the My business screen.
+  useFocusEffect(
+    useCallback(() => {
+      let open = true;
+      loadBusiness(user?.$id).then((b) => { if (open) setBusiness(b); });
+      return () => { open = false; };
+    }, [user?.$id]),
+  );
 
   const handleInputChange = (name: string, value: string) => {
     setInputValues(prev => ({ ...prev, [name]: value }));
@@ -151,24 +156,6 @@ const ToolDetailScreen = () => {
     }, 1000);
 
     try {
-      // Image-type tools produce a REAL image (Gemini image model) instead of
-      // text: rendered inline below, savable, and sharable straight to Instagram.
-      const isImageTool = /image|photo|thumbnail|logo|banner|carousel|visual/.test(tool.slug);
-      if (isImageTool) {
-        const img = await imageService.generateImage({
-          prompt: Object.values(inputValues).filter(Boolean).join('. '),
-          toolSlug: tool.slug,
-          style: selectedTone,
-          platform: /story/.test(tool.slug) ? 'instagram-story' : 'instagram-post',
-        });
-        // imageService throws unless the server returned success + an image,
-        // so only a real image reaches this line and gets counted.
-        if (!img?.image) throw new Error('Image generation failed. Please try again.');
-        setGeneratedImage(img);
-        await incrementGenerationsUsed();
-        return;
-      }
-
       const result = await generateContent(tool.$id, {
         ...inputValues,
         tone: effectiveTone,
@@ -300,9 +287,6 @@ const ToolDetailScreen = () => {
             <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
               <Feather name="arrow-left" size={24} color={Colors.white} />
             </TouchableOpacity>
-            <View style={styles.favoriteButton}>
-              <Feather name="heart" size={24} color={Colors.white} />
-            </View>
           </View>
 
           <View style={styles.toolInfo}>
@@ -336,62 +320,26 @@ const ToolDetailScreen = () => {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Honest deliverable note — tools whose names imply media rendering,
-              scheduling or live data state clearly what the AI delivers. */}
-          {!!tool.deliverable && (
-            <View style={{
-              flexDirection: 'row', alignItems: 'center', gap: 8,
-              backgroundColor: 'rgba(124,58,237,0.12)', borderRadius: 10,
-              padding: 10, marginBottom: 12,
-            }}>
-              <Feather name="info" size={14} color="#A78BFA" />
-              <Text style={{ color: '#C4B5FD', fontSize: 12, flex: 1 }}>{tool.deliverable}</Text>
+          {/* Details from "My business" go into every tool, so they are typed once. */}
+          <TouchableOpacity style={styles.businessCard} onPress={() => navigation.navigate('BusinessProfile')}>
+            <Feather name="briefcase" size={18} color={Colors.accentLight} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.businessTitle}>
+                {!hasBusiness(business)
+                  ? 'Add your business once'
+                  : business.enabled
+                    ? `Using: ${business.name || business.sells}`
+                    : 'My business is switched off'}
+              </Text>
+              <Text style={styles.businessText}>
+                {hasBusiness(business) ? 'Tap to edit.' : 'Paste your link or type a few lines. Every tool will use it.'}
+              </Text>
             </View>
-          )}
+            <Feather name="chevron-right" size={18} color={Colors.textSecondary} />
+          </TouchableOpacity>
 
           {/* Dynamic Inputs */}
           {tool.inputs.map(renderInput)}
-
-          {/* Real image result — render, caption, and share to Instagram */}
-          {!!generatedImage && (
-            <View style={{
-              backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14,
-              padding: 12, marginTop: 16,
-            }}>
-              <ExpoImage
-                source={{ uri: generatedImage.image }}
-                style={{ width: '100%', aspectRatio: 1, borderRadius: 10 }}
-                contentFit="cover"
-              />
-              <Text style={{ color: Colors.textSecondary, fontSize: 13, marginTop: 10 }}>
-                {generatedImage.caption}
-              </Text>
-              <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
-                <TouchableOpacity
-                  onPress={() => imageService.share(generatedImage.image).catch((e) =>
-                    Alert.alert('Share failed', e?.message || 'Please try again'))}
-                  style={{
-                    flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center',
-                    gap: 6, backgroundColor: '#7C3AED', borderRadius: 10, paddingVertical: 12,
-                  }}
-                >
-                  <Feather name="instagram" size={16} color="#FFF" />
-                  <Text style={{ color: '#FFF', fontWeight: '600' }}>Share / Post</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => setGeneratedImage(null)}
-                  style={{
-                    flexDirection: 'row', justifyContent: 'center', alignItems: 'center',
-                    gap: 6, borderColor: '#7C3AED', borderWidth: 1, borderRadius: 10,
-                    paddingVertical: 12, paddingHorizontal: 16,
-                  }}
-                >
-                  <Feather name="refresh-cw" size={16} color="#A78BFA" />
-                  <Text style={{ color: '#A78BFA', fontWeight: '600' }}>New</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
 
           {/* Tone Selection — hidden when the tool's own schema already has a
               tone field (prevents the duplicate double-tone picker) */}
@@ -549,6 +497,17 @@ const ToolDetailScreen = () => {
 };
 
 const styles = StyleSheet.create({
+  businessCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: 'rgba(124,58,237,0.12)',
+    borderRadius: BorderRadius.sm,
+    padding: Spacing.md,
+    marginBottom: Spacing.lg,
+  },
+  businessTitle: { color: Colors.white, fontSize: 14, fontWeight: '600' },
+  businessText: { color: Colors.textSecondary, fontSize: 12, marginTop: 2 },
   webAppBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -593,14 +552,6 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   backButton: {
-    width: 44,
-    height: 44,
-    borderRadius: BorderRadius.full,
-    backgroundColor: Colors.surface,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  favoriteButton: {
     width: 44,
     height: 44,
     borderRadius: BorderRadius.full,

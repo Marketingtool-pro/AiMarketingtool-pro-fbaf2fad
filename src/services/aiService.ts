@@ -4,6 +4,7 @@
 
 import { functions, account } from './appwrite';
 import { ExecutionMethod } from 'react-native-appwrite';
+import { buildToolPrompt, type PromptField } from './toolPrompt';
 import { extractToolOutputs, withTimeout, TimeoutError } from './aiResponse';
 
 const TOOL_EXECUTOR_FUNCTION_ID = 'tool-executor';
@@ -22,6 +23,10 @@ export interface AIGenerationRequest {
   toolDescription?: string;
   toolCategory?: string;
   deliverable?: string;
+  /** The form's fields, so answers are sent under the labels the user saw. */
+  fields?: PromptField[];
+  /** "My business" as text. */
+  business?: string;
   inputs: Record<string, any>;
   tone?: string;
   language?: string;
@@ -45,60 +50,12 @@ export interface AIGenerationResponse {
 // Main AI Generation — Appwrite tool-executor ONLY.
 // Phone app and web app are not mixed: the phone reaches Windmill through the
 // Appwrite function, the web app calls Windmill directly. No HTTP fallback.
-// Turns a tool's own metadata into an explicit job description for the model.
-// Without this the prompt was `${toolName}\n\n${inputsText}\n\nTone: …`, so two
-// different tools fed the same text differed by exactly one line and produced
-// the same generic marketing copy.
-function buildToolInstruction(req: AIGenerationRequest): string {
-  const { toolName, toolSlug, toolDescription, toolCategory, deliverable } = req;
-  const lines: string[] = [];
-
-  lines.push(`You are the "${toolName}" tool on MarketingTool.`);
-  if (toolCategory) lines.push(`Category: ${toolCategory}.`);
-  if (toolDescription && toolDescription.trim() && toolDescription.trim() !== toolName) {
-    lines.push(`What this tool does: ${toolDescription.trim()}`);
-  }
-  if (deliverable) lines.push(`Expected deliverable: ${deliverable}`);
-
-  // The slug is the most reliable per-tool signal (314 unique values) and is the
-  // key the backend routes on, so state it explicitly rather than relying on the
-  // display name, which repeats across variants.
-  lines.push(`Tool id: ${toolSlug}.`);
-  lines.push(
-    `Produce ONLY the specific output this tool exists to create. Do not answer as a general marketing assistant, do not restate the request, and do not explain what you are about to do.`
-  );
-
-  return lines.join('\n');
-}
-
 export async function generateAIContent(request: AIGenerationRequest): Promise<AIGenerationResponse> {
   const {
-    toolSlug, toolName, toolDescription, toolCategory, deliverable,
-    inputs, tone, language, outputCount = 3, userId, tier, simulation,
+    toolSlug, toolName, toolDescription, toolCategory, deliverable, fields, business,
+    inputs, tone, language, outputCount = 1, userId, tier, simulation,
   } = request;
-
-  // Build user prompt from inputs
-  const inputsText = Object.entries(inputs)
-    .filter(([key]) => !['outputCount', 'tone', 'language'].includes(key))
-    .map(([key, value]) => `${key}: ${value}`)
-    .join('\n');
-
-  // Language must be enforced firmly and last (recency): a weak "Language: X" line
-  // mid-prompt was being ignored, so tools sometimes answered in French. State it
-  // as an imperative at the end so the model writes the whole response in that language.
-  const outputLanguage = language || 'English';
-  const toolInstruction = buildToolInstruction(request);
-  const userPrompt = [
-    toolInstruction,
-    '',
-    '--- USER INPUT ---',
-    inputsText,
-    '',
-    `Tone: ${tone || 'professional'}`,
-    `Variations required: ${outputCount}. Separate each with a line containing exactly ---VARIATION---`,
-    '',
-    `IMPORTANT: Write the ENTIRE response in ${outputLanguage}. Do not use any other language under any circumstances.`,
-  ].join('\n');
+  const prompt = buildToolPrompt({ toolName, toolDescription, deliverable, fields, inputs, business, tone, language, outputCount });
 
   // ONLY path: the Appwrite function tool-executor, authenticated with the
   // user's Appwrite JWT. The phone used to call Windmill f/tools/ai-generate
@@ -157,9 +114,13 @@ export async function generateAIContent(request: AIGenerationRequest): Promise<A
           tool_description: toolDescription || '',
           tool_category: toolCategory || '',
           deliverable: deliverable || '',
-          instruction: toolInstruction,
-          input: userPrompt,
-          inputs: { ...inputs, tone: tone || 'professional', language: language || 'English' },
+          // The server function is not in this repo and its notes say it may build
+          // its own prompt, so the full request is sent in every field it can read.
+          system_prompt: prompt.system,
+          user_prompt: prompt.user,
+          instruction: prompt.system,
+          input: prompt.user,
+          inputs: { ...inputs, task: prompt.user, tone: tone || 'professional', language: language || 'English' },
           output_count: outputCount,
           user_id: userId,
           // Server follow-up (H2): this tier is computed on the device and must not
